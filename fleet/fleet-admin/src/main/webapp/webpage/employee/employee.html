@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<script type="text/javascript" src="../../bootstrap.js"></script>
+</head>
+<body>
+	<div class="easyui-layout" data-options="fit:true,border:false">
+		<div data-options="region:'north',border:false,title:'查询',iconCls:'icon-search'"
+			style="height:85px;overflow:hidden;">
+			<form id="employeeSearchForm">
+				<table class="tableForm datagrid-toolbar"
+					style="width:100%;height:100%;">
+					<tr>
+						<th>员工姓名</th>
+						<td><input id="ecname" class="easyui-validatebox"
+							data-options="prompt: '请输入员工姓名的某一中文字符'" name="eCname"
+							style="width:218px;" />
+						</td>
+					</tr>
+					<tr>
+						<th>所属部门</th>
+						<td><select name="dptCode" class="easyui-combobox" style="width:110px"
+							data-options="valueField:'dptCode',textField:'dptName',url:'/fleet-admin/department/getDeptCombox.do'">
+						</select> <a href="javascript:void(0);" class="easyui-linkbutton"
+							iconCls="icon-search" onclick="searchEmp();">查询</a> <a
+							href="javascript:void(0);" class="easyui-linkbutton"
+							iconCls="icon-undo" onclick="clearEmp();">清空</a>
+						</td>
+					</tr>
+				</table>
+			</form>
+		</div>
+		<div data-options="region:'center',border:false" title="">
+			<table id="datagrid"></table>
+		</div>
+	</div>
+	    <div id="uploadFile" class="easyui-window" title="导入"
+		data-options="iconCls:'icon-table',draggable:true,minimizable:true,collapsible:false, closable:true,closed:true,shadow:true,modal:true"
+		style="width:300px;height:150px;">
+		<form id="form1" method="post"
+			action="/fleet-admin/commonImport/importExcel.do?type=EMPLOYEE"
+			enctype="multipart/form-data"
+			style="margin-left: 5px;margin-right: 5px;margin-top: 10px">
+			<fieldset>
+				<input type="file" name="clientFile" style="width:160px" />
+			</fieldset>
+			<div style="padding:5px 10px;text-align:center">
+				<input type="submit" value="导入" /> <input type="button"
+					onclick="rejectChooseExcel();" value="取消" />
+			</div>
+		</form>
+	</div>
+<script type="text/javascript" src="../../js/webpage/employee-datagrid.js"></script>	
+<script type="text/javascript" src="../../Exteasyui/jquery.datagrid.extend.js"></script>
+</body>
+</html>

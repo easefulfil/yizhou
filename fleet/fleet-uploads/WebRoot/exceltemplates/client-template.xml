@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<template>
+  <table>
+    <maintable name="CLIENT" description="客户表">
+      <column name="CLIENT_ID" field="客户代码" jdbcType="NUMBER" notNull="true"/>
+      <column name="CLIENT_NAME" field="客户名称" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="AREA_CODE" field="所属地区代码" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="AREA_NAME" field="地区名称" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="CLIENT_TEL" field="联系电话" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="CLIENT_ADDR" field="联系地址" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="EMP_ID" field="负责人" jdbcType="NUMBER" notNull="true"/>
+      <column name="REMARK" field="备注" jdbcType="VARCHAR2" notNull="true"/>
+    </maintable>
+  </table>
+</template>

@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='UTF-8'?><wsdl:definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://webservice.web.tms.iloop.tf56.com/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:ns1="http://schemas.xmlsoap.org/soap/http" name="SendTransportTaskImplService" targetNamespace="http://webservice.web.tms.iloop.tf56.com/">
+  <wsdl:types>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://webservice.web.tms.iloop.tf56.com/" elementFormDefault="unqualified" targetNamespace="http://webservice.web.tms.iloop.tf56.com/" version="1.0">
+
+  <xs:element name="sendTransport" type="tns:sendTransport"/>
+
+  <xs:element name="sendTransportResponse" type="tns:sendTransportResponse"/>
+
+  <xs:complexType name="sendTransport">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="arg0" type="tns:requestTraInfo"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="requestTraInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="datalist" type="tns:datalist"/>
+      <xs:element minOccurs="0" name="header" type="tns:header"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="datalist">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="data" nillable="true" type="tns:data"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="data">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="fromCorpName" type="xs:string"/>
+      <xs:element minOccurs="0" name="fromCorpSid" type="xs:string"/>
+      <xs:element minOccurs="0" name="isCancel" type="xs:string"/>
+      <xs:element minOccurs="0" name="isSuccess" type="xs:string"/>
+      <xs:element minOccurs="0" name="materalDtls" type="tns:materialDtls"/>
+      <xs:element minOccurs="0" name="message" type="xs:string"/>
+      <xs:element minOccurs="0" name="remark1" type="xs:string"/>
+      <xs:element minOccurs="0" name="remark2" type="xs:string"/>
+      <xs:element minOccurs="0" name="remark3" type="xs:string"/>
+      <xs:element minOccurs="0" name="taskInvSid" type="xs:string"/>
+      <xs:element minOccurs="0" name="toCorpName" type="xs:string"/>
+      <xs:element minOccurs="0" name="toCorpSid" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="materialDtls">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="materalDtl" nillable="true" type="tns:materalDtl"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="materalDtl">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="createDate" type="xs:string"/>
+      <xs:element minOccurs="0" name="deliverDate" type="xs:string"/>
+      <xs:element minOccurs="0" name="dlvCorpName" type="xs:string"/>
+      <xs:element minOccurs="0" name="dlvCorpSid" type="xs:string"/>
+      <xs:element minOccurs="0" name="fromBuildingName" type="xs:string"/>
+      <xs:element minOccurs="0" name="fromBuildingSid" type="xs:string"/>
+      <xs:element minOccurs="0" name="fromStorName" type="xs:string"/>
+      <xs:element minOccurs="0" name="fromStorSid" type="xs:string"/>
+      <xs:element minOccurs="0" name="materialBatch" type="xs:string"/>
+      <xs:element minOccurs="0" name="materialCode" type="xs:string"/>
+      <xs:element minOccurs="0" name="materialName" type="xs:string"/>
+      <xs:element minOccurs="0" name="quantity" type="xs:double"/>
+      <xs:element minOccurs="0" name="quantity2" type="xs:double"/>
+      <xs:element minOccurs="0" name="quantityUnit" type="xs:string"/>
+      <xs:element minOccurs="0" name="quantityUnit2" type="xs:string"/>
+      <xs:element minOccurs="0" name="remark11" type="xs:string"/>
+      <xs:element minOccurs="0" name="remark12" type="xs:string"/>
+      <xs:element minOccurs="0" name="remark13" type="xs:string"/>
+      <xs:element minOccurs="0" name="supplierSid" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="header">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BB_TYPE" type="xs:string"/>
+      <xs:element minOccurs="0" name="MSG_ID" type="xs:string"/>
+      <xs:element minOccurs="0" name="SENDER_SYS" type="xs:string"/>
+      <xs:element minOccurs="0" name="SEND_TIME" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="sendTransportResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:responseTraInfo"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="responseTraInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="dataList" type="tns:datalist"/>
+      <xs:element minOccurs="0" name="header" type="tns:header"/>
+      <xs:element minOccurs="0" name="RESULT" type="tns:result"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="result">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="isSuccess" type="xs:string"/>
+      <xs:element minOccurs="0" name="message" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
+  </wsdl:types>
+  <wsdl:message name="sendTransportResponse">
+    <wsdl:part element="tns:sendTransportResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="sendTransport">
+    <wsdl:part element="tns:sendTransport" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="SendTransportTask">
+    <wsdl:operation name="sendTransport">
+      <wsdl:input message="tns:sendTransport" name="sendTransport">
+    </wsdl:input>
+      <wsdl:output message="tns:sendTransportResponse" name="sendTransportResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="SendTransportTaskImplServiceSoapBinding" type="tns:SendTransportTask">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="sendTransport">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="sendTransport">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="sendTransportResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="SendTransportTaskImplService">
+    <wsdl:port binding="tns:SendTransportTaskImplServiceSoapBinding" name="SendTransportTaskImplPort">
+      <soap:address location="http://iloop.tf56.com/iloopTms/services/os_GWMS_SendTransportTask"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

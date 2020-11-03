@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>单证日志</title>
+<script type="text/javascript" src="../../bootstrap.js"></script>
+</head>
+<body>
+    <script type="text/javascript">
+    var danVehicleLog_dg;
+    var businessId = sy.getUrlParam("businessId");
+    var type = sy.getUrlParam("type");
+    $(".tr").css('display','none');//不显示用户名和密码
+    $(function () {
+        danVehicleLog_dg = $("#danVehicleLog_dg").datagrid({
+            title: '',
+            width: 1200,
+            height: 400,
+            fit:true,
+            border:false,
+            fitColumns : true,
+            nowrap: false,
+            method: "get",
+            url: "/fleet-admin/test/list.do?businessId="+businessId + "&type=" +type,
+            //url: "z.json",
+            idField: 'id',
+            remoteSort: false,
+            multiSort: true,
+            //pagination: true,
+            sortName : 'time',
+            sortOrder : 'desc',
+            rownumbers:true,
+            extEditing: false,
+            singleSelect:true,
+            columns: [[
+                { field: 'id', hidden:true},
+                { field: 'businessId', title: 'ID', width: 100, sortable: true},
+                { field: 'type', title: '类型', width: 80, sortable: true},
+                { field: 'oprate', title: '操作内容', width: 80, sortable: true,},
+                { field: 'time', title: '操作时间', width: 80, sortable: true,},
+                { field: 'employeeName', title: '操作人', width: 80, sortable: true},
+                { field: 'status', title: '状态', width: 80, sortable: true,
+                formatter : function(value, rowData, rowIndex){
+                    if(value=="完成")
+                        return "<div style='font-weight:700;color:green;'>完成</div>";
+                    else
+                        return rowData.status;
+                }},
+                { field: 'remark', title: '备注', width: 80, sortable: true},
+                { field: 'tag', title: '日志类型', width: 80, sortable: true},
+            ]],
+        });   
+    }); 
+</script>
+    <div class="easyui-layout" fit="true" border="false">
+        <div region="center" title="" border="false">
+            <table id="danVehicleLog_dg"></table>
+        </div>
+    </div>
+</body>
+</html>

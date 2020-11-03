@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<!-- 集卡带货 应收，应付带货费 -->
+<mapper namespace="com.mz3co.fleet.admin.excelMapper.ContainerECIMapper">
+    <resultMap id="BaseResultMap" type="com.mz3co.fleet.admin.excelModel.ContainerECIDTO">
+       <result column="FORMAL_ID" property="formalId" jdbcType="VARCHAR" />
+        <result column="START_TIME" property="startTime" jdbcType="VARCHAR" /> 
+        <result column="FLEET_NAME" property="fleetName" jdbcType="VARCHAR" />
+         <result column="START_ADDR" property="startAddress" jdbcType="VARCHAR" />
+      <!--   <result column="END_ADDR" property="endAddress" jdbcType="VARCHAR" /> -->
+        <result column="TON"  property="ton" jdbcType="VARCHAR" />
+        <result column="VEHICLE_NO"  property="vehicleNo" jdbcType="VARCHAR" />
+        <result column="DRIVER_NAME"  property="driverName" jdbcType="VARCHAR" />
+     <!--    <result column="COST_NAME" property="costName" jdbcType="VARCHAR" />
+        <result column="COST_MONEY" property="money" jdbcType="VARCHAR" /> -->
+        <result column="FEE_RATE" property="feeRate" jdbcType="VARCHAR" /> 
+         <result column="load_money" property="loadMoney" jdbcType="VARCHAR" /> 
+        <result column="carry_money" property="carryMoney" jdbcType="VARCHAR" />
+       
+          <result column="total_money" property="totalMoney" jdbcType="VARCHAR" /> 
+        
+    </resultMap>
+    <sql id="Base_Column_List">
+        COSTS.FORMAL_ID AS FORMAL_ID,
+		SUBSTR(CONTAINER_FORMAL.START_TIME,1,10) START_TIME, 
+		CONTACT.CNAME AS FLEET_NAME, END_ADDR, TON, VEHICLE.VEHICLE_NO, DRIVER_NAME, 
+		COSTS.COST_NAME, SUM(COSTS.COST_MONEY) AS COST_MONEY
+    </sql>
+    <select id="getContainerECI" resultMap="BaseResultMap">
+     
+    SELECT cf.BUSINESS_ID BUSINESS_ID,CT.CNAME FLEET_NAME,SUBSTR(cf.START_TIME,1,10) START_TIME,BILL_NO,v.VEHICLE_NO,DRIVER_NAME,BOX_TYPE,FEE_RATE,carry_money,load_money,(c.carry_money  + c.load_money) as totalMoney ,START_ADDR,END_ADDR,TON
+
+		FROM (
+		select  BUSINESS_ID,FLEET_NAME,FEE_RATE,sum(case when COST_NAME = '带货费' then COST_MONEY else '0' END) carry_money,
+			sum(case when  COST_NAME = '装车费' then COST_MONEY else '0' END) load_money
+			from COSTS 
+			where DEL_STATUS = 0 
+			<if test="check!=null and check =='未审核'">
+					and  CHECK_FLAG in ( 0 )
+				</if>
+			<if test="check!=null and check =='已审核'">
+					and  CHECK_FLAG in (1,9 )
+				</if>
+				
+				<if test="check!=null and check =='全部'">
+					and  CHECK_FLAG in (0,1,9 )
+				</if>
+					and BUSINESS_TYPE ='container'  
+		   			and in_exp  = #{inOrOut, jdbcType=VARCHAR} 
+					and FLEET_NAME= #{clientId, jdbcType=VARCHAR} 
+					AND  HAPPEN_DATE BETWEEN "TO_DATE"(#{startDate,jdbcType=VARCHAR} ,'yyyy-MM-dd') AND "TO_DATE"(#{endDate,jdbcType=VARCHAR} ,'yyyy-MM-dd')
+					
+				group by BUSINESS_ID,FLEET_NAME,FEE_RATE
+		) c,CONTAINER_FORMAL cf,VEHICLE v,CONTACT ct
+		
+		where  c.BUSINESS_ID = cf.BUSINESS_ID and cf.VEHICLE_NO = v."ID" and cf.DEL_STATUS = 0
+					and c.FLEET_NAME = ct."ID"   AND cf.BUSINESS_TYPE =  #{businessType,jdbcType=VARCHAR}  --and cf.CLIENT_NAME='3123'
+	order by start_time asc
+    
+
+   </select>
+   
+
+</mapper>

@@ -1,0 +1,1320 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mz3co.fleet.dataaccess.dao.VehicleMapper">
+  <resultMap id="BaseResultMap" type="com.mz3co.fleet.dataaccess.model.Vehicle">
+    <id column="ID" jdbcType="DECIMAL" property="id" />
+    <result column="VEHICLE_NO" jdbcType="VARCHAR" property="vehicleNo" />
+    <result column="INSURER" jdbcType="VARCHAR" property="insurer" />
+    <result column="VEHICLE_TYPE" jdbcType="VARCHAR" property="vehicleType" />
+    <result column="OWN_COMPANY" jdbcType="VARCHAR" property="ownCompany" />
+    <result column="OWEN_DATE" jdbcType="VARCHAR" property="owenDate" />
+    <result column="ENGINE_NO" jdbcType="VARCHAR" property="engineNo" />
+    <result column="SERVICE_NO" jdbcType="VARCHAR" property="serviceNo" />
+    <result column="EXAMINE_SEASON_DATE1" jdbcType="VARCHAR" property="examineSeasonDate1" />
+    <result column="EXAMINE_SEASON_DATE2" jdbcType="VARCHAR" property="examineSeasonDate2" />
+    <result column="EXAMINE_SEASON_DATE3" jdbcType="VARCHAR" property="examineSeasonDate3" />
+    <result column="EXAMINE_SEASON_DATE4" jdbcType="VARCHAR" property="examineSeasonDate4" />
+    <result column="SERVICE_EXAMINE_DATE1" jdbcType="VARCHAR" property="serviceExamineDate1" />
+    <result column="SERVICE_EXAMINE_DATE2" jdbcType="VARCHAR" property="serviceExamineDate2" />
+    <result column="EXAMINE_RESULT" jdbcType="VARCHAR" property="examineResult" />
+    <result column="VEHICLE_TON" jdbcType="VARCHAR" property="vehicleTon" />
+    <result column="IS_DHY" jdbcType="VARCHAR" property="isDhy" />
+    <result column="IS_JK" jdbcType="VARCHAR" property="isJk" />
+    <result column="TRAY_NUM" jdbcType="VARCHAR" property="trayNum" />
+    <result column="GPS_SIM" jdbcType="VARCHAR" property="gpsSim" />
+    <result column="TRAILER_NO" jdbcType="VARCHAR" property="trailerNo" />
+    <result column="DRIVER" jdbcType="VARCHAR" property="driver" />
+    <result column="DRIVER_TEL" jdbcType="VARCHAR" property="driverTel" />
+    <result column="REPLACE_DRIVER" jdbcType="VARCHAR" property="replaceDriver" />
+    <result column="DEPUTY_DRIVER" jdbcType="VARCHAR" property="deputyDriver" />
+    <result column="REPLACE_DRIVER_TEL" jdbcType="VARCHAR" property="replaceDriverTel" />
+    <result column="DEPUTY_DRIVER_TEL" jdbcType="VARCHAR" property="deputyDriverTel" />
+    <result column="SUPERCARGO" jdbcType="VARCHAR" property="supercargo" />
+    <result column="SELF_CODE" jdbcType="VARCHAR" property="selfCode" />
+    <result column="INSURANCE_DATE_START" jdbcType="VARCHAR" property="insuranceDateStart" />
+    <result column="MAX_CIGARETTE_NUM" jdbcType="VARCHAR" property="maxCigaretteNum" />
+    <result column="SERVICE_FILE_NO" jdbcType="VARCHAR" property="serviceFileNo" />
+    <result column="FRAME_NO" jdbcType="VARCHAR" property="frameNo" />
+    <result column="PURCHASE_NO" jdbcType="VARCHAR" property="purchaseNo" />
+    <result column="HAND_FRAME_NO" jdbcType="VARCHAR" property="handFrameNo" />
+    <result column="GRADE_EVALUATION" jdbcType="VARCHAR" property="gradeEvaluation" />
+    <result column="LICENSE_NUMBER_HAND" jdbcType="VARCHAR" property="licenseNumberHand" />
+    <result column="PROFILE_DIMENSIONS" jdbcType="VARCHAR" property="profileDimensions" />
+    <result column="CAR_DEMENSIONS" jdbcType="VARCHAR" property="carDemensions" />
+    <result column="TANK_TEST" jdbcType="VARCHAR" property="tankTest" />
+    <result column="BUY_DATE" jdbcType="VARCHAR" property="buyDate" />
+    <result column="VEHICLE_NUMBER" jdbcType="VARCHAR" property="vehicleNumber" />
+    <result column="VEHICLE_LABLE" jdbcType="VARCHAR" property="vehicleLable" />
+    <result column="VEHICLE_IN_SIZE" jdbcType="VARCHAR" property="vehicleInSize" />
+    <result column="VEHICLE_OUT_SIZE" jdbcType="VARCHAR" property="vehicleOutSize" />
+    <result column="BOX_SIZE" jdbcType="VARCHAR" property="boxSize" />
+    <result column="RENEWAL_DATE" jdbcType="VARCHAR" property="renewalDate" />
+    <result column="HUB_REMIND" jdbcType="VARCHAR" property="hubRemind" />
+    <result column="OIL_REMIND" jdbcType="VARCHAR" property="oilRemind" />
+    <result column="COMPULSORY_INSURANCE" jdbcType="VARCHAR" property="compulsoryInsurance" />
+    <result column="COMPULSORY_INSURANCE_TIME" jdbcType="VARCHAR" property="compulsoryInsuranceTime" />
+    <result column="COMPULSORY_INSURANCE_COM" jdbcType="VARCHAR" property="compulsoryInsuranceCom" />
+    <result column="BUSINESS_INSURANCE" jdbcType="VARCHAR" property="businessInsurance" />
+    <result column="BUSINESS_INSURANCE_TIME" jdbcType="VARCHAR" property="businessInsuranceTime" />
+    <result column="BUSINESS_INSURANCE_COM" jdbcType="VARCHAR" property="businessInsuranceCom" />
+    <result column="CARRIER_INSURANCE" jdbcType="VARCHAR" property="carrierInsurance" />
+    <result column="CARRIER_INSURANCE_TIME" jdbcType="VARCHAR" property="carrierInsuranceTime" />
+    <result column="CARRIER_INSURANCE_COM" jdbcType="VARCHAR" property="carrierInsuranceCom" />
+    <result column="REMARK" jdbcType="VARCHAR" property="remark" />
+    <result column="EXTERNAL" jdbcType="DECIMAL" property="external" />
+    <result column="REMIND_MARK" jdbcType="VARCHAR" property="remindMark" />
+    <result column="DEL_STATUS" jdbcType="DECIMAL" property="delStatus" />
+    <result column="STATUS" jdbcType="VARCHAR" property="status" />
+    <result column="ISJK" jdbcType="VARCHAR" property="isjk" />
+    <result column="ISXC" jdbcType="VARCHAR" property="isxc" />
+    <result column="ISSH" jdbcType="VARCHAR" property="issh" />
+    <result column="ISLC" jdbcType="VARCHAR" property="islc" />
+    <result column="ISWHP" jdbcType="VARCHAR" property="iswhp" />
+    <result column="STATUS_EDITTIME" jdbcType="DATE" property="statusEdittime" />
+    <result column="LNG" jdbcType="DECIMAL" property="lng" />
+    <result column="LAT" jdbcType="DECIMAL" property="lat" />
+    <result column="GPS_TIME" jdbcType="DATE" property="gpsTime" />
+    <result column="VEHICLE_BELONG" jdbcType="VARCHAR" property="vehicleBelong" />
+    <result column="POSITION" jdbcType="VARCHAR" property="position" />
+  </resultMap>
+  <sql id="Example_Where_Clause">
+    <where>
+      <foreach collection="oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause">
+    <where>
+      <foreach collection="example.oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List">
+    ID, VEHICLE_NO, INSURER, VEHICLE_TYPE, OWN_COMPANY, OWEN_DATE, ENGINE_NO, SERVICE_NO, 
+    EXAMINE_SEASON_DATE1, EXAMINE_SEASON_DATE2, EXAMINE_SEASON_DATE3, EXAMINE_SEASON_DATE4, 
+    SERVICE_EXAMINE_DATE1, SERVICE_EXAMINE_DATE2, EXAMINE_RESULT, VEHICLE_TON, IS_DHY, 
+    IS_JK, TRAY_NUM, GPS_SIM, TRAILER_NO, DRIVER, DRIVER_TEL, REPLACE_DRIVER, DEPUTY_DRIVER, 
+    REPLACE_DRIVER_TEL, DEPUTY_DRIVER_TEL, SUPERCARGO, SELF_CODE, INSURANCE_DATE_START, 
+    MAX_CIGARETTE_NUM, SERVICE_FILE_NO, FRAME_NO, PURCHASE_NO, HAND_FRAME_NO, GRADE_EVALUATION, 
+    LICENSE_NUMBER_HAND, PROFILE_DIMENSIONS, CAR_DEMENSIONS, TANK_TEST, BUY_DATE, VEHICLE_NUMBER, 
+    VEHICLE_LABLE, VEHICLE_IN_SIZE, VEHICLE_OUT_SIZE, BOX_SIZE, RENEWAL_DATE, HUB_REMIND, 
+    OIL_REMIND, COMPULSORY_INSURANCE, COMPULSORY_INSURANCE_TIME, COMPULSORY_INSURANCE_COM, 
+    BUSINESS_INSURANCE, BUSINESS_INSURANCE_TIME, BUSINESS_INSURANCE_COM, CARRIER_INSURANCE, 
+    CARRIER_INSURANCE_TIME, CARRIER_INSURANCE_COM, REMARK, EXTERNAL, REMIND_MARK, DEL_STATUS, 
+    STATUS, ISJK, ISXC, ISSH, ISLC, ISWHP, STATUS_EDITTIME, LNG, LAT, GPS_TIME, VEHICLE_BELONG, 
+    POSITION
+  </sql>
+  <select id="selectByExample" parameterType="com.mz3co.fleet.dataaccess.model.VehicleExample" resultMap="BaseResultMap">
+    <include refid="OracleDialectPrefix" />
+    select
+    <if test="distinct">
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from VEHICLE
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null">
+      order by ${orderByClause}
+    </if>
+    <include refid="OracleDialectSuffix" />
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.math.BigDecimal" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from VEHICLE
+    where ID = #{id,jdbcType=DECIMAL}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.math.BigDecimal">
+    delete from VEHICLE
+    where ID = #{id,jdbcType=DECIMAL}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.mz3co.fleet.dataaccess.model.VehicleExample">
+    delete from VEHICLE
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.mz3co.fleet.dataaccess.model.Vehicle">
+    insert into VEHICLE (ID, VEHICLE_NO, INSURER, 
+      VEHICLE_TYPE, OWN_COMPANY, OWEN_DATE, 
+      ENGINE_NO, SERVICE_NO, EXAMINE_SEASON_DATE1, 
+      EXAMINE_SEASON_DATE2, EXAMINE_SEASON_DATE3, 
+      EXAMINE_SEASON_DATE4, SERVICE_EXAMINE_DATE1, 
+      SERVICE_EXAMINE_DATE2, EXAMINE_RESULT, VEHICLE_TON, 
+      IS_DHY, IS_JK, TRAY_NUM, 
+      GPS_SIM, TRAILER_NO, DRIVER, 
+      DRIVER_TEL, REPLACE_DRIVER, DEPUTY_DRIVER, 
+      REPLACE_DRIVER_TEL, DEPUTY_DRIVER_TEL, SUPERCARGO, 
+      SELF_CODE, INSURANCE_DATE_START, MAX_CIGARETTE_NUM, 
+      SERVICE_FILE_NO, FRAME_NO, PURCHASE_NO, 
+      HAND_FRAME_NO, GRADE_EVALUATION, LICENSE_NUMBER_HAND, 
+      PROFILE_DIMENSIONS, CAR_DEMENSIONS, TANK_TEST, 
+      BUY_DATE, VEHICLE_NUMBER, VEHICLE_LABLE, 
+      VEHICLE_IN_SIZE, VEHICLE_OUT_SIZE, BOX_SIZE, 
+      RENEWAL_DATE, HUB_REMIND, OIL_REMIND, 
+      COMPULSORY_INSURANCE, COMPULSORY_INSURANCE_TIME, 
+      COMPULSORY_INSURANCE_COM, BUSINESS_INSURANCE, 
+      BUSINESS_INSURANCE_TIME, BUSINESS_INSURANCE_COM, 
+      CARRIER_INSURANCE, CARRIER_INSURANCE_TIME, 
+      CARRIER_INSURANCE_COM, REMARK, EXTERNAL, 
+      REMIND_MARK, DEL_STATUS, STATUS, 
+      ISJK, ISXC, ISSH, ISLC, 
+      ISWHP, STATUS_EDITTIME, LNG, 
+      LAT, GPS_TIME, VEHICLE_BELONG, 
+      POSITION)
+    values (#{id,jdbcType=DECIMAL}, #{vehicleNo,jdbcType=VARCHAR}, #{insurer,jdbcType=VARCHAR}, 
+      #{vehicleType,jdbcType=VARCHAR}, #{ownCompany,jdbcType=VARCHAR}, #{owenDate,jdbcType=VARCHAR}, 
+      #{engineNo,jdbcType=VARCHAR}, #{serviceNo,jdbcType=VARCHAR}, #{examineSeasonDate1,jdbcType=VARCHAR}, 
+      #{examineSeasonDate2,jdbcType=VARCHAR}, #{examineSeasonDate3,jdbcType=VARCHAR}, 
+      #{examineSeasonDate4,jdbcType=VARCHAR}, #{serviceExamineDate1,jdbcType=VARCHAR}, 
+      #{serviceExamineDate2,jdbcType=VARCHAR}, #{examineResult,jdbcType=VARCHAR}, #{vehicleTon,jdbcType=VARCHAR}, 
+      #{isDhy,jdbcType=VARCHAR}, #{isJk,jdbcType=VARCHAR}, #{trayNum,jdbcType=VARCHAR}, 
+      #{gpsSim,jdbcType=VARCHAR}, #{trailerNo,jdbcType=VARCHAR}, #{driver,jdbcType=VARCHAR}, 
+      #{driverTel,jdbcType=VARCHAR}, #{replaceDriver,jdbcType=VARCHAR}, #{deputyDriver,jdbcType=VARCHAR}, 
+      #{replaceDriverTel,jdbcType=VARCHAR}, #{deputyDriverTel,jdbcType=VARCHAR}, #{supercargo,jdbcType=VARCHAR}, 
+      #{selfCode,jdbcType=VARCHAR}, #{insuranceDateStart,jdbcType=VARCHAR}, #{maxCigaretteNum,jdbcType=VARCHAR}, 
+      #{serviceFileNo,jdbcType=VARCHAR}, #{frameNo,jdbcType=VARCHAR}, #{purchaseNo,jdbcType=VARCHAR}, 
+      #{handFrameNo,jdbcType=VARCHAR}, #{gradeEvaluation,jdbcType=VARCHAR}, #{licenseNumberHand,jdbcType=VARCHAR}, 
+      #{profileDimensions,jdbcType=VARCHAR}, #{carDemensions,jdbcType=VARCHAR}, #{tankTest,jdbcType=VARCHAR}, 
+      #{buyDate,jdbcType=VARCHAR}, #{vehicleNumber,jdbcType=VARCHAR}, #{vehicleLable,jdbcType=VARCHAR}, 
+      #{vehicleInSize,jdbcType=VARCHAR}, #{vehicleOutSize,jdbcType=VARCHAR}, #{boxSize,jdbcType=VARCHAR}, 
+      #{renewalDate,jdbcType=VARCHAR}, #{hubRemind,jdbcType=VARCHAR}, #{oilRemind,jdbcType=VARCHAR}, 
+      #{compulsoryInsurance,jdbcType=VARCHAR}, #{compulsoryInsuranceTime,jdbcType=VARCHAR}, 
+      #{compulsoryInsuranceCom,jdbcType=VARCHAR}, #{businessInsurance,jdbcType=VARCHAR}, 
+      #{businessInsuranceTime,jdbcType=VARCHAR}, #{businessInsuranceCom,jdbcType=VARCHAR}, 
+      #{carrierInsurance,jdbcType=VARCHAR}, #{carrierInsuranceTime,jdbcType=VARCHAR}, 
+      #{carrierInsuranceCom,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR}, #{external,jdbcType=DECIMAL}, 
+      #{remindMark,jdbcType=VARCHAR}, #{delStatus,jdbcType=DECIMAL}, #{status,jdbcType=VARCHAR}, 
+      #{isjk,jdbcType=VARCHAR}, #{isxc,jdbcType=VARCHAR}, #{issh,jdbcType=VARCHAR}, #{islc,jdbcType=VARCHAR}, 
+      #{iswhp,jdbcType=VARCHAR}, #{statusEdittime,jdbcType=DATE}, #{lng,jdbcType=DECIMAL}, 
+      #{lat,jdbcType=DECIMAL}, #{gpsTime,jdbcType=DATE}, #{vehicleBelong,jdbcType=VARCHAR}, 
+      #{position,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.mz3co.fleet.dataaccess.model.Vehicle">
+    insert into VEHICLE
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="vehicleNo != null">
+        VEHICLE_NO,
+      </if>
+      <if test="insurer != null">
+        INSURER,
+      </if>
+      <if test="vehicleType != null">
+        VEHICLE_TYPE,
+      </if>
+      <if test="ownCompany != null">
+        OWN_COMPANY,
+      </if>
+      <if test="owenDate != null">
+        OWEN_DATE,
+      </if>
+      <if test="engineNo != null">
+        ENGINE_NO,
+      </if>
+      <if test="serviceNo != null">
+        SERVICE_NO,
+      </if>
+      <if test="examineSeasonDate1 != null">
+        EXAMINE_SEASON_DATE1,
+      </if>
+      <if test="examineSeasonDate2 != null">
+        EXAMINE_SEASON_DATE2,
+      </if>
+      <if test="examineSeasonDate3 != null">
+        EXAMINE_SEASON_DATE3,
+      </if>
+      <if test="examineSeasonDate4 != null">
+        EXAMINE_SEASON_DATE4,
+      </if>
+      <if test="serviceExamineDate1 != null">
+        SERVICE_EXAMINE_DATE1,
+      </if>
+      <if test="serviceExamineDate2 != null">
+        SERVICE_EXAMINE_DATE2,
+      </if>
+      <if test="examineResult != null">
+        EXAMINE_RESULT,
+      </if>
+      <if test="vehicleTon != null">
+        VEHICLE_TON,
+      </if>
+      <if test="isDhy != null">
+        IS_DHY,
+      </if>
+      <if test="isJk != null">
+        IS_JK,
+      </if>
+      <if test="trayNum != null">
+        TRAY_NUM,
+      </if>
+      <if test="gpsSim != null">
+        GPS_SIM,
+      </if>
+      <if test="trailerNo != null">
+        TRAILER_NO,
+      </if>
+      <if test="driver != null">
+        DRIVER,
+      </if>
+      <if test="driverTel != null">
+        DRIVER_TEL,
+      </if>
+      <if test="replaceDriver != null">
+        REPLACE_DRIVER,
+      </if>
+      <if test="deputyDriver != null">
+        DEPUTY_DRIVER,
+      </if>
+      <if test="replaceDriverTel != null">
+        REPLACE_DRIVER_TEL,
+      </if>
+      <if test="deputyDriverTel != null">
+        DEPUTY_DRIVER_TEL,
+      </if>
+      <if test="supercargo != null">
+        SUPERCARGO,
+      </if>
+      <if test="selfCode != null">
+        SELF_CODE,
+      </if>
+      <if test="insuranceDateStart != null">
+        INSURANCE_DATE_START,
+      </if>
+      <if test="maxCigaretteNum != null">
+        MAX_CIGARETTE_NUM,
+      </if>
+      <if test="serviceFileNo != null">
+        SERVICE_FILE_NO,
+      </if>
+      <if test="frameNo != null">
+        FRAME_NO,
+      </if>
+      <if test="purchaseNo != null">
+        PURCHASE_NO,
+      </if>
+      <if test="handFrameNo != null">
+        HAND_FRAME_NO,
+      </if>
+      <if test="gradeEvaluation != null">
+        GRADE_EVALUATION,
+      </if>
+      <if test="licenseNumberHand != null">
+        LICENSE_NUMBER_HAND,
+      </if>
+      <if test="profileDimensions != null">
+        PROFILE_DIMENSIONS,
+      </if>
+      <if test="carDemensions != null">
+        CAR_DEMENSIONS,
+      </if>
+      <if test="tankTest != null">
+        TANK_TEST,
+      </if>
+      <if test="buyDate != null">
+        BUY_DATE,
+      </if>
+      <if test="vehicleNumber != null">
+        VEHICLE_NUMBER,
+      </if>
+      <if test="vehicleLable != null">
+        VEHICLE_LABLE,
+      </if>
+      <if test="vehicleInSize != null">
+        VEHICLE_IN_SIZE,
+      </if>
+      <if test="vehicleOutSize != null">
+        VEHICLE_OUT_SIZE,
+      </if>
+      <if test="boxSize != null">
+        BOX_SIZE,
+      </if>
+      <if test="renewalDate != null">
+        RENEWAL_DATE,
+      </if>
+      <if test="hubRemind != null">
+        HUB_REMIND,
+      </if>
+      <if test="oilRemind != null">
+        OIL_REMIND,
+      </if>
+      <if test="compulsoryInsurance != null">
+        COMPULSORY_INSURANCE,
+      </if>
+      <if test="compulsoryInsuranceTime != null">
+        COMPULSORY_INSURANCE_TIME,
+      </if>
+      <if test="compulsoryInsuranceCom != null">
+        COMPULSORY_INSURANCE_COM,
+      </if>
+      <if test="businessInsurance != null">
+        BUSINESS_INSURANCE,
+      </if>
+      <if test="businessInsuranceTime != null">
+        BUSINESS_INSURANCE_TIME,
+      </if>
+      <if test="businessInsuranceCom != null">
+        BUSINESS_INSURANCE_COM,
+      </if>
+      <if test="carrierInsurance != null">
+        CARRIER_INSURANCE,
+      </if>
+      <if test="carrierInsuranceTime != null">
+        CARRIER_INSURANCE_TIME,
+      </if>
+      <if test="carrierInsuranceCom != null">
+        CARRIER_INSURANCE_COM,
+      </if>
+      <if test="remark != null">
+        REMARK,
+      </if>
+      <if test="external != null">
+        EXTERNAL,
+      </if>
+      <if test="remindMark != null">
+        REMIND_MARK,
+      </if>
+      <if test="delStatus != null">
+        DEL_STATUS,
+      </if>
+      <if test="status != null">
+        STATUS,
+      </if>
+      <if test="isjk != null">
+        ISJK,
+      </if>
+      <if test="isxc != null">
+        ISXC,
+      </if>
+      <if test="issh != null">
+        ISSH,
+      </if>
+      <if test="islc != null">
+        ISLC,
+      </if>
+      <if test="iswhp != null">
+        ISWHP,
+      </if>
+      <if test="statusEdittime != null">
+        STATUS_EDITTIME,
+      </if>
+      <if test="lng != null">
+        LNG,
+      </if>
+      <if test="lat != null">
+        LAT,
+      </if>
+      <if test="gpsTime != null">
+        GPS_TIME,
+      </if>
+      <if test="vehicleBelong != null">
+        VEHICLE_BELONG,
+      </if>
+      <if test="position != null">
+        POSITION,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=DECIMAL},
+      </if>
+      <if test="vehicleNo != null">
+        #{vehicleNo,jdbcType=VARCHAR},
+      </if>
+      <if test="insurer != null">
+        #{insurer,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleType != null">
+        #{vehicleType,jdbcType=VARCHAR},
+      </if>
+      <if test="ownCompany != null">
+        #{ownCompany,jdbcType=VARCHAR},
+      </if>
+      <if test="owenDate != null">
+        #{owenDate,jdbcType=VARCHAR},
+      </if>
+      <if test="engineNo != null">
+        #{engineNo,jdbcType=VARCHAR},
+      </if>
+      <if test="serviceNo != null">
+        #{serviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="examineSeasonDate1 != null">
+        #{examineSeasonDate1,jdbcType=VARCHAR},
+      </if>
+      <if test="examineSeasonDate2 != null">
+        #{examineSeasonDate2,jdbcType=VARCHAR},
+      </if>
+      <if test="examineSeasonDate3 != null">
+        #{examineSeasonDate3,jdbcType=VARCHAR},
+      </if>
+      <if test="examineSeasonDate4 != null">
+        #{examineSeasonDate4,jdbcType=VARCHAR},
+      </if>
+      <if test="serviceExamineDate1 != null">
+        #{serviceExamineDate1,jdbcType=VARCHAR},
+      </if>
+      <if test="serviceExamineDate2 != null">
+        #{serviceExamineDate2,jdbcType=VARCHAR},
+      </if>
+      <if test="examineResult != null">
+        #{examineResult,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleTon != null">
+        #{vehicleTon,jdbcType=VARCHAR},
+      </if>
+      <if test="isDhy != null">
+        #{isDhy,jdbcType=VARCHAR},
+      </if>
+      <if test="isJk != null">
+        #{isJk,jdbcType=VARCHAR},
+      </if>
+      <if test="trayNum != null">
+        #{trayNum,jdbcType=VARCHAR},
+      </if>
+      <if test="gpsSim != null">
+        #{gpsSim,jdbcType=VARCHAR},
+      </if>
+      <if test="trailerNo != null">
+        #{trailerNo,jdbcType=VARCHAR},
+      </if>
+      <if test="driver != null">
+        #{driver,jdbcType=VARCHAR},
+      </if>
+      <if test="driverTel != null">
+        #{driverTel,jdbcType=VARCHAR},
+      </if>
+      <if test="replaceDriver != null">
+        #{replaceDriver,jdbcType=VARCHAR},
+      </if>
+      <if test="deputyDriver != null">
+        #{deputyDriver,jdbcType=VARCHAR},
+      </if>
+      <if test="replaceDriverTel != null">
+        #{replaceDriverTel,jdbcType=VARCHAR},
+      </if>
+      <if test="deputyDriverTel != null">
+        #{deputyDriverTel,jdbcType=VARCHAR},
+      </if>
+      <if test="supercargo != null">
+        #{supercargo,jdbcType=VARCHAR},
+      </if>
+      <if test="selfCode != null">
+        #{selfCode,jdbcType=VARCHAR},
+      </if>
+      <if test="insuranceDateStart != null">
+        #{insuranceDateStart,jdbcType=VARCHAR},
+      </if>
+      <if test="maxCigaretteNum != null">
+        #{maxCigaretteNum,jdbcType=VARCHAR},
+      </if>
+      <if test="serviceFileNo != null">
+        #{serviceFileNo,jdbcType=VARCHAR},
+      </if>
+      <if test="frameNo != null">
+        #{frameNo,jdbcType=VARCHAR},
+      </if>
+      <if test="purchaseNo != null">
+        #{purchaseNo,jdbcType=VARCHAR},
+      </if>
+      <if test="handFrameNo != null">
+        #{handFrameNo,jdbcType=VARCHAR},
+      </if>
+      <if test="gradeEvaluation != null">
+        #{gradeEvaluation,jdbcType=VARCHAR},
+      </if>
+      <if test="licenseNumberHand != null">
+        #{licenseNumberHand,jdbcType=VARCHAR},
+      </if>
+      <if test="profileDimensions != null">
+        #{profileDimensions,jdbcType=VARCHAR},
+      </if>
+      <if test="carDemensions != null">
+        #{carDemensions,jdbcType=VARCHAR},
+      </if>
+      <if test="tankTest != null">
+        #{tankTest,jdbcType=VARCHAR},
+      </if>
+      <if test="buyDate != null">
+        #{buyDate,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleNumber != null">
+        #{vehicleNumber,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleLable != null">
+        #{vehicleLable,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleInSize != null">
+        #{vehicleInSize,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleOutSize != null">
+        #{vehicleOutSize,jdbcType=VARCHAR},
+      </if>
+      <if test="boxSize != null">
+        #{boxSize,jdbcType=VARCHAR},
+      </if>
+      <if test="renewalDate != null">
+        #{renewalDate,jdbcType=VARCHAR},
+      </if>
+      <if test="hubRemind != null">
+        #{hubRemind,jdbcType=VARCHAR},
+      </if>
+      <if test="oilRemind != null">
+        #{oilRemind,jdbcType=VARCHAR},
+      </if>
+      <if test="compulsoryInsurance != null">
+        #{compulsoryInsurance,jdbcType=VARCHAR},
+      </if>
+      <if test="compulsoryInsuranceTime != null">
+        #{compulsoryInsuranceTime,jdbcType=VARCHAR},
+      </if>
+      <if test="compulsoryInsuranceCom != null">
+        #{compulsoryInsuranceCom,jdbcType=VARCHAR},
+      </if>
+      <if test="businessInsurance != null">
+        #{businessInsurance,jdbcType=VARCHAR},
+      </if>
+      <if test="businessInsuranceTime != null">
+        #{businessInsuranceTime,jdbcType=VARCHAR},
+      </if>
+      <if test="businessInsuranceCom != null">
+        #{businessInsuranceCom,jdbcType=VARCHAR},
+      </if>
+      <if test="carrierInsurance != null">
+        #{carrierInsurance,jdbcType=VARCHAR},
+      </if>
+      <if test="carrierInsuranceTime != null">
+        #{carrierInsuranceTime,jdbcType=VARCHAR},
+      </if>
+      <if test="carrierInsuranceCom != null">
+        #{carrierInsuranceCom,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="external != null">
+        #{external,jdbcType=DECIMAL},
+      </if>
+      <if test="remindMark != null">
+        #{remindMark,jdbcType=VARCHAR},
+      </if>
+      <if test="delStatus != null">
+        #{delStatus,jdbcType=DECIMAL},
+      </if>
+      <if test="status != null">
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="isjk != null">
+        #{isjk,jdbcType=VARCHAR},
+      </if>
+      <if test="isxc != null">
+        #{isxc,jdbcType=VARCHAR},
+      </if>
+      <if test="issh != null">
+        #{issh,jdbcType=VARCHAR},
+      </if>
+      <if test="islc != null">
+        #{islc,jdbcType=VARCHAR},
+      </if>
+      <if test="iswhp != null">
+        #{iswhp,jdbcType=VARCHAR},
+      </if>
+      <if test="statusEdittime != null">
+        #{statusEdittime,jdbcType=DATE},
+      </if>
+      <if test="lng != null">
+        #{lng,jdbcType=DECIMAL},
+      </if>
+      <if test="lat != null">
+        #{lat,jdbcType=DECIMAL},
+      </if>
+      <if test="gpsTime != null">
+        #{gpsTime,jdbcType=DATE},
+      </if>
+      <if test="vehicleBelong != null">
+        #{vehicleBelong,jdbcType=VARCHAR},
+      </if>
+      <if test="position != null">
+        #{position,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.mz3co.fleet.dataaccess.model.VehicleExample" resultType="java.lang.Integer">
+    select count(*) from VEHICLE
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map">
+    update VEHICLE
+    <set>
+      <if test="record.id != null">
+        ID = #{record.id,jdbcType=DECIMAL},
+      </if>
+      <if test="record.vehicleNo != null">
+        VEHICLE_NO = #{record.vehicleNo,jdbcType=VARCHAR},
+      </if>
+      <if test="record.insurer != null">
+        INSURER = #{record.insurer,jdbcType=VARCHAR},
+      </if>
+      <if test="record.vehicleType != null">
+        VEHICLE_TYPE = #{record.vehicleType,jdbcType=VARCHAR},
+      </if>
+      <if test="record.ownCompany != null">
+        OWN_COMPANY = #{record.ownCompany,jdbcType=VARCHAR},
+      </if>
+      <if test="record.owenDate != null">
+        OWEN_DATE = #{record.owenDate,jdbcType=VARCHAR},
+      </if>
+      <if test="record.engineNo != null">
+        ENGINE_NO = #{record.engineNo,jdbcType=VARCHAR},
+      </if>
+      <if test="record.serviceNo != null">
+        SERVICE_NO = #{record.serviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="record.examineSeasonDate1 != null">
+        EXAMINE_SEASON_DATE1 = #{record.examineSeasonDate1,jdbcType=VARCHAR},
+      </if>
+      <if test="record.examineSeasonDate2 != null">
+        EXAMINE_SEASON_DATE2 = #{record.examineSeasonDate2,jdbcType=VARCHAR},
+      </if>
+      <if test="record.examineSeasonDate3 != null">
+        EXAMINE_SEASON_DATE3 = #{record.examineSeasonDate3,jdbcType=VARCHAR},
+      </if>
+      <if test="record.examineSeasonDate4 != null">
+        EXAMINE_SEASON_DATE4 = #{record.examineSeasonDate4,jdbcType=VARCHAR},
+      </if>
+      <if test="record.serviceExamineDate1 != null">
+        SERVICE_EXAMINE_DATE1 = #{record.serviceExamineDate1,jdbcType=VARCHAR},
+      </if>
+      <if test="record.serviceExamineDate2 != null">
+        SERVICE_EXAMINE_DATE2 = #{record.serviceExamineDate2,jdbcType=VARCHAR},
+      </if>
+      <if test="record.examineResult != null">
+        EXAMINE_RESULT = #{record.examineResult,jdbcType=VARCHAR},
+      </if>
+      <if test="record.vehicleTon != null">
+        VEHICLE_TON = #{record.vehicleTon,jdbcType=VARCHAR},
+      </if>
+      <if test="record.isDhy != null">
+        IS_DHY = #{record.isDhy,jdbcType=VARCHAR},
+      </if>
+      <if test="record.isJk != null">
+        IS_JK = #{record.isJk,jdbcType=VARCHAR},
+      </if>
+      <if test="record.trayNum != null">
+        TRAY_NUM = #{record.trayNum,jdbcType=VARCHAR},
+      </if>
+      <if test="record.gpsSim != null">
+        GPS_SIM = #{record.gpsSim,jdbcType=VARCHAR},
+      </if>
+      <if test="record.trailerNo != null">
+        TRAILER_NO = #{record.trailerNo,jdbcType=VARCHAR},
+      </if>
+      <if test="record.driver != null">
+        DRIVER = #{record.driver,jdbcType=VARCHAR},
+      </if>
+      <if test="record.driverTel != null">
+        DRIVER_TEL = #{record.driverTel,jdbcType=VARCHAR},
+      </if>
+      <if test="record.replaceDriver != null">
+        REPLACE_DRIVER = #{record.replaceDriver,jdbcType=VARCHAR},
+      </if>
+      <if test="record.deputyDriver != null">
+        DEPUTY_DRIVER = #{record.deputyDriver,jdbcType=VARCHAR},
+      </if>
+      <if test="record.replaceDriverTel != null">
+        REPLACE_DRIVER_TEL = #{record.replaceDriverTel,jdbcType=VARCHAR},
+      </if>
+      <if test="record.deputyDriverTel != null">
+        DEPUTY_DRIVER_TEL = #{record.deputyDriverTel,jdbcType=VARCHAR},
+      </if>
+      <if test="record.supercargo != null">
+        SUPERCARGO = #{record.supercargo,jdbcType=VARCHAR},
+      </if>
+      <if test="record.selfCode != null">
+        SELF_CODE = #{record.selfCode,jdbcType=VARCHAR},
+      </if>
+      <if test="record.insuranceDateStart != null">
+        INSURANCE_DATE_START = #{record.insuranceDateStart,jdbcType=VARCHAR},
+      </if>
+      <if test="record.maxCigaretteNum != null">
+        MAX_CIGARETTE_NUM = #{record.maxCigaretteNum,jdbcType=VARCHAR},
+      </if>
+      <if test="record.serviceFileNo != null">
+        SERVICE_FILE_NO = #{record.serviceFileNo,jdbcType=VARCHAR},
+      </if>
+      <if test="record.frameNo != null">
+        FRAME_NO = #{record.frameNo,jdbcType=VARCHAR},
+      </if>
+      <if test="record.purchaseNo != null">
+        PURCHASE_NO = #{record.purchaseNo,jdbcType=VARCHAR},
+      </if>
+      <if test="record.handFrameNo != null">
+        HAND_FRAME_NO = #{record.handFrameNo,jdbcType=VARCHAR},
+      </if>
+      <if test="record.gradeEvaluation != null">
+        GRADE_EVALUATION = #{record.gradeEvaluation,jdbcType=VARCHAR},
+      </if>
+      <if test="record.licenseNumberHand != null">
+        LICENSE_NUMBER_HAND = #{record.licenseNumberHand,jdbcType=VARCHAR},
+      </if>
+      <if test="record.profileDimensions != null">
+        PROFILE_DIMENSIONS = #{record.profileDimensions,jdbcType=VARCHAR},
+      </if>
+      <if test="record.carDemensions != null">
+        CAR_DEMENSIONS = #{record.carDemensions,jdbcType=VARCHAR},
+      </if>
+      <if test="record.tankTest != null">
+        TANK_TEST = #{record.tankTest,jdbcType=VARCHAR},
+      </if>
+      <if test="record.buyDate != null">
+        BUY_DATE = #{record.buyDate,jdbcType=VARCHAR},
+      </if>
+      <if test="record.vehicleNumber != null">
+        VEHICLE_NUMBER = #{record.vehicleNumber,jdbcType=VARCHAR},
+      </if>
+      <if test="record.vehicleLable != null">
+        VEHICLE_LABLE = #{record.vehicleLable,jdbcType=VARCHAR},
+      </if>
+      <if test="record.vehicleInSize != null">
+        VEHICLE_IN_SIZE = #{record.vehicleInSize,jdbcType=VARCHAR},
+      </if>
+      <if test="record.vehicleOutSize != null">
+        VEHICLE_OUT_SIZE = #{record.vehicleOutSize,jdbcType=VARCHAR},
+      </if>
+      <if test="record.boxSize != null">
+        BOX_SIZE = #{record.boxSize,jdbcType=VARCHAR},
+      </if>
+      <if test="record.renewalDate != null">
+        RENEWAL_DATE = #{record.renewalDate,jdbcType=VARCHAR},
+      </if>
+      <if test="record.hubRemind != null">
+        HUB_REMIND = #{record.hubRemind,jdbcType=VARCHAR},
+      </if>
+      <if test="record.oilRemind != null">
+        OIL_REMIND = #{record.oilRemind,jdbcType=VARCHAR},
+      </if>
+      <if test="record.compulsoryInsurance != null">
+        COMPULSORY_INSURANCE = #{record.compulsoryInsurance,jdbcType=VARCHAR},
+      </if>
+      <if test="record.compulsoryInsuranceTime != null">
+        COMPULSORY_INSURANCE_TIME = #{record.compulsoryInsuranceTime,jdbcType=VARCHAR},
+      </if>
+      <if test="record.compulsoryInsuranceCom != null">
+        COMPULSORY_INSURANCE_COM = #{record.compulsoryInsuranceCom,jdbcType=VARCHAR},
+      </if>
+      <if test="record.businessInsurance != null">
+        BUSINESS_INSURANCE = #{record.businessInsurance,jdbcType=VARCHAR},
+      </if>
+      <if test="record.businessInsuranceTime != null">
+        BUSINESS_INSURANCE_TIME = #{record.businessInsuranceTime,jdbcType=VARCHAR},
+      </if>
+      <if test="record.businessInsuranceCom != null">
+        BUSINESS_INSURANCE_COM = #{record.businessInsuranceCom,jdbcType=VARCHAR},
+      </if>
+      <if test="record.carrierInsurance != null">
+        CARRIER_INSURANCE = #{record.carrierInsurance,jdbcType=VARCHAR},
+      </if>
+      <if test="record.carrierInsuranceTime != null">
+        CARRIER_INSURANCE_TIME = #{record.carrierInsuranceTime,jdbcType=VARCHAR},
+      </if>
+      <if test="record.carrierInsuranceCom != null">
+        CARRIER_INSURANCE_COM = #{record.carrierInsuranceCom,jdbcType=VARCHAR},
+      </if>
+      <if test="record.remark != null">
+        REMARK = #{record.remark,jdbcType=VARCHAR},
+      </if>
+      <if test="record.external != null">
+        EXTERNAL = #{record.external,jdbcType=DECIMAL},
+      </if>
+      <if test="record.remindMark != null">
+        REMIND_MARK = #{record.remindMark,jdbcType=VARCHAR},
+      </if>
+      <if test="record.delStatus != null">
+        DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL},
+      </if>
+      <if test="record.status != null">
+        STATUS = #{record.status,jdbcType=VARCHAR},
+      </if>
+      <if test="record.isjk != null">
+        ISJK = #{record.isjk,jdbcType=VARCHAR},
+      </if>
+      <if test="record.isxc != null">
+        ISXC = #{record.isxc,jdbcType=VARCHAR},
+      </if>
+      <if test="record.issh != null">
+        ISSH = #{record.issh,jdbcType=VARCHAR},
+      </if>
+      <if test="record.islc != null">
+        ISLC = #{record.islc,jdbcType=VARCHAR},
+      </if>
+      <if test="record.iswhp != null">
+        ISWHP = #{record.iswhp,jdbcType=VARCHAR},
+      </if>
+      <if test="record.statusEdittime != null">
+        STATUS_EDITTIME = #{record.statusEdittime,jdbcType=DATE},
+      </if>
+      <if test="record.lng != null">
+        LNG = #{record.lng,jdbcType=DECIMAL},
+      </if>
+      <if test="record.lat != null">
+        LAT = #{record.lat,jdbcType=DECIMAL},
+      </if>
+      <if test="record.gpsTime != null">
+        GPS_TIME = #{record.gpsTime,jdbcType=DATE},
+      </if>
+      <if test="record.vehicleBelong != null">
+        VEHICLE_BELONG = #{record.vehicleBelong,jdbcType=VARCHAR},
+      </if>
+      <if test="record.position != null">
+        POSITION = #{record.position,jdbcType=VARCHAR},
+      </if>
+    </set>
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map">
+    update VEHICLE
+    set ID = #{record.id,jdbcType=DECIMAL},
+      VEHICLE_NO = #{record.vehicleNo,jdbcType=VARCHAR},
+      INSURER = #{record.insurer,jdbcType=VARCHAR},
+      VEHICLE_TYPE = #{record.vehicleType,jdbcType=VARCHAR},
+      OWN_COMPANY = #{record.ownCompany,jdbcType=VARCHAR},
+      OWEN_DATE = #{record.owenDate,jdbcType=VARCHAR},
+      ENGINE_NO = #{record.engineNo,jdbcType=VARCHAR},
+      SERVICE_NO = #{record.serviceNo,jdbcType=VARCHAR},
+      EXAMINE_SEASON_DATE1 = #{record.examineSeasonDate1,jdbcType=VARCHAR},
+      EXAMINE_SEASON_DATE2 = #{record.examineSeasonDate2,jdbcType=VARCHAR},
+      EXAMINE_SEASON_DATE3 = #{record.examineSeasonDate3,jdbcType=VARCHAR},
+      EXAMINE_SEASON_DATE4 = #{record.examineSeasonDate4,jdbcType=VARCHAR},
+      SERVICE_EXAMINE_DATE1 = #{record.serviceExamineDate1,jdbcType=VARCHAR},
+      SERVICE_EXAMINE_DATE2 = #{record.serviceExamineDate2,jdbcType=VARCHAR},
+      EXAMINE_RESULT = #{record.examineResult,jdbcType=VARCHAR},
+      VEHICLE_TON = #{record.vehicleTon,jdbcType=VARCHAR},
+      IS_DHY = #{record.isDhy,jdbcType=VARCHAR},
+      IS_JK = #{record.isJk,jdbcType=VARCHAR},
+      TRAY_NUM = #{record.trayNum,jdbcType=VARCHAR},
+      GPS_SIM = #{record.gpsSim,jdbcType=VARCHAR},
+      TRAILER_NO = #{record.trailerNo,jdbcType=VARCHAR},
+      DRIVER = #{record.driver,jdbcType=VARCHAR},
+      DRIVER_TEL = #{record.driverTel,jdbcType=VARCHAR},
+      REPLACE_DRIVER = #{record.replaceDriver,jdbcType=VARCHAR},
+      DEPUTY_DRIVER = #{record.deputyDriver,jdbcType=VARCHAR},
+      REPLACE_DRIVER_TEL = #{record.replaceDriverTel,jdbcType=VARCHAR},
+      DEPUTY_DRIVER_TEL = #{record.deputyDriverTel,jdbcType=VARCHAR},
+      SUPERCARGO = #{record.supercargo,jdbcType=VARCHAR},
+      SELF_CODE = #{record.selfCode,jdbcType=VARCHAR},
+      INSURANCE_DATE_START = #{record.insuranceDateStart,jdbcType=VARCHAR},
+      MAX_CIGARETTE_NUM = #{record.maxCigaretteNum,jdbcType=VARCHAR},
+      SERVICE_FILE_NO = #{record.serviceFileNo,jdbcType=VARCHAR},
+      FRAME_NO = #{record.frameNo,jdbcType=VARCHAR},
+      PURCHASE_NO = #{record.purchaseNo,jdbcType=VARCHAR},
+      HAND_FRAME_NO = #{record.handFrameNo,jdbcType=VARCHAR},
+      GRADE_EVALUATION = #{record.gradeEvaluation,jdbcType=VARCHAR},
+      LICENSE_NUMBER_HAND = #{record.licenseNumberHand,jdbcType=VARCHAR},
+      PROFILE_DIMENSIONS = #{record.profileDimensions,jdbcType=VARCHAR},
+      CAR_DEMENSIONS = #{record.carDemensions,jdbcType=VARCHAR},
+      TANK_TEST = #{record.tankTest,jdbcType=VARCHAR},
+      BUY_DATE = #{record.buyDate,jdbcType=VARCHAR},
+      VEHICLE_NUMBER = #{record.vehicleNumber,jdbcType=VARCHAR},
+      VEHICLE_LABLE = #{record.vehicleLable,jdbcType=VARCHAR},
+      VEHICLE_IN_SIZE = #{record.vehicleInSize,jdbcType=VARCHAR},
+      VEHICLE_OUT_SIZE = #{record.vehicleOutSize,jdbcType=VARCHAR},
+      BOX_SIZE = #{record.boxSize,jdbcType=VARCHAR},
+      RENEWAL_DATE = #{record.renewalDate,jdbcType=VARCHAR},
+      HUB_REMIND = #{record.hubRemind,jdbcType=VARCHAR},
+      OIL_REMIND = #{record.oilRemind,jdbcType=VARCHAR},
+      COMPULSORY_INSURANCE = #{record.compulsoryInsurance,jdbcType=VARCHAR},
+      COMPULSORY_INSURANCE_TIME = #{record.compulsoryInsuranceTime,jdbcType=VARCHAR},
+      COMPULSORY_INSURANCE_COM = #{record.compulsoryInsuranceCom,jdbcType=VARCHAR},
+      BUSINESS_INSURANCE = #{record.businessInsurance,jdbcType=VARCHAR},
+      BUSINESS_INSURANCE_TIME = #{record.businessInsuranceTime,jdbcType=VARCHAR},
+      BUSINESS_INSURANCE_COM = #{record.businessInsuranceCom,jdbcType=VARCHAR},
+      CARRIER_INSURANCE = #{record.carrierInsurance,jdbcType=VARCHAR},
+      CARRIER_INSURANCE_TIME = #{record.carrierInsuranceTime,jdbcType=VARCHAR},
+      CARRIER_INSURANCE_COM = #{record.carrierInsuranceCom,jdbcType=VARCHAR},
+      REMARK = #{record.remark,jdbcType=VARCHAR},
+      EXTERNAL = #{record.external,jdbcType=DECIMAL},
+      REMIND_MARK = #{record.remindMark,jdbcType=VARCHAR},
+      DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL},
+      STATUS = #{record.status,jdbcType=VARCHAR},
+      ISJK = #{record.isjk,jdbcType=VARCHAR},
+      ISXC = #{record.isxc,jdbcType=VARCHAR},
+      ISSH = #{record.issh,jdbcType=VARCHAR},
+      ISLC = #{record.islc,jdbcType=VARCHAR},
+      ISWHP = #{record.iswhp,jdbcType=VARCHAR},
+      STATUS_EDITTIME = #{record.statusEdittime,jdbcType=DATE},
+      LNG = #{record.lng,jdbcType=DECIMAL},
+      LAT = #{record.lat,jdbcType=DECIMAL},
+      GPS_TIME = #{record.gpsTime,jdbcType=DATE},
+      VEHICLE_BELONG = #{record.vehicleBelong,jdbcType=VARCHAR},
+      POSITION = #{record.position,jdbcType=VARCHAR}
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.mz3co.fleet.dataaccess.model.Vehicle">
+    update VEHICLE
+    <set>
+      <if test="vehicleNo != null">
+        VEHICLE_NO = #{vehicleNo,jdbcType=VARCHAR},
+      </if>
+      <if test="insurer != null">
+        INSURER = #{insurer,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleType != null">
+        VEHICLE_TYPE = #{vehicleType,jdbcType=VARCHAR},
+      </if>
+      <if test="ownCompany != null">
+        OWN_COMPANY = #{ownCompany,jdbcType=VARCHAR},
+      </if>
+      <if test="owenDate != null">
+        OWEN_DATE = #{owenDate,jdbcType=VARCHAR},
+      </if>
+      <if test="engineNo != null">
+        ENGINE_NO = #{engineNo,jdbcType=VARCHAR},
+      </if>
+      <if test="serviceNo != null">
+        SERVICE_NO = #{serviceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="examineSeasonDate1 != null">
+        EXAMINE_SEASON_DATE1 = #{examineSeasonDate1,jdbcType=VARCHAR},
+      </if>
+      <if test="examineSeasonDate2 != null">
+        EXAMINE_SEASON_DATE2 = #{examineSeasonDate2,jdbcType=VARCHAR},
+      </if>
+      <if test="examineSeasonDate3 != null">
+        EXAMINE_SEASON_DATE3 = #{examineSeasonDate3,jdbcType=VARCHAR},
+      </if>
+      <if test="examineSeasonDate4 != null">
+        EXAMINE_SEASON_DATE4 = #{examineSeasonDate4,jdbcType=VARCHAR},
+      </if>
+      <if test="serviceExamineDate1 != null">
+        SERVICE_EXAMINE_DATE1 = #{serviceExamineDate1,jdbcType=VARCHAR},
+      </if>
+      <if test="serviceExamineDate2 != null">
+        SERVICE_EXAMINE_DATE2 = #{serviceExamineDate2,jdbcType=VARCHAR},
+      </if>
+      <if test="examineResult != null">
+        EXAMINE_RESULT = #{examineResult,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleTon != null">
+        VEHICLE_TON = #{vehicleTon,jdbcType=VARCHAR},
+      </if>
+      <if test="isDhy != null">
+        IS_DHY = #{isDhy,jdbcType=VARCHAR},
+      </if>
+      <if test="isJk != null">
+        IS_JK = #{isJk,jdbcType=VARCHAR},
+      </if>
+      <if test="trayNum != null">
+        TRAY_NUM = #{trayNum,jdbcType=VARCHAR},
+      </if>
+      <if test="gpsSim != null">
+        GPS_SIM = #{gpsSim,jdbcType=VARCHAR},
+      </if>
+      <if test="trailerNo != null">
+        TRAILER_NO = #{trailerNo,jdbcType=VARCHAR},
+      </if>
+      <if test="driver != null">
+        DRIVER = #{driver,jdbcType=VARCHAR},
+      </if>
+      <if test="driverTel != null">
+        DRIVER_TEL = #{driverTel,jdbcType=VARCHAR},
+      </if>
+      <if test="replaceDriver != null">
+        REPLACE_DRIVER = #{replaceDriver,jdbcType=VARCHAR},
+      </if>
+      <if test="deputyDriver != null">
+        DEPUTY_DRIVER = #{deputyDriver,jdbcType=VARCHAR},
+      </if>
+      <if test="replaceDriverTel != null">
+        REPLACE_DRIVER_TEL = #{replaceDriverTel,jdbcType=VARCHAR},
+      </if>
+      <if test="deputyDriverTel != null">
+        DEPUTY_DRIVER_TEL = #{deputyDriverTel,jdbcType=VARCHAR},
+      </if>
+      <if test="supercargo != null">
+        SUPERCARGO = #{supercargo,jdbcType=VARCHAR},
+      </if>
+      <if test="selfCode != null">
+        SELF_CODE = #{selfCode,jdbcType=VARCHAR},
+      </if>
+      <if test="insuranceDateStart != null">
+        INSURANCE_DATE_START = #{insuranceDateStart,jdbcType=VARCHAR},
+      </if>
+      <if test="maxCigaretteNum != null">
+        MAX_CIGARETTE_NUM = #{maxCigaretteNum,jdbcType=VARCHAR},
+      </if>
+      <if test="serviceFileNo != null">
+        SERVICE_FILE_NO = #{serviceFileNo,jdbcType=VARCHAR},
+      </if>
+      <if test="frameNo != null">
+        FRAME_NO = #{frameNo,jdbcType=VARCHAR},
+      </if>
+      <if test="purchaseNo != null">
+        PURCHASE_NO = #{purchaseNo,jdbcType=VARCHAR},
+      </if>
+      <if test="handFrameNo != null">
+        HAND_FRAME_NO = #{handFrameNo,jdbcType=VARCHAR},
+      </if>
+      <if test="gradeEvaluation != null">
+        GRADE_EVALUATION = #{gradeEvaluation,jdbcType=VARCHAR},
+      </if>
+      <if test="licenseNumberHand != null">
+        LICENSE_NUMBER_HAND = #{licenseNumberHand,jdbcType=VARCHAR},
+      </if>
+      <if test="profileDimensions != null">
+        PROFILE_DIMENSIONS = #{profileDimensions,jdbcType=VARCHAR},
+      </if>
+      <if test="carDemensions != null">
+        CAR_DEMENSIONS = #{carDemensions,jdbcType=VARCHAR},
+      </if>
+      <if test="tankTest != null">
+        TANK_TEST = #{tankTest,jdbcType=VARCHAR},
+      </if>
+      <if test="buyDate != null">
+        BUY_DATE = #{buyDate,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleNumber != null">
+        VEHICLE_NUMBER = #{vehicleNumber,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleLable != null">
+        VEHICLE_LABLE = #{vehicleLable,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleInSize != null">
+        VEHICLE_IN_SIZE = #{vehicleInSize,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleOutSize != null">
+        VEHICLE_OUT_SIZE = #{vehicleOutSize,jdbcType=VARCHAR},
+      </if>
+      <if test="boxSize != null">
+        BOX_SIZE = #{boxSize,jdbcType=VARCHAR},
+      </if>
+      <if test="renewalDate != null">
+        RENEWAL_DATE = #{renewalDate,jdbcType=VARCHAR},
+      </if>
+      <if test="hubRemind != null">
+        HUB_REMIND = #{hubRemind,jdbcType=VARCHAR},
+      </if>
+      <if test="oilRemind != null">
+        OIL_REMIND = #{oilRemind,jdbcType=VARCHAR},
+      </if>
+      <if test="compulsoryInsurance != null">
+        COMPULSORY_INSURANCE = #{compulsoryInsurance,jdbcType=VARCHAR},
+      </if>
+      <if test="compulsoryInsuranceTime != null">
+        COMPULSORY_INSURANCE_TIME = #{compulsoryInsuranceTime,jdbcType=VARCHAR},
+      </if>
+      <if test="compulsoryInsuranceCom != null">
+        COMPULSORY_INSURANCE_COM = #{compulsoryInsuranceCom,jdbcType=VARCHAR},
+      </if>
+      <if test="businessInsurance != null">
+        BUSINESS_INSURANCE = #{businessInsurance,jdbcType=VARCHAR},
+      </if>
+      <if test="businessInsuranceTime != null">
+        BUSINESS_INSURANCE_TIME = #{businessInsuranceTime,jdbcType=VARCHAR},
+      </if>
+      <if test="businessInsuranceCom != null">
+        BUSINESS_INSURANCE_COM = #{businessInsuranceCom,jdbcType=VARCHAR},
+      </if>
+      <if test="carrierInsurance != null">
+        CARRIER_INSURANCE = #{carrierInsurance,jdbcType=VARCHAR},
+      </if>
+      <if test="carrierInsuranceTime != null">
+        CARRIER_INSURANCE_TIME = #{carrierInsuranceTime,jdbcType=VARCHAR},
+      </if>
+      <if test="carrierInsuranceCom != null">
+        CARRIER_INSURANCE_COM = #{carrierInsuranceCom,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null">
+        REMARK = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="external != null">
+        EXTERNAL = #{external,jdbcType=DECIMAL},
+      </if>
+      <if test="remindMark != null">
+        REMIND_MARK = #{remindMark,jdbcType=VARCHAR},
+      </if>
+      <if test="delStatus != null">
+        DEL_STATUS = #{delStatus,jdbcType=DECIMAL},
+      </if>
+      <if test="status != null">
+        STATUS = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="isjk != null">
+        ISJK = #{isjk,jdbcType=VARCHAR},
+      </if>
+      <if test="isxc != null">
+        ISXC = #{isxc,jdbcType=VARCHAR},
+      </if>
+      <if test="issh != null">
+        ISSH = #{issh,jdbcType=VARCHAR},
+      </if>
+      <if test="islc != null">
+        ISLC = #{islc,jdbcType=VARCHAR},
+      </if>
+      <if test="iswhp != null">
+        ISWHP = #{iswhp,jdbcType=VARCHAR},
+      </if>
+      <if test="statusEdittime != null">
+        STATUS_EDITTIME = #{statusEdittime,jdbcType=DATE},
+      </if>
+      <if test="lng != null">
+        LNG = #{lng,jdbcType=DECIMAL},
+      </if>
+      <if test="lat != null">
+        LAT = #{lat,jdbcType=DECIMAL},
+      </if>
+      <if test="gpsTime != null">
+        GPS_TIME = #{gpsTime,jdbcType=DATE},
+      </if>
+      <if test="vehicleBelong != null">
+        VEHICLE_BELONG = #{vehicleBelong,jdbcType=VARCHAR},
+      </if>
+      <if test="position != null">
+        POSITION = #{position,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=DECIMAL}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.mz3co.fleet.dataaccess.model.Vehicle">
+    update VEHICLE
+    set VEHICLE_NO = #{vehicleNo,jdbcType=VARCHAR},
+      INSURER = #{insurer,jdbcType=VARCHAR},
+      VEHICLE_TYPE = #{vehicleType,jdbcType=VARCHAR},
+      OWN_COMPANY = #{ownCompany,jdbcType=VARCHAR},
+      OWEN_DATE = #{owenDate,jdbcType=VARCHAR},
+      ENGINE_NO = #{engineNo,jdbcType=VARCHAR},
+      SERVICE_NO = #{serviceNo,jdbcType=VARCHAR},
+      EXAMINE_SEASON_DATE1 = #{examineSeasonDate1,jdbcType=VARCHAR},
+      EXAMINE_SEASON_DATE2 = #{examineSeasonDate2,jdbcType=VARCHAR},
+      EXAMINE_SEASON_DATE3 = #{examineSeasonDate3,jdbcType=VARCHAR},
+      EXAMINE_SEASON_DATE4 = #{examineSeasonDate4,jdbcType=VARCHAR},
+      SERVICE_EXAMINE_DATE1 = #{serviceExamineDate1,jdbcType=VARCHAR},
+      SERVICE_EXAMINE_DATE2 = #{serviceExamineDate2,jdbcType=VARCHAR},
+      EXAMINE_RESULT = #{examineResult,jdbcType=VARCHAR},
+      VEHICLE_TON = #{vehicleTon,jdbcType=VARCHAR},
+      IS_DHY = #{isDhy,jdbcType=VARCHAR},
+      IS_JK = #{isJk,jdbcType=VARCHAR},
+      TRAY_NUM = #{trayNum,jdbcType=VARCHAR},
+      GPS_SIM = #{gpsSim,jdbcType=VARCHAR},
+      TRAILER_NO = #{trailerNo,jdbcType=VARCHAR},
+      DRIVER = #{driver,jdbcType=VARCHAR},
+      DRIVER_TEL = #{driverTel,jdbcType=VARCHAR},
+      REPLACE_DRIVER = #{replaceDriver,jdbcType=VARCHAR},
+      DEPUTY_DRIVER = #{deputyDriver,jdbcType=VARCHAR},
+      REPLACE_DRIVER_TEL = #{replaceDriverTel,jdbcType=VARCHAR},
+      DEPUTY_DRIVER_TEL = #{deputyDriverTel,jdbcType=VARCHAR},
+      SUPERCARGO = #{supercargo,jdbcType=VARCHAR},
+      SELF_CODE = #{selfCode,jdbcType=VARCHAR},
+      INSURANCE_DATE_START = #{insuranceDateStart,jdbcType=VARCHAR},
+      MAX_CIGARETTE_NUM = #{maxCigaretteNum,jdbcType=VARCHAR},
+      SERVICE_FILE_NO = #{serviceFileNo,jdbcType=VARCHAR},
+      FRAME_NO = #{frameNo,jdbcType=VARCHAR},
+      PURCHASE_NO = #{purchaseNo,jdbcType=VARCHAR},
+      HAND_FRAME_NO = #{handFrameNo,jdbcType=VARCHAR},
+      GRADE_EVALUATION = #{gradeEvaluation,jdbcType=VARCHAR},
+      LICENSE_NUMBER_HAND = #{licenseNumberHand,jdbcType=VARCHAR},
+      PROFILE_DIMENSIONS = #{profileDimensions,jdbcType=VARCHAR},
+      CAR_DEMENSIONS = #{carDemensions,jdbcType=VARCHAR},
+      TANK_TEST = #{tankTest,jdbcType=VARCHAR},
+      BUY_DATE = #{buyDate,jdbcType=VARCHAR},
+      VEHICLE_NUMBER = #{vehicleNumber,jdbcType=VARCHAR},
+      VEHICLE_LABLE = #{vehicleLable,jdbcType=VARCHAR},
+      VEHICLE_IN_SIZE = #{vehicleInSize,jdbcType=VARCHAR},
+      VEHICLE_OUT_SIZE = #{vehicleOutSize,jdbcType=VARCHAR},
+      BOX_SIZE = #{boxSize,jdbcType=VARCHAR},
+      RENEWAL_DATE = #{renewalDate,jdbcType=VARCHAR},
+      HUB_REMIND = #{hubRemind,jdbcType=VARCHAR},
+      OIL_REMIND = #{oilRemind,jdbcType=VARCHAR},
+      COMPULSORY_INSURANCE = #{compulsoryInsurance,jdbcType=VARCHAR},
+      COMPULSORY_INSURANCE_TIME = #{compulsoryInsuranceTime,jdbcType=VARCHAR},
+      COMPULSORY_INSURANCE_COM = #{compulsoryInsuranceCom,jdbcType=VARCHAR},
+      BUSINESS_INSURANCE = #{businessInsurance,jdbcType=VARCHAR},
+      BUSINESS_INSURANCE_TIME = #{businessInsuranceTime,jdbcType=VARCHAR},
+      BUSINESS_INSURANCE_COM = #{businessInsuranceCom,jdbcType=VARCHAR},
+      CARRIER_INSURANCE = #{carrierInsurance,jdbcType=VARCHAR},
+      CARRIER_INSURANCE_TIME = #{carrierInsuranceTime,jdbcType=VARCHAR},
+      CARRIER_INSURANCE_COM = #{carrierInsuranceCom,jdbcType=VARCHAR},
+      REMARK = #{remark,jdbcType=VARCHAR},
+      EXTERNAL = #{external,jdbcType=DECIMAL},
+      REMIND_MARK = #{remindMark,jdbcType=VARCHAR},
+      DEL_STATUS = #{delStatus,jdbcType=DECIMAL},
+      STATUS = #{status,jdbcType=VARCHAR},
+      ISJK = #{isjk,jdbcType=VARCHAR},
+      ISXC = #{isxc,jdbcType=VARCHAR},
+      ISSH = #{issh,jdbcType=VARCHAR},
+      ISLC = #{islc,jdbcType=VARCHAR},
+      ISWHP = #{iswhp,jdbcType=VARCHAR},
+      STATUS_EDITTIME = #{statusEdittime,jdbcType=DATE},
+      LNG = #{lng,jdbcType=DECIMAL},
+      LAT = #{lat,jdbcType=DECIMAL},
+      GPS_TIME = #{gpsTime,jdbcType=DATE},
+      VEHICLE_BELONG = #{vehicleBelong,jdbcType=VARCHAR},
+      POSITION = #{position,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=DECIMAL}
+  </update>
+  <sql id="OracleDialectPrefix">
+    <if test="page != null">
+      select * from ( select row_.*, rownum rownum_ from ( 
+    </if>
+  </sql>
+  <sql id="OracleDialectSuffix">
+    <if test="page != null">
+      <![CDATA[ ) row_  where rownum <= #{page.end} ) where rownum_ > #{page.begin}  ]]>
+    </if>
+  </sql>
+</mapper>

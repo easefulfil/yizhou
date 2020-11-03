@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.fleet.admin.excelMapper.ContainerEProfitMapper">
+	<resultMap id="BaseResultMap"
+		type="com.mz3co.fleet.admin.excelModel.ContainerEProfitDTO">
+		<result column="BUSINESS_ID" property="businessId" jdbcType="VARCHAR" />
+		<result column="START_TIME" property="startTime" jdbcType="VARCHAR" 
+			/>
+		<result column="BILL_NO" property="billNo" jdbcType="VARCHAR" />
+		<result column="VEHICLE_NO" property="vehicleNo" jdbcType="VARCHAR" />
+		<result column="BOX_TYPE" property="boxType" jdbcType="VARCHAR" />
+		<!-- <result column="IN_EXP" property="inOrOut" jdbcType="VARCHAR" /> -->
+		<result column="IN_MONEY" property="inMoney" jdbcType="VARCHAR" />
+		<result column="OUT_MONEY" property="outMoney" jdbcType="VARCHAR" />
+		<result column="PROFIT" property="profit" jdbcType="VARCHAR" />
+		<result column="START_ADDR" property="startAddress" jdbcType="VARCHAR" />
+		<!-- <result column="End_ADDR" property="endAddress" jdbcType="VARCHAR" 
+			/> -->
+		<!-- <result column="COST_MONEY" property="money" jdbcType="VARCHAR" /> -->
+
+	</resultMap>
+	<sql id="Base_Column_List">
+		<!-- BILL_NO, VEHICLE.VEHICLE_NO, BOX_TYPE, IN_EXP, SUM(COST_MONEY) AS 
+			COST_MONEY, START_ADDR -->
+		a.BUSINESS_ID
+		BUSINESS_ID,BILL_NO,VEHICLE_NO,BOX_TYPE,in_moneny,out_money,(a.in_moneny
+		- b.out_money) as profit ,(START_ADDR || '--' || END_ADDR) START_ADDR
+
+	</sql>
+	<select id="getContainerEProfit" resultMap="BaseResultMap">
+
+		SELECT cf.BUSINESS_ID BUSINESS_ID,SUBSTR(START_TIME,1,10)
+		START_TIME,BILL_NO,v.VEHICLE_NO,BOX_TYPE,in_money,out_money,(c.in_money
+		- c.out_money) as profit ,(START_ADDR || '--' || END_ADDR)
+		START_ADDR,END_ADDR
+
+		FROM (
+		select BUSINESS_ID,sum(case when in_exp ='收' then COST_MONEY else '0' END)
+		in_money,
+		sum(case when in_exp ='付' then COST_MONEY else '0' END) out_money
+		from COSTS where DEL_STATUS = 0
+		<if test="check!=null and check =='未审核'">
+			and CHECK_FLAG in ( 0 )
+		</if>
+		<if test="check!=null and check =='已审核'">
+			and CHECK_FLAG in (1,9 )
+		</if>
+		and BUSINESS_TYPE = 'container' 
+		and HAPPEN_DATE BETWEEN "TO_DATE"(#{startDate,jdbcType=VARCHAR} ,'yyyy-MM-dd') AND "TO_DATE"(#{endDate,jdbcType=VARCHAR} ,'yyyy-MM-dd')
+		group by BUSINESS_ID
+		) c ,CONTAINER_FORMAL cf,VEHICLE v
+		where CF.DEL_STATUS = 0 and cf.VEHICLE_NO = v."ID" 
+		and c.BUSINESS_ID = cf.BUSINESS_ID and client_name = #{clientId, jdbcType=VARCHAR}
+		AND cf.BUSINESS_TYPE = #{businessType,jdbcType=VARCHAR} 
+
+		order by START_TIME asc
+	
+	</select>
+	
+	
+	<select id="getContainerEProfit_Carry" resultMap="BaseResultMap">
+
+		SELECT cf.BUSINESS_ID BUSINESS_ID,SUBSTR(START_TIME,1,10)
+		START_TIME,amount BILL_NO,v.VEHICLE_NO,ton BOX_TYPE,in_money,out_money,(c.in_money
+		- c.out_money) as profit ,(START_ADDR || '--' || END_ADDR)
+		START_ADDR,END_ADDR
+
+		FROM (
+		select BUSINESS_ID,sum(case when in_exp ='收' then COST_MONEY else '0' END)
+		in_money,
+		sum(case when in_exp ='付' then COST_MONEY else '0' END) out_money
+		from COSTS where DEL_STATUS = 0
+		<if test="check!=null and check =='未审核'">
+			and CHECK_FLAG in ( 0 )
+		</if>
+		<if test="check!=null and check =='已审核'">
+			and CHECK_FLAG in (1,9 )
+		</if>
+		<if test="check!=null and check =='全部'">
+			and  CHECK_FLAG in (0,1,9 )
+		</if>
+		and BUSINESS_TYPE = 'container' 
+		and HAPPEN_DATE BETWEEN "TO_DATE"(#{startDate,jdbcType=VARCHAR} ,'yyyy-MM-dd') AND "TO_DATE"(#{endDate,jdbcType=VARCHAR} ,'yyyy-MM-dd')
+		group by BUSINESS_ID
+		) c ,CONTAINER_FORMAL cf,VEHICLE v
+		where CF.DEL_STATUS = 0 and cf.VEHICLE_NO = v."ID" 
+		and c.BUSINESS_ID = cf.BUSINESS_ID and client_name = #{clientId, jdbcType=VARCHAR}
+		AND cf.BUSINESS_TYPE = #{businessType,jdbcType=VARCHAR} 
+
+		order by START_TIME asc
+	
+	</select>
+
+
+</mapper>

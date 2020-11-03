@@ -1,0 +1,14 @@
+<component name="ArtifactManager">
+  <artifact type="war" name="fleet-welive:war">
+    <output-path>$PROJECT_DIR$/fleet-welive Maven Webapp/target</output-path>
+    <properties id="maven-jee-properties">
+      <options>
+        <module>fleet-welive</module>
+        <packaging>war</packaging>
+      </options>
+    </properties>
+    <root id="archive" name="fleet-welive.war">
+      <element id="artifact" artifact-name="fleet-welive:war exploded" />
+    </root>
+  </artifact>
+</component>

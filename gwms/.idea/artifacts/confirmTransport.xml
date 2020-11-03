@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="war" name="confirmTransport">
+    <output-path>$USER_HOME$/artifacts/confirmTransport</output-path>
+    <root id="archive" name="gwmc_war.war">
+      <element id="artifact" artifact-name="gwmc:war exploded" />
+    </root>
+  </artifact>
+</component>

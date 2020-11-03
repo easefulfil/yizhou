@@ -1,0 +1,4 @@
+{"total":2,"rows":[
+	{"itemid":1,"doc_no":"201404150002","client":"YZ|一洲车队","type":"拖卡","box":"GP|80","ton":"3","cube":"12","time_Start":"2014-04-15","time_End":"2014-04-18","addr":"海曙区","no":"浙A78525","driver":"司机乙","time":"2014-04-15 08:30","now_status":"已装货"},
+	{"itemid":2,"doc_no":"201404150002","client":"YZ|一洲车队","type":"拖卡","box":"GP|80","ton":"3","cube":"12","time_Start":"2014-04-15","time_End":"2014-04-18","addr":"海曙区","no":"浙A78525","driver":"司机乙","time":"2014-04-15 10:30","now_status":"已发出","comment":"运输途中"}
+]}

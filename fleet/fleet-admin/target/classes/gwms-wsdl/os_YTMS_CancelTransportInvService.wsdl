@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="os_YTMS_CancelTransportInv"
+                  targetNamespace="urn:zjtobacco-com:bm_otms:transaction:i_bms_phase_2"
+                  xmlns:p2="http://release.wsRelease.ic.gwms.crea.com"
+                  xmlns:p1="urn:zjtobacco-com:bm_otms:transaction:i_bms_phase_2"
+                  xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy"
+                  xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd"
+                  xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+    <wsdl:documentation/>
+    <wsp:UsingPolicy wsdl:required="true"/>
+    <wsp:Policy wsu:Id="OP_os_YTMS_CancelTransportInv"/>
+    <wsdl:types>
+        <xsd:schema targetNamespace="http://entity.commom.gwms.crea.com/xsd"
+                    xmlns="http://entity.commom.gwms.crea.com/xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:complexType name="Header">
+                <xsd:sequence>
+                    <xsd:element name="bbType" type="xsd:string" minOccurs="0" form="qualified" nillable="true"/>
+                    <xsd:element name="msgId" type="xsd:string" minOccurs="0" form="qualified" nillable="true"/>
+                    <xsd:element name="operTime" type="xsd:string" minOccurs="0" form="qualified" nillable="true"/>
+                    <xsd:element name="sendTime" type="xsd:string" minOccurs="0" form="qualified" nillable="true"/>
+                    <xsd:element name="senderSys" type="xsd:string" minOccurs="0" form="qualified" nillable="true"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="Result">
+                <xsd:sequence>
+                    <xsd:element name="issuccess" type="xsd:string" minOccurs="0" form="qualified" nillable="true"/>
+                    <xsd:element name="message" type="xsd:string" minOccurs="0" form="qualified" nillable="true"/>
+                </xsd:sequence>
+            </xsd:complexType>
+        </xsd:schema>
+        <xsd:schema targetNamespace="http://activerecord.mybatisplus.baomidou.com/xsd"
+                    xmlns="http://activerecord.mybatisplus.baomidou.com/xsd"
+                    xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+            <xsd:complexType name="Model">
+                <xsd:sequence/>
+            </xsd:complexType>
+        </xsd:schema>
+        <xsd:schema targetNamespace="http://release.wsRelease.ic.gwms.crea.com"
+                    xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://release.wsRelease.ic.gwms.crea.com"
+                    xmlns:ax2226="http://entity.ishMATDlvInvCancel.wsRelease.ic.gwms.crea.com/xsd">
+            <xsd:import namespace="http://entity.ishMATDlvInvCancel.wsRelease.ic.gwms.crea.com/xsd"/>
+            <xsd:element name="sendData">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="iShMatdlvinvcancelWsEntity" type="ax2226:IShMatdlvinvcancelWsEntity"
+                                     minOccurs="0" form="qualified" nillable="true"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="sendDataResponse">
+                <xsd:complexType>
+                    <xsd:sequence>
+                        <xsd:element name="return" type="ax2226:DlvInvCancelResultEntity" minOccurs="0" form="qualified"
+                                     nillable="true"/>
+                    </xsd:sequence>
+                </xsd:complexType>
+            </xsd:element>
+        </xsd:schema>
+        <xsd:schema targetNamespace="http://entity.ishMATDlvInvCancel.wsRelease.ic.gwms.crea.com/xsd"
+                    xmlns:ax2225="http://entity.commom.gwms.crea.com/xsd"
+                    xmlns:ax2223="http://activerecord.mybatisplus.baomidou.com/xsd"
+                    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                    xmlns="http://entity.ishMATDlvInvCancel.wsRelease.ic.gwms.crea.com/xsd">
+            <xsd:import namespace="http://entity.commom.gwms.crea.com/xsd"/>
+            <xsd:import namespace="http://activerecord.mybatisplus.baomidou.com/xsd"/>
+            <xsd:complexType name="IShMatdlvinvcancelWsDataEntity">
+                <xsd:sequence>
+                    <xsd:element name="data" type="IShMatdlvinvcancel" minOccurs="0" maxOccurs="unbounded"
+                                 form="qualified" nillable="true"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="IShMatdlvinvcancelWsEntity">
+                <xsd:sequence>
+                    <xsd:element name="dataList" type="IShMatdlvinvcancelWsDataEntity" minOccurs="0" form="qualified"
+                                 nillable="true"/>
+                    <xsd:element name="header" type="ax2225:Header" minOccurs="0" form="qualified" nillable="true"/>
+                </xsd:sequence>
+            </xsd:complexType>
+            <xsd:complexType name="IShMatdlvinvcancel">
+                <xsd:complexContent>
+                    <xsd:extension base="ax2223:Model">
+                        <xsd:sequence>
+                            <xsd:element name="createtime" type="xsd:string" minOccurs="0" form="qualified"
+                                         nillable="true"/>
+                            <xsd:element name="dlvcorpname" type="xsd:string" minOccurs="0" form="qualified"
+                                         nillable="true"/>
+                            <xsd:element name="dlvcorpsid" type="xsd:string" minOccurs="0" form="qualified"
+                                         nillable="true"/>
+                            <xsd:element name="dlvinvlid" type="xsd:string" minOccurs="0" form="qualified"
+                                         nillable="true"/>
+                            <xsd:element name="issuccess" type="xsd:string" minOccurs="0" form="qualified"
+                                         nillable="true"/>
+                            <xsd:element name="message" type="xsd:string" minOccurs="0" form="qualified"
+                                         nillable="true"/>
+                            <xsd:element name="remark1" type="xsd:string" minOccurs="0" form="qualified"
+                                         nillable="true"/>
+                            <xsd:element name="remark2" type="xsd:string" minOccurs="0" form="qualified"
+                                         nillable="true"/>
+                            <xsd:element name="remark3" type="xsd:string" minOccurs="0" form="qualified"
+                                         nillable="true"/>
+                            <xsd:element name="tmsinvsid" type="xsd:string" minOccurs="0" form="qualified"
+                                         nillable="true"/>
+                        </xsd:sequence>
+                    </xsd:extension>
+                </xsd:complexContent>
+            </xsd:complexType>
+            <xsd:complexType name="DlvInvCancelResultEntity">
+                <xsd:complexContent>
+                    <xsd:extension base="IShMatdlvinvcancelWsEntity">
+                        <xsd:sequence>
+                            <xsd:element name="result" type="ax2225:Result" minOccurs="0" form="qualified"
+                                         nillable="true"/>
+                        </xsd:sequence>
+                    </xsd:extension>
+                </xsd:complexContent>
+            </xsd:complexType>
+        </xsd:schema>
+    </wsdl:types>
+    <wsdl:message name="p2.sendDataRequest">
+        <wsdl:documentation/>
+        <wsdl:part name="parameters" element="p2:sendData"/>
+    </wsdl:message>
+    <wsdl:message name="p2.sendDataResponse">
+        <wsdl:documentation/>
+        <wsdl:part name="parameters" element="p2:sendDataResponse"/>
+    </wsdl:message>
+    <wsdl:portType name="os_YTMS_CancelTransportInv">
+        <wsdl:documentation/>
+        <wsdl:operation name="os_YTMS_CancelTransportInv">
+            <wsdl:documentation/>
+            <wsp:Policy>
+                <wsp:PolicyReference URI="#OP_os_YTMS_CancelTransportInv"/>
+            </wsp:Policy>
+            <wsdl:input message="p1:p2.sendDataRequest"/>
+            <wsdl:output message="p1:p2.sendDataResponse"/>
+        </wsdl:operation>
+    </wsdl:portType>
+    <wsdl:binding name="os_YTMS_CancelTransportInvBinding" type="p1:os_YTMS_CancelTransportInv">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"
+                      xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"/>
+        <wsdl:operation name="os_YTMS_CancelTransportInv">
+            <soap:operation soapAction="http://sap.com/xi/WebService/soap1.1"
+                            xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"/>
+            <wsdl:input>
+                <soap:body use="literal" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+    <wsdl:service name="os_YTMS_CancelTransportInvService">
+        <wsdl:port name="HTTP_Port" binding="p1:os_YTMS_CancelTransportInvBinding">
+            <soap:address
+                    location="http://vm-piqytest.zjtobacco.com:50000/XISOAPAdapter/MessageServlet?senderParty=&amp;senderService=Srv_YTMS&amp;receiverParty=&amp;receiverService=&amp;interface=os_YTMS_CancelTransportInv&amp;interfaceNamespace=urn%3Azjtobacco-com%3Abm_otms%3Atransaction%3Ai_bms_phase_2"
+                    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"/>
+        </wsdl:port>
+        <wsdl:port name="HTTPS_Port" binding="p1:os_YTMS_CancelTransportInvBinding">
+            <soap:address
+                    location="https://vm-piqytest.zjtobacco.com:50001/XISOAPAdapter/MessageServlet?senderParty=&amp;senderService=Srv_YTMS&amp;receiverParty=&amp;receiverService=&amp;interface=os_YTMS_CancelTransportInv&amp;interfaceNamespace=urn%3Azjtobacco-com%3Abm_otms%3Atransaction%3Ai_bms_phase_2"
+                    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"/>
+        </wsdl:port>
+    </wsdl:service>
+</wsdl:definitions>

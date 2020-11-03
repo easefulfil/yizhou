@@ -1,0 +1,12 @@
+{"total":10,"rows":[
+	{"staff_code":"A001","enname":"ANDY","cnname":"刘福荣","password":111111,"department":"财务部","group":"调度组"},
+	{"staff_code":"A002","enname":"TONY","cnname":"梁朝伟","password":111111,"department":"市场部","group":"业务组"},
+	{"staff_code":"A003","enname":"ANTHONY","cnname":"黄东升","password":111111,"department":"财务部","group":"调度组"},
+	{"staff_code":"A004","enname":"WANG","cnname":"王明德","password":111111,"department":"财务部","group":"调度组"},
+	{"staff_code":"A005","enname":"MICHAEL","cnname":"张婕","password":111111,"department":"财务部","group":"调度组"},
+	{"staff_code":"A006","enname":"ANGEL","cnname":"王诗龄","password":111111,"department":"市场部","group":"调度组"},
+	{"staff_code":"A007","enname":"TINA","cnname":"陈小霞","password":111111,"department":"财务部","group":"调度组"},
+	{"staff_code":"A008","enname":"GOLDEN","cnname":"陈嘉上","password":111111,"department":"财务部","group":"调度组"},
+	{"staff_code":"A009","enname":"ERIC","cnname":"杜汶泽","password":111111,"department":"财务部","group":"调度组"},
+	{"staff_code":"A010","enname":"DING","cnname":"丁海峰","password":111111,"department":"市场部","group":"业务组"}
+]}

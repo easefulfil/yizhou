@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.fleet.dataaccess.dao.EmployeeMapper">
+	<resultMap id="BaseResultMap" type="com.mz3co.fleet.dataaccess.model.Employee">
+		<id column="E_ID" property="eId" jdbcType="DECIMAL" />
+		<result column="E_CODE" property="eCode" jdbcType="VARCHAR" />
+		<result column="E_ENAME" property="eEname" jdbcType="VARCHAR" />
+		<result column="E_CNAME" property="eCname" jdbcType="VARCHAR" />
+		<result column="DPT_CODE" property="dptCode" jdbcType="VARCHAR" />
+		<result column="IDCARD" property="idcard" jdbcType="VARCHAR" />
+		<result column="TEL" property="tel" jdbcType="VARCHAR" />
+		<result column="EMAIL" property="email" jdbcType="VARCHAR" />
+		<result column="JOIN_DATE" property="joinDate" jdbcType="DATE" />
+		<result column="EMPLOYEE_TYPE" property="employeeType"
+			jdbcType="VARCHAR" />
+		<result column="LICENSE_NO" property="licenseNo" jdbcType="VARCHAR" />
+		<result column="LICENSE_TYPE" property="licenseType" jdbcType="VARCHAR" />
+		<result column="LICENSE_DATE" property="licenseDate" jdbcType="DATE" />
+		<result column="AREA_NAME" property="areaName" jdbcType="VARCHAR" />
+		<result column="USER_NAME" property="userName" jdbcType="VARCHAR" />
+		<result column="PASSWORD" property="password" jdbcType="VARCHAR" />
+		<result column="DEL_STATUS" property="delStatus" jdbcType="DECIMAL" />
+		<result column="EDIT_TIME" property="editTime" jdbcType="DATE" />
+		<result column="ROLE_ID" property="roleId" jdbcType="DECIMAL" />
+	</resultMap>
+	<sql id="Example_Where_Clause">
+		<where>
+			<foreach collection="oredCriteria" item="criteria" separator="or">
+				<if test="criteria.valid">
+					<trim prefix="(" suffix=")" prefixOverrides="and">
+						<foreach collection="criteria.criteria" item="criterion">
+							<choose>
+								<when test="criterion.noValue">
+									and ${criterion.condition}
+								</when>
+								<when test="criterion.singleValue">
+									and ${criterion.condition} #{criterion.value}
+								</when>
+								<when test="criterion.betweenValue">
+									and ${criterion.condition} #{criterion.value} and
+									#{criterion.secondValue}
+								</when>
+								<when test="criterion.listValue">
+									and ${criterion.condition}
+									<foreach collection="criterion.value" item="listItem"
+										open="(" close=")" separator=",">
+										#{listItem}
+									</foreach>
+								</when>
+							</choose>
+						</foreach>
+					</trim>
+				</if>
+			</foreach>
+		</where>
+	</sql>
+	<sql id="Update_By_Example_Where_Clause">
+		<where>
+			<foreach collection="example.oredCriteria" item="criteria"
+				separator="or">
+				<if test="criteria.valid">
+					<trim prefix="(" suffix=")" prefixOverrides="and">
+						<foreach collection="criteria.criteria" item="criterion">
+							<choose>
+								<when test="criterion.noValue">
+									and ${criterion.condition}
+								</when>
+								<when test="criterion.singleValue">
+									and ${criterion.condition} #{criterion.value}
+								</when>
+								<when test="criterion.betweenValue">
+									and ${criterion.condition} #{criterion.value} and
+									#{criterion.secondValue}
+								</when>
+								<when test="criterion.listValue">
+									and ${criterion.condition}
+									<foreach collection="criterion.value" item="listItem"
+										open="(" close=")" separator=",">
+										#{listItem}
+									</foreach>
+								</when>
+							</choose>
+						</foreach>
+					</trim>
+				</if>
+			</foreach>
+		</where>
+	</sql>
+	<sql id="Base_Column_List">
+		E_ID, E_CODE, E_ENAME, E_CNAME, DPT_CODE, IDCARD, TEL, EMAIL, JOIN_DATE,
+		EMPLOYEE_TYPE,
+		LICENSE_NO, LICENSE_TYPE, LICENSE_DATE, AREA_NAME, USER_NAME, PASSWORD,
+		DEL_STATUS,
+		EDIT_TIME, ROLE_ID
+	</sql>
+	<select id="selectByExample" resultMap="BaseResultMap"
+		parameterType="com.mz3co.fleet.dataaccess.model.EmployeeExample">
+		<include refid="OracleDialectPrefix" />
+		select
+		<if test="distinct">
+			distinct
+		</if>
+		<include refid="Base_Column_List" />
+		from EMPLOYEE
+		<if test="_parameter != null">
+			<include refid="Example_Where_Clause" />
+		</if>
+		<if test="orderByClause != null">
+			order by ${orderByClause}
+		</if>
+		<include refid="OracleDialectSuffix" />
+	</select>
+	<select id="selectByPrimaryKey" resultMap="BaseResultMap"
+		parameterType="java.lang.Long">
+		select
+		<include refid="Base_Column_List" />
+		from EMPLOYEE
+		where E_ID = #{eId,jdbcType=DECIMAL}
+	</select>
+	<delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+		delete from EMPLOYEE
+		where E_ID = #{eId,jdbcType=DECIMAL}
+	</delete>
+	<delete id="deleteByExample" parameterType="com.mz3co.fleet.dataaccess.model.EmployeeExample">
+		delete from EMPLOYEE
+		<if test="_parameter != null">
+			<include refid="Example_Where_Clause" />
+		</if>
+	</delete>
+	<insert id="insert" parameterType="com.mz3co.fleet.dataaccess.model.Employee">
+		insert into EMPLOYEE (E_ID, E_CODE, E_ENAME,
+		E_CNAME, DPT_CODE, IDCARD,
+		TEL, EMAIL, JOIN_DATE,
+		EMPLOYEE_TYPE, LICENSE_NO, LICENSE_TYPE,
+		LICENSE_DATE, AREA_NAME, USER_NAME,
+		PASSWORD, DEL_STATUS, EDIT_TIME,
+		ROLE_ID)
+		values (#{eId,jdbcType=DECIMAL}, #{eCode,jdbcType=VARCHAR},
+		#{eEname,jdbcType=VARCHAR},
+		#{eCname,jdbcType=VARCHAR}, #{dptCode,jdbcType=VARCHAR}, #{idcard,jdbcType=VARCHAR},
+		#{tel,jdbcType=VARCHAR}, #{email,jdbcType=VARCHAR},
+		#{joinDate,jdbcType=DATE},
+		#{employeeType,jdbcType=VARCHAR}, #{licenseNo,jdbcType=VARCHAR}, #{licenseType,jdbcType=VARCHAR},
+		#{licenseDate,jdbcType=DATE}, #{areaName,jdbcType=VARCHAR},
+		#{userName,jdbcType=VARCHAR},
+		#{password,jdbcType=VARCHAR}, #{delStatus,jdbcType=DECIMAL}, #{editTime,jdbcType=DATE},
+		#{roleId,jdbcType=DECIMAL})
+	</insert>
+	<insert id="insertSelective" parameterType="com.mz3co.fleet.dataaccess.model.Employee">
+		insert into EMPLOYEE
+		<trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="eId != null">
+				E_ID,
+			</if>
+			<if test="eCode != null">
+				E_CODE,
+			</if>
+			<if test="eEname != null">
+				E_ENAME,
+			</if>
+			<if test="eCname != null">
+				E_CNAME,
+			</if>
+			<if test="dptCode != null">
+				DPT_CODE,
+			</if>
+			<if test="idcard != null">
+				IDCARD,
+			</if>
+			<if test="tel != null">
+				TEL,
+			</if>
+			<if test="email != null">
+				EMAIL,
+			</if>
+			<if test="joinDate != null">
+				JOIN_DATE,
+			</if>
+			<if test="employeeType != null">
+				EMPLOYEE_TYPE,
+			</if>
+			<if test="licenseNo != null">
+				LICENSE_NO,
+			</if>
+			<if test="licenseType != null">
+				LICENSE_TYPE,
+			</if>
+			<if test="licenseDate != null">
+				LICENSE_DATE,
+			</if>
+			<if test="areaName != null">
+				AREA_NAME,
+			</if>
+			<if test="userName != null">
+				USER_NAME,
+			</if>
+			<if test="password != null">
+				PASSWORD,
+			</if>
+			<if test="delStatus != null">
+				DEL_STATUS,
+			</if>
+			<if test="editTime != null">
+				EDIT_TIME,
+			</if>
+			<if test="roleId != null">
+				ROLE_ID,
+			</if>
+		</trim>
+		<trim prefix="values (" suffix=")" suffixOverrides=",">
+			<if test="eId != null">
+				#{eId,jdbcType=DECIMAL},
+			</if>
+			<if test="eCode != null">
+				#{eCode,jdbcType=VARCHAR},
+			</if>
+			<if test="eEname != null">
+				#{eEname,jdbcType=VARCHAR},
+			</if>
+			<if test="eCname != null">
+				#{eCname,jdbcType=VARCHAR},
+			</if>
+			<if test="dptCode != null">
+				#{dptCode,jdbcType=VARCHAR},
+			</if>
+			<if test="idcard != null">
+				#{idcard,jdbcType=VARCHAR},
+			</if>
+			<if test="tel != null">
+				#{tel,jdbcType=VARCHAR},
+			</if>
+			<if test="email != null">
+				#{email,jdbcType=VARCHAR},
+			</if>
+			<if test="joinDate != null">
+				#{joinDate,jdbcType=DATE},
+			</if>
+			<if test="employeeType != null">
+				#{employeeType,jdbcType=VARCHAR},
+			</if>
+			<if test="licenseNo != null">
+				#{licenseNo,jdbcType=VARCHAR},
+			</if>
+			<if test="licenseType != null">
+				#{licenseType,jdbcType=VARCHAR},
+			</if>
+			<if test="licenseDate != null">
+				#{licenseDate,jdbcType=DATE},
+			</if>
+			<if test="areaName != null">
+				#{areaName,jdbcType=VARCHAR},
+			</if>
+			<if test="userName != null">
+				#{userName,jdbcType=VARCHAR},
+			</if>
+			<if test="password != null">
+				#{password,jdbcType=VARCHAR},
+			</if>
+			<if test="delStatus != null">
+				#{delStatus,jdbcType=DECIMAL},
+			</if>
+			<if test="editTime != null">
+				#{editTime,jdbcType=DATE},
+			</if>
+			<if test="roleId != null">
+				#{roleId,jdbcType=DECIMAL},
+			</if>
+		</trim>
+	</insert>
+	<select id="countByExample" parameterType="com.mz3co.fleet.dataaccess.model.EmployeeExample"
+		resultType="java.lang.Integer">
+		select count(*) from EMPLOYEE
+		<if test="_parameter != null">
+			<include refid="Example_Where_Clause" />
+		</if>
+	</select>
+	<update id="updateByExampleSelective" parameterType="map">
+		update EMPLOYEE
+		<set>
+			<if test="record.eId != null">
+				E_ID = #{record.eId,jdbcType=DECIMAL},
+			</if>
+			<if test="record.eCode != null">
+				E_CODE = #{record.eCode,jdbcType=VARCHAR},
+			</if>
+			<if test="record.eEname != null">
+				E_ENAME = #{record.eEname,jdbcType=VARCHAR},
+			</if>
+			<if test="record.eCname != null">
+				E_CNAME = #{record.eCname,jdbcType=VARCHAR},
+			</if>
+			<if test="record.dptCode != null">
+				DPT_CODE = #{record.dptCode,jdbcType=VARCHAR},
+			</if>
+			<if test="record.idcard != null">
+				IDCARD = #{record.idcard,jdbcType=VARCHAR},
+			</if>
+			<if test="record.tel != null">
+				TEL = #{record.tel,jdbcType=VARCHAR},
+			</if>
+			<if test="record.email != null">
+				EMAIL = #{record.email,jdbcType=VARCHAR},
+			</if>
+			<if test="record.joinDate != null">
+				JOIN_DATE = #{record.joinDate,jdbcType=DATE},
+			</if>
+			<if test="record.employeeType != null">
+				EMPLOYEE_TYPE = #{record.employeeType,jdbcType=VARCHAR},
+			</if>
+			<if test="record.licenseNo != null">
+				LICENSE_NO = #{record.licenseNo,jdbcType=VARCHAR},
+			</if>
+			<if test="record.licenseType != null">
+				LICENSE_TYPE = #{record.licenseType,jdbcType=VARCHAR},
+			</if>
+			<if test="record.licenseDate != null">
+				LICENSE_DATE = #{record.licenseDate,jdbcType=DATE},
+			</if>
+			<if test="record.areaName != null">
+				AREA_NAME = #{record.areaName,jdbcType=VARCHAR},
+			</if>
+			<if test="record.userName != null">
+				USER_NAME = #{record.userName,jdbcType=VARCHAR},
+			</if>
+			<if test="record.password != null">
+				PASSWORD = #{record.password,jdbcType=VARCHAR},
+			</if>
+			<if test="record.delStatus != null">
+				DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL},
+			</if>
+			<if test="record.editTime != null">
+				EDIT_TIME = #{record.editTime,jdbcType=DATE},
+			</if>
+			<if test="record.roleId != null">
+				ROLE_ID = #{record.roleId,jdbcType=DECIMAL},
+			</if>
+		</set>
+		<if test="_parameter != null">
+			<include refid="Update_By_Example_Where_Clause" />
+		</if>
+	</update>
+	<update id="updateByExample" parameterType="map">
+		update EMPLOYEE
+		set E_ID = #{record.eId,jdbcType=DECIMAL},
+		E_CODE = #{record.eCode,jdbcType=VARCHAR},
+		E_ENAME = #{record.eEname,jdbcType=VARCHAR},
+		E_CNAME = #{record.eCname,jdbcType=VARCHAR},
+		DPT_CODE = #{record.dptCode,jdbcType=VARCHAR},
+		IDCARD = #{record.idcard,jdbcType=VARCHAR},
+		TEL = #{record.tel,jdbcType=VARCHAR},
+		EMAIL = #{record.email,jdbcType=VARCHAR},
+		JOIN_DATE = #{record.joinDate,jdbcType=DATE},
+		EMPLOYEE_TYPE = #{record.employeeType,jdbcType=VARCHAR},
+		LICENSE_NO = #{record.licenseNo,jdbcType=VARCHAR},
+		LICENSE_TYPE = #{record.licenseType,jdbcType=VARCHAR},
+		LICENSE_DATE = #{record.licenseDate,jdbcType=DATE},
+		AREA_NAME = #{record.areaName,jdbcType=VARCHAR},
+		USER_NAME = #{record.userName,jdbcType=VARCHAR},
+		PASSWORD = #{record.password,jdbcType=VARCHAR},
+		DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL},
+		EDIT_TIME = #{record.editTime,jdbcType=DATE},
+		ROLE_ID = #{record.roleId,jdbcType=DECIMAL}
+		<if test="_parameter != null">
+			<include refid="Update_By_Example_Where_Clause" />
+		</if>
+	</update>
+	<update id="updateByPrimaryKeySelective" parameterType="com.mz3co.fleet.dataaccess.model.Employee">
+		update EMPLOYEE
+		<set>
+			<if test="eCode != null">
+				E_CODE = #{eCode,jdbcType=VARCHAR},
+			</if>
+			<if test="eEname != null">
+				E_ENAME = #{eEname,jdbcType=VARCHAR},
+			</if>
+			<if test="eCname != null">
+				E_CNAME = #{eCname,jdbcType=VARCHAR},
+			</if>
+			<if test="dptCode != null">
+				DPT_CODE = #{dptCode,jdbcType=VARCHAR},
+			</if>
+			<if test="idcard != null">
+				IDCARD = #{idcard,jdbcType=VARCHAR},
+			</if>
+			<if test="tel != null">
+				TEL = #{tel,jdbcType=VARCHAR},
+			</if>
+			<if test="email != null">
+				EMAIL = #{email,jdbcType=VARCHAR},
+			</if>
+			<if test="joinDate != null">
+				JOIN_DATE = #{joinDate,jdbcType=DATE},
+			</if>
+			<if test="employeeType != null">
+				EMPLOYEE_TYPE = #{employeeType,jdbcType=VARCHAR},
+			</if>
+			<if test="licenseNo != null">
+				LICENSE_NO = #{licenseNo,jdbcType=VARCHAR},
+			</if>
+			<if test="licenseType != null">
+				LICENSE_TYPE = #{licenseType,jdbcType=VARCHAR},
+			</if>
+			<if test="licenseDate != null">
+				LICENSE_DATE = #{licenseDate,jdbcType=DATE},
+			</if>
+			<if test="areaName != null">
+				AREA_NAME = #{areaName,jdbcType=VARCHAR},
+			</if>
+			<if test="userName != null">
+				USER_NAME = #{userName,jdbcType=VARCHAR},
+			</if>
+			<if test="password != null">
+				PASSWORD = #{password,jdbcType=VARCHAR},
+			</if>
+			<if test="delStatus != null">
+				DEL_STATUS = #{delStatus,jdbcType=DECIMAL},
+			</if>
+			<if test="editTime != null">
+				EDIT_TIME = #{editTime,jdbcType=DATE},
+			</if>
+			<if test="roleId != null">
+				ROLE_ID = #{roleId,jdbcType=DECIMAL},
+			</if>
+		</set>
+		where E_ID = #{eId,jdbcType=DECIMAL}
+	</update>
+	<update id="updateByPrimaryKey" parameterType="com.mz3co.fleet.dataaccess.model.Employee">
+		update EMPLOYEE
+		set E_CODE = #{eCode,jdbcType=VARCHAR},
+		E_ENAME = #{eEname,jdbcType=VARCHAR},
+		E_CNAME = #{eCname,jdbcType=VARCHAR},
+		DPT_CODE = #{dptCode,jdbcType=VARCHAR},
+		IDCARD = #{idcard,jdbcType=VARCHAR},
+		TEL = #{tel,jdbcType=VARCHAR},
+		EMAIL = #{email,jdbcType=VARCHAR},
+		JOIN_DATE = #{joinDate,jdbcType=DATE},
+		EMPLOYEE_TYPE = #{employeeType,jdbcType=VARCHAR},
+		LICENSE_NO = #{licenseNo,jdbcType=VARCHAR},
+		LICENSE_TYPE = #{licenseType,jdbcType=VARCHAR},
+		LICENSE_DATE = #{licenseDate,jdbcType=DATE},
+		AREA_NAME = #{areaName,jdbcType=VARCHAR},
+		USER_NAME = #{userName,jdbcType=VARCHAR},
+		PASSWORD = #{password,jdbcType=VARCHAR},
+		DEL_STATUS = #{delStatus,jdbcType=DECIMAL},
+		EDIT_TIME = #{editTime,jdbcType=DATE},
+		ROLE_ID = #{roleId,jdbcType=DECIMAL}
+		where E_ID = #{eId,jdbcType=DECIMAL}
+	</update>
+	<sql id="OracleDialectPrefix">
+		<if test="page != null">
+			select * from ( select row_.*, rownum rownum_ from (
+		</if>
+	</sql>
+	<sql id="OracleDialectSuffix">
+		<if test="page != null">
+      <![CDATA[ ) row_  where rownum <= #{page.end} ) where rownum_ > #{page.begin}  ]]>
+		</if>
+	</sql>
+</mapper>

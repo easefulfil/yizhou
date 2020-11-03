@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="content-type" content="text/html;charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="text/javascript" src="http://code.jquery.com/jquery-1.10.2.min.js"></script>
+<script type="text/javascript" src="js/wxlogin.js"></script>
+
+<style type="text/css">
+html {
+	font-size: 100%;
+	text-align: center;
+	text-overflow: ellipsis;
+	font-family: "Microsoft yahei" "Simsun" "SimHei" sans-serif;
+}
+
+body {
+	margin: 0;
+	padding: 0;
+	background-color: #f5f5f5;
+}
+
+.header {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	width: 100%;
+	z-index: 999;
+	background-color: #cc0000;
+	font-weight: bold;
+	color:#fff;
+}
+
+.header p,.footer p {
+	line-height:2em;
+	display: block;
+	margin: 0.5em 0;
+	-webkit-margin-before: 0.5em;
+	-webkit-margin-after: 0.5em;
+	-webkit-margin-start: 0px;
+	-webkit-margin-end: 0px;
+}
+
+.content {
+	margin: 3em 0;
+	padding: 1em;
+}
+
+.footer {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	width: 100%;
+	z-index: 999;
+	background-color: #323232;
+	font-size: 0.625em;	
+	color:#fff;
+}
+
+.input-text {
+	width: 100%;
+	margin: 2em 0;
+	overflow: hidden;
+	border: 1px solid #cccccc;
+}
+
+input {
+	width: 100%;
+	height: 2em;
+	margin: 0;
+	display: block;
+	border: 0;
+	padding: 0.5em;
+}
+
+button {
+	width: 100%;
+	height: 3.2em;
+	line-height: 3em;
+}
+#btn {
+	width: 100%;
+	height: 3.2em;
+	line-height: 3em;
+}
+</style>
+<script type="text/javascript"> 
+var countdown=60; 
+function settime(obj) {
+	var phoneNumber = $('#phoneNumber').val();
+	var re = /[0-9]{11}/;
+	if(!re.test(phoneNumber)){
+		$('#msg').html('请输入完整的手机号码!');
+		return;
+	}
+    if (countdown == 0) { 
+        obj.removeAttribute("disabled");    
+        obj.innerHTML="免费获取验证码";
+        countdown = 60;
+        return;
+    } else {
+    	if(countdown == 60) {
+            $.ajax({
+            	type:"post",
+            	url:"/fleet-welive/driver/sendIdentifyCode.do?phoneNumber="+phoneNumber,
+            	success:function(){
+            		alert("成功!");
+            	}
+            });
+    	}
+        obj.setAttribute("disabled", true); 
+        obj.innerHTML="重新发送(" + countdown + ")"; 
+        countdown--; 
+    } 
+setTimeout(function() { 
+    settime(obj) }
+    ,1000) 
+}
+ 
+</script>
+</head>
+
+<body>
+
+	<div class="header">
+		<p class="h1Pos_abs">微信号与手机号绑定</p>
+	</div>
+	<div class="content">
+		<div class="divOne">
+			<div class="input-text">
+				<input class="inputUserName" type="text" name="phoneNumber" id="phoneNumber" placeholder="手机号或帐号" />
+				<input type="hidden" name="openId" value="<%=openId %>" >
+			</div>
+			<div class="input-text">
+				<input class="inputPwd" name="password" type="password" id="password" placeholder="密码" />
+			</div>
+			<button id="btn"  onclick="settime(this)" >免费获取验证码</button>
+			<p class="one" id="msg"></p>
+			<!-- <input class="button" type="button" id="login" value="登录"> -->
+			<button id="login" style="margin-top:1em;">提交</button>			
+		</div>
+	</div>
+	<div class="footer">
+		<p>copyright&nbsp;&copy;&nbsp;一洲货运</p>
+	</div>
+
+</body>
+</html>
+

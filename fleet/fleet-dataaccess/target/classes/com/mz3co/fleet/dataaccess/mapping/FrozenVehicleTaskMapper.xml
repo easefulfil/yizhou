@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.fleet.dataaccess.dao.FrozenVehicleTaskMapper" >
+  <resultMap id="BaseResultMap" type="com.mz3co.fleet.dataaccess.model.FrozenVehicleTask" >
+    <id column="ID" property="id" jdbcType="DECIMAL" />
+    <result column="BUSINESS_ID" property="businessId" jdbcType="DECIMAL" />
+    <result column="AREA_NAME" property="areaName" jdbcType="VARCHAR" />
+    <result column="AREA_CODE" property="areaCode" jdbcType="VARCHAR" />
+    <result column="ADDR_NAME" property="addrName" jdbcType="VARCHAR" />
+    <result column="ADDR_CODE" property="addrCode" jdbcType="VARCHAR" />
+    <result column="UNLOAD_NAME" property="unloadName" jdbcType="VARCHAR" />
+    <result column="UNLOAD_CODE" property="unloadCode" jdbcType="VARCHAR" />
+    <result column="STANDARD _MILEAGE" property="standardMileage" jdbcType="VARCHAR" />
+    <result column="PIECE_NUM" property="pieceNum" jdbcType="DECIMAL" />
+    <result column="COST_RATE" property="costRate" jdbcType="DECIMAL" />
+    <result column="ORDER_NUM" property="orderNum" jdbcType="DECIMAL" />
+    <result column="TASK_MILEAGE" property="taskMileage" jdbcType="VARCHAR" />
+    <result column="TASK_TON" property="taskTon" jdbcType="DECIMAL" />
+    <result column="TASK_OUTPUT" property="taskOutput" jdbcType="VARCHAR" />
+    <result column="DEL_STATUS" property="delStatus" jdbcType="DECIMAL" />
+    <result column="TRANSPORT_BILL" property="transportBill" jdbcType="VARCHAR" />
+    <result column="AGREEMENT" property="agreement" jdbcType="VARCHAR" />
+    <result column="START_FROM" property="startFrom" jdbcType="VARCHAR" />
+    <result column="AMOUNT" property="amount" jdbcType="VARCHAR" />
+    <result column="START_DATE" property="startDate" jdbcType="DATE" />
+    <result column="END_DATE" property="endDate" jdbcType="DATE" />
+    <result column="FROZENVEHICLEID" property="frozenvehicleid" jdbcType="DECIMAL" />
+    <result column="TRANSPORT_TYPE" property="transportType" jdbcType="VARCHAR" />
+    <result column="STANDARD_RATE" property="standardRate" jdbcType="DECIMAL" />
+    <result column="STANDARD_OUTPUT" property="standardOutput" jdbcType="VARCHAR" />
+  </resultMap>
+  <sql id="Example_Where_Clause" >
+    <where >
+      <foreach collection="oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause" >
+    <where >
+      <foreach collection="example.oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List" >
+    ID, BUSINESS_ID, AREA_NAME, AREA_CODE, ADDR_NAME, ADDR_CODE, UNLOAD_NAME, UNLOAD_CODE, 
+    "STANDARD _MILEAGE", PIECE_NUM, COST_RATE, ORDER_NUM, TASK_MILEAGE, TASK_TON, TASK_OUTPUT, 
+    DEL_STATUS, TRANSPORT_BILL, AGREEMENT, START_FROM, AMOUNT, START_DATE, END_DATE, 
+    FROZENVEHICLEID, TRANSPORT_TYPE, STANDARD_RATE, STANDARD_OUTPUT
+  </sql>
+  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.mz3co.fleet.dataaccess.model.FrozenVehicleTaskExample" >
+    <include refid="OracleDialectPrefix" />
+    select
+    <if test="distinct" >
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from CD.FROZEN_VEHICLE_TASK
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null" >
+      order by ${orderByClause}
+    </if>
+    <include refid="OracleDialectSuffix" />
+  </select>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.math.BigDecimal" >
+    select 
+    <include refid="Base_Column_List" />
+    from CD.FROZEN_VEHICLE_TASK
+    where ID = #{id,jdbcType=DECIMAL}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.math.BigDecimal" >
+    delete from CD.FROZEN_VEHICLE_TASK
+    where ID = #{id,jdbcType=DECIMAL}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.mz3co.fleet.dataaccess.model.FrozenVehicleTaskExample" >
+    delete from CD.FROZEN_VEHICLE_TASK
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.mz3co.fleet.dataaccess.model.FrozenVehicleTask" >
+    insert into CD.FROZEN_VEHICLE_TASK (ID, BUSINESS_ID, AREA_NAME, 
+      AREA_CODE, ADDR_NAME, ADDR_CODE, 
+      UNLOAD_NAME, UNLOAD_CODE, "STANDARD _MILEAGE", 
+      PIECE_NUM, COST_RATE, ORDER_NUM, 
+      TASK_MILEAGE, TASK_TON, TASK_OUTPUT, 
+      DEL_STATUS, TRANSPORT_BILL, AGREEMENT, 
+      START_FROM, AMOUNT, START_DATE, 
+      END_DATE, FROZENVEHICLEID, TRANSPORT_TYPE, 
+      STANDARD_RATE, STANDARD_OUTPUT)
+    values (#{id,jdbcType=DECIMAL}, #{businessId,jdbcType=DECIMAL}, #{areaName,jdbcType=VARCHAR}, 
+      #{areaCode,jdbcType=VARCHAR}, #{addrName,jdbcType=VARCHAR}, #{addrCode,jdbcType=VARCHAR}, 
+      #{unloadName,jdbcType=VARCHAR}, #{unloadCode,jdbcType=VARCHAR}, #{standardMileage,jdbcType=VARCHAR}, 
+      #{pieceNum,jdbcType=DECIMAL}, #{costRate,jdbcType=DECIMAL}, #{orderNum,jdbcType=DECIMAL}, 
+      #{taskMileage,jdbcType=VARCHAR}, #{taskTon,jdbcType=DECIMAL}, #{taskOutput,jdbcType=VARCHAR}, 
+      #{delStatus,jdbcType=DECIMAL}, #{transportBill,jdbcType=VARCHAR}, #{agreement,jdbcType=VARCHAR}, 
+      #{startFrom,jdbcType=VARCHAR}, #{amount,jdbcType=VARCHAR}, #{startDate,jdbcType=DATE}, 
+      #{endDate,jdbcType=DATE}, #{frozenvehicleid,jdbcType=DECIMAL}, #{transportType,jdbcType=VARCHAR}, 
+      #{standardRate,jdbcType=DECIMAL}, #{standardOutput,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.mz3co.fleet.dataaccess.model.FrozenVehicleTask" >
+    insert into CD.FROZEN_VEHICLE_TASK
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        ID,
+      </if>
+      <if test="businessId != null" >
+        BUSINESS_ID,
+      </if>
+      <if test="areaName != null" >
+        AREA_NAME,
+      </if>
+      <if test="areaCode != null" >
+        AREA_CODE,
+      </if>
+      <if test="addrName != null" >
+        ADDR_NAME,
+      </if>
+      <if test="addrCode != null" >
+        ADDR_CODE,
+      </if>
+      <if test="unloadName != null" >
+        UNLOAD_NAME,
+      </if>
+      <if test="unloadCode != null" >
+        UNLOAD_CODE,
+      </if>
+      <if test="standardMileage != null" >
+        "STANDARD _MILEAGE",
+      </if>
+      <if test="pieceNum != null" >
+        PIECE_NUM,
+      </if>
+      <if test="costRate != null" >
+        COST_RATE,
+      </if>
+      <if test="orderNum != null" >
+        ORDER_NUM,
+      </if>
+      <if test="taskMileage != null" >
+        TASK_MILEAGE,
+      </if>
+      <if test="taskTon != null" >
+        TASK_TON,
+      </if>
+      <if test="taskOutput != null" >
+        TASK_OUTPUT,
+      </if>
+      <if test="delStatus != null" >
+        DEL_STATUS,
+      </if>
+      <if test="transportBill != null" >
+        TRANSPORT_BILL,
+      </if>
+      <if test="agreement != null" >
+        AGREEMENT,
+      </if>
+      <if test="startFrom != null" >
+        START_FROM,
+      </if>
+      <if test="amount != null" >
+        AMOUNT,
+      </if>
+      <if test="startDate != null" >
+        START_DATE,
+      </if>
+      <if test="endDate != null" >
+        END_DATE,
+      </if>
+      <if test="frozenvehicleid != null" >
+        FROZENVEHICLEID,
+      </if>
+      <if test="transportType != null" >
+        TRANSPORT_TYPE,
+      </if>
+      <if test="standardRate != null" >
+        STANDARD_RATE,
+      </if>
+      <if test="standardOutput != null" >
+        STANDARD_OUTPUT,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        #{id,jdbcType=DECIMAL},
+      </if>
+      <if test="businessId != null" >
+        #{businessId,jdbcType=DECIMAL},
+      </if>
+      <if test="areaName != null" >
+        #{areaName,jdbcType=VARCHAR},
+      </if>
+      <if test="areaCode != null" >
+        #{areaCode,jdbcType=VARCHAR},
+      </if>
+      <if test="addrName != null" >
+        #{addrName,jdbcType=VARCHAR},
+      </if>
+      <if test="addrCode != null" >
+        #{addrCode,jdbcType=VARCHAR},
+      </if>
+      <if test="unloadName != null" >
+        #{unloadName,jdbcType=VARCHAR},
+      </if>
+      <if test="unloadCode != null" >
+        #{unloadCode,jdbcType=VARCHAR},
+      </if>
+      <if test="standardMileage != null" >
+        #{standardMileage,jdbcType=VARCHAR},
+      </if>
+      <if test="pieceNum != null" >
+        #{pieceNum,jdbcType=DECIMAL},
+      </if>
+      <if test="costRate != null" >
+        #{costRate,jdbcType=DECIMAL},
+      </if>
+      <if test="orderNum != null" >
+        #{orderNum,jdbcType=DECIMAL},
+      </if>
+      <if test="taskMileage != null" >
+        #{taskMileage,jdbcType=VARCHAR},
+      </if>
+      <if test="taskTon != null" >
+        #{taskTon,jdbcType=DECIMAL},
+      </if>
+      <if test="taskOutput != null" >
+        #{taskOutput,jdbcType=VARCHAR},
+      </if>
+      <if test="delStatus != null" >
+        #{delStatus,jdbcType=DECIMAL},
+      </if>
+      <if test="transportBill != null" >
+        #{transportBill,jdbcType=VARCHAR},
+      </if>
+      <if test="agreement != null" >
+        #{agreement,jdbcType=VARCHAR},
+      </if>
+      <if test="startFrom != null" >
+        #{startFrom,jdbcType=VARCHAR},
+      </if>
+      <if test="amount != null" >
+        #{amount,jdbcType=VARCHAR},
+      </if>
+      <if test="startDate != null" >
+        #{startDate,jdbcType=DATE},
+      </if>
+      <if test="endDate != null" >
+        #{endDate,jdbcType=DATE},
+      </if>
+      <if test="frozenvehicleid != null" >
+        #{frozenvehicleid,jdbcType=DECIMAL},
+      </if>
+      <if test="transportType != null" >
+        #{transportType,jdbcType=VARCHAR},
+      </if>
+      <if test="standardRate != null" >
+        #{standardRate,jdbcType=DECIMAL},
+      </if>
+      <if test="standardOutput != null" >
+        #{standardOutput,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.mz3co.fleet.dataaccess.model.FrozenVehicleTaskExample" resultType="java.lang.Integer" >
+    select count(*) from CD.FROZEN_VEHICLE_TASK
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map" >
+    update CD.FROZEN_VEHICLE_TASK
+    <set >
+      <if test="record.id != null" >
+        ID = #{record.id,jdbcType=DECIMAL},
+      </if>
+      <if test="record.businessId != null" >
+        BUSINESS_ID = #{record.businessId,jdbcType=DECIMAL},
+      </if>
+      <if test="record.areaName != null" >
+        AREA_NAME = #{record.areaName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.areaCode != null" >
+        AREA_CODE = #{record.areaCode,jdbcType=VARCHAR},
+      </if>
+      <if test="record.addrName != null" >
+        ADDR_NAME = #{record.addrName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.addrCode != null" >
+        ADDR_CODE = #{record.addrCode,jdbcType=VARCHAR},
+      </if>
+      <if test="record.unloadName != null" >
+        UNLOAD_NAME = #{record.unloadName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.unloadCode != null" >
+        UNLOAD_CODE = #{record.unloadCode,jdbcType=VARCHAR},
+      </if>
+      <if test="record.standardMileage != null" >
+        "STANDARD _MILEAGE" = #{record.standardMileage,jdbcType=VARCHAR},
+      </if>
+      <if test="record.pieceNum != null" >
+        PIECE_NUM = #{record.pieceNum,jdbcType=DECIMAL},
+      </if>
+      <if test="record.costRate != null" >
+        COST_RATE = #{record.costRate,jdbcType=DECIMAL},
+      </if>
+      <if test="record.orderNum != null" >
+        ORDER_NUM = #{record.orderNum,jdbcType=DECIMAL},
+      </if>
+      <if test="record.taskMileage != null" >
+        TASK_MILEAGE = #{record.taskMileage,jdbcType=VARCHAR},
+      </if>
+      <if test="record.taskTon != null" >
+        TASK_TON = #{record.taskTon,jdbcType=DECIMAL},
+      </if>
+      <if test="record.taskOutput != null" >
+        TASK_OUTPUT = #{record.taskOutput,jdbcType=VARCHAR},
+      </if>
+      <if test="record.delStatus != null" >
+        DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL},
+      </if>
+      <if test="record.transportBill != null" >
+        TRANSPORT_BILL = #{record.transportBill,jdbcType=VARCHAR},
+      </if>
+      <if test="record.agreement != null" >
+        AGREEMENT = #{record.agreement,jdbcType=VARCHAR},
+      </if>
+      <if test="record.startFrom != null" >
+        START_FROM = #{record.startFrom,jdbcType=VARCHAR},
+      </if>
+      <if test="record.amount != null" >
+        AMOUNT = #{record.amount,jdbcType=VARCHAR},
+      </if>
+      <if test="record.startDate != null" >
+        START_DATE = #{record.startDate,jdbcType=DATE},
+      </if>
+      <if test="record.endDate != null" >
+        END_DATE = #{record.endDate,jdbcType=DATE},
+      </if>
+      <if test="record.frozenvehicleid != null" >
+        FROZENVEHICLEID = #{record.frozenvehicleid,jdbcType=DECIMAL},
+      </if>
+      <if test="record.transportType != null" >
+        TRANSPORT_TYPE = #{record.transportType,jdbcType=VARCHAR},
+      </if>
+      <if test="record.standardRate != null" >
+        STANDARD_RATE = #{record.standardRate,jdbcType=DECIMAL},
+      </if>
+      <if test="record.standardOutput != null" >
+        STANDARD_OUTPUT = #{record.standardOutput,jdbcType=VARCHAR},
+      </if>
+    </set>
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map" >
+    update CD.FROZEN_VEHICLE_TASK
+    set ID = #{record.id,jdbcType=DECIMAL},
+      BUSINESS_ID = #{record.businessId,jdbcType=DECIMAL},
+      AREA_NAME = #{record.areaName,jdbcType=VARCHAR},
+      AREA_CODE = #{record.areaCode,jdbcType=VARCHAR},
+      ADDR_NAME = #{record.addrName,jdbcType=VARCHAR},
+      ADDR_CODE = #{record.addrCode,jdbcType=VARCHAR},
+      UNLOAD_NAME = #{record.unloadName,jdbcType=VARCHAR},
+      UNLOAD_CODE = #{record.unloadCode,jdbcType=VARCHAR},
+      "STANDARD _MILEAGE" = #{record.standardMileage,jdbcType=VARCHAR},
+      PIECE_NUM = #{record.pieceNum,jdbcType=DECIMAL},
+      COST_RATE = #{record.costRate,jdbcType=DECIMAL},
+      ORDER_NUM = #{record.orderNum,jdbcType=DECIMAL},
+      TASK_MILEAGE = #{record.taskMileage,jdbcType=VARCHAR},
+      TASK_TON = #{record.taskTon,jdbcType=DECIMAL},
+      TASK_OUTPUT = #{record.taskOutput,jdbcType=VARCHAR},
+      DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL},
+      TRANSPORT_BILL = #{record.transportBill,jdbcType=VARCHAR},
+      AGREEMENT = #{record.agreement,jdbcType=VARCHAR},
+      START_FROM = #{record.startFrom,jdbcType=VARCHAR},
+      AMOUNT = #{record.amount,jdbcType=VARCHAR},
+      START_DATE = #{record.startDate,jdbcType=DATE},
+      END_DATE = #{record.endDate,jdbcType=DATE},
+      FROZENVEHICLEID = #{record.frozenvehicleid,jdbcType=DECIMAL},
+      TRANSPORT_TYPE = #{record.transportType,jdbcType=VARCHAR},
+      STANDARD_RATE = #{record.standardRate,jdbcType=DECIMAL},
+      STANDARD_OUTPUT = #{record.standardOutput,jdbcType=VARCHAR}
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.mz3co.fleet.dataaccess.model.FrozenVehicleTask" >
+    update CD.FROZEN_VEHICLE_TASK
+    <set >
+      <if test="businessId != null" >
+        BUSINESS_ID = #{businessId,jdbcType=DECIMAL},
+      </if>
+      <if test="areaName != null" >
+        AREA_NAME = #{areaName,jdbcType=VARCHAR},
+      </if>
+      <if test="areaCode != null" >
+        AREA_CODE = #{areaCode,jdbcType=VARCHAR},
+      </if>
+      <if test="addrName != null" >
+        ADDR_NAME = #{addrName,jdbcType=VARCHAR},
+      </if>
+      <if test="addrCode != null" >
+        ADDR_CODE = #{addrCode,jdbcType=VARCHAR},
+      </if>
+      <if test="unloadName != null" >
+        UNLOAD_NAME = #{unloadName,jdbcType=VARCHAR},
+      </if>
+      <if test="unloadCode != null" >
+        UNLOAD_CODE = #{unloadCode,jdbcType=VARCHAR},
+      </if>
+      <if test="standardMileage != null" >
+        "STANDARD _MILEAGE" = #{standardMileage,jdbcType=VARCHAR},
+      </if>
+      <if test="pieceNum != null" >
+        PIECE_NUM = #{pieceNum,jdbcType=DECIMAL},
+      </if>
+      <if test="costRate != null" >
+        COST_RATE = #{costRate,jdbcType=DECIMAL},
+      </if>
+      <if test="orderNum != null" >
+        ORDER_NUM = #{orderNum,jdbcType=DECIMAL},
+      </if>
+      <if test="taskMileage != null" >
+        TASK_MILEAGE = #{taskMileage,jdbcType=VARCHAR},
+      </if>
+      <if test="taskTon != null" >
+        TASK_TON = #{taskTon,jdbcType=DECIMAL},
+      </if>
+      <if test="taskOutput != null" >
+        TASK_OUTPUT = #{taskOutput,jdbcType=VARCHAR},
+      </if>
+      <if test="delStatus != null" >
+        DEL_STATUS = #{delStatus,jdbcType=DECIMAL},
+      </if>
+      <if test="transportBill != null" >
+        TRANSPORT_BILL = #{transportBill,jdbcType=VARCHAR},
+      </if>
+      <if test="agreement != null" >
+        AGREEMENT = #{agreement,jdbcType=VARCHAR},
+      </if>
+      <if test="startFrom != null" >
+        START_FROM = #{startFrom,jdbcType=VARCHAR},
+      </if>
+      <if test="amount != null" >
+        AMOUNT = #{amount,jdbcType=VARCHAR},
+      </if>
+      <if test="startDate != null" >
+        START_DATE = #{startDate,jdbcType=DATE},
+      </if>
+      <if test="endDate != null" >
+        END_DATE = #{endDate,jdbcType=DATE},
+      </if>
+      <if test="frozenvehicleid != null" >
+        FROZENVEHICLEID = #{frozenvehicleid,jdbcType=DECIMAL},
+      </if>
+      <if test="transportType != null" >
+        TRANSPORT_TYPE = #{transportType,jdbcType=VARCHAR},
+      </if>
+      <if test="standardRate != null" >
+        STANDARD_RATE = #{standardRate,jdbcType=DECIMAL},
+      </if>
+      <if test="standardOutput != null" >
+        STANDARD_OUTPUT = #{standardOutput,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=DECIMAL}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.mz3co.fleet.dataaccess.model.FrozenVehicleTask" >
+    update CD.FROZEN_VEHICLE_TASK
+    set BUSINESS_ID = #{businessId,jdbcType=DECIMAL},
+      AREA_NAME = #{areaName,jdbcType=VARCHAR},
+      AREA_CODE = #{areaCode,jdbcType=VARCHAR},
+      ADDR_NAME = #{addrName,jdbcType=VARCHAR},
+      ADDR_CODE = #{addrCode,jdbcType=VARCHAR},
+      UNLOAD_NAME = #{unloadName,jdbcType=VARCHAR},
+      UNLOAD_CODE = #{unloadCode,jdbcType=VARCHAR},
+      "STANDARD _MILEAGE" = #{standardMileage,jdbcType=VARCHAR},
+      PIECE_NUM = #{pieceNum,jdbcType=DECIMAL},
+      COST_RATE = #{costRate,jdbcType=DECIMAL},
+      ORDER_NUM = #{orderNum,jdbcType=DECIMAL},
+      TASK_MILEAGE = #{taskMileage,jdbcType=VARCHAR},
+      TASK_TON = #{taskTon,jdbcType=DECIMAL},
+      TASK_OUTPUT = #{taskOutput,jdbcType=VARCHAR},
+      DEL_STATUS = #{delStatus,jdbcType=DECIMAL},
+      TRANSPORT_BILL = #{transportBill,jdbcType=VARCHAR},
+      AGREEMENT = #{agreement,jdbcType=VARCHAR},
+      START_FROM = #{startFrom,jdbcType=VARCHAR},
+      AMOUNT = #{amount,jdbcType=VARCHAR},
+      START_DATE = #{startDate,jdbcType=DATE},
+      END_DATE = #{endDate,jdbcType=DATE},
+      FROZENVEHICLEID = #{frozenvehicleid,jdbcType=DECIMAL},
+      TRANSPORT_TYPE = #{transportType,jdbcType=VARCHAR},
+      STANDARD_RATE = #{standardRate,jdbcType=DECIMAL},
+      STANDARD_OUTPUT = #{standardOutput,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=DECIMAL}
+  </update>
+  <sql id="OracleDialectPrefix" >
+    <if test="page != null" >
+      select * from ( select row_.*, rownum rownum_ from ( 
+    </if>
+  </sql>
+  <sql id="OracleDialectSuffix" >
+    <if test="page != null" >
+      <![CDATA[ ) row_  where rownum <= #{page.end} ) where rownum_ > #{page.begin}  ]]>
+    </if>
+  </sql>
+</mapper>

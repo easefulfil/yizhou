@@ -1,0 +1,25 @@
+7月10日
+1、推送车辆到达信息后，日期被改掉了
+2、确认派车时，会多次生成总单任务
+3、
+
+
+6月20日
+
+
+接收任务单时
+ receive_time  设置未当前时间
+
+ inv_quanaity
+inv_quanaity2 默认值 0 ,按照等比例转换
+
+
+
+派车表里面添加派车类型默认值  界面上添加默认值 米
+
+
+
+1、修改几张单字段 主键都去掉Transport
+   中烟任务单明细表，中烟派车单明细表均加上 taskInvId
+   TRANSPORT_INV_ITEM 表单 Quantity，Quantity2字段为object对象类型，需要修改掉
+2、

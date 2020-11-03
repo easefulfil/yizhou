@@ -1,0 +1,179 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta charset="UTF-8">
+<script type="text/javascript" src="../../bootstrap.js"></script>
+</head>
+<body>
+	<script type="text/javascript" charset="utf-8">
+		var vehicleCheck_dg;
+		var editRow = undefined;
+		$(function() {
+			vehicleCheck_dg = $('#vehicleCheck_dg').datagrid({
+			queryParams:{
+                  	queryOption:'compulsoryInsuranceTime',//默认强制保险时间
+            },
+			url : "/fleet-admin/vehicle/listremain.do",
+			title : '',
+			iconCls : '',
+			pagination : true,
+			pageSize : 20,
+			pageList : [ 10, 20, 30, 40, 50 ],
+			fit : true,
+			fitColumns : true,
+			nowarp : false,
+			border : false,
+			idField : 'id',
+			sortName : 'id',
+			sortOrder : 'desc',
+			remoteSort: false,
+			toolbar : '#yearPlan_tb',
+			onLoadSuccess : operateInsuranceRemindReady(),//该函数用于注册发送短信、微信的事件，否则无法二次解析
+			columns : [ [ {title : '编号',field : 'id',width : 200,sortable:true,checkbox:true,	},
+				          {title : '车牌号',field : 'vehicleNo',width : 100,sortable : true,},
+				          {title : '司机姓名',field : 'driver',width : 100,sortable : true,},
+				          {title : '司机电话',field : 'driverTel',width : 100,sortable : true,}, 
+				          {title : '强制保险',field : 'compulsoryInsuranceTime',width : 120,sortable : true,
+				          editor:{
+				              type:'datebox',
+				          }
+				          },
+				          {title : '商业保险',field : 'businessInsuranceTime',width : 100,sortable : true,hidden:true,
+				          editor:{
+				              type:'datebox',
+				          }},
+				          {title : '货运保险',field : 'carrierInsuranceTime',width : 100,sortable : true,hidden:true,
+				          editor:{
+				              type:'datebox',
+				          }} ] ],
+		   onDblClickRow : function(rowIndex, rowData) {//双击编辑行
+					if (editRow != undefined) {
+						vehicleCheck_dg.datagrid('endEdit', editRow);
+					}
+					if (editRow == undefined) {
+						editRow = rowIndex;
+						vehicleCheck_dg.datagrid('unselectAll');
+						vehicleCheck_dg.datagrid('selectRow',editRow);	
+						vehicleCheck_dg.datagrid('beginEdit', rowIndex);
+					}
+				},
+		   onAfterEdit : function() {
+		            saveRemind();
+		            vehicleCheck_dg.datagrid("acceptChanges");
+					vehicleCheck_dg.datagrid("unselectRow", editRow);
+					editRow = undefined;
+				},
+		   });
+     });
+     
+	 function compulsoryRemind(){//切换强制保险时间
+	  vehicleCheck_dg.datagrid('unselectAll');
+	  vehicleCheck_dg.datagrid('options').queryParams={queryOption:'compulsoryInsuranceTime',};
+	  vehicleCheck_dg.datagrid('showColumn','compulsoryInsuranceTime');
+	  vehicleCheck_dg.datagrid('hideColumn','businessInsuranceTime');
+	  vehicleCheck_dg.datagrid('hideColumn','carrierInsuranceTime');
+	  vehicleCheck_dg.datagrid('reload');
+	 }
+	 function businessRemind(){//切换商业保险时间
+	  vehicleCheck_dg.datagrid('unselectAll');
+	  vehicleCheck_dg.datagrid('options').queryParams={queryOption:'businessInsuranceTime',};
+	  vehicleCheck_dg.datagrid('showColumn','businessInsuranceTime');
+	  vehicleCheck_dg.datagrid('hideColumn','compulsoryInsuranceTime');
+	  vehicleCheck_dg.datagrid('hideColumn','carrierInsuranceTime');
+	  vehicleCheck_dg.datagrid('reload');
+	 }
+	  function carrierRemind(){//切换货运保险时间
+	  vehicleCheck_dg.datagrid('unselectAll');
+	  vehicleCheck_dg.datagrid('options').queryParams={queryOption:'carrierInsuranceTime'};
+	  vehicleCheck_dg.datagrid('showColumn','carrierInsuranceTime');
+	  vehicleCheck_dg.datagrid('hideColumn','compulsoryInsuranceTime');
+	  vehicleCheck_dg.datagrid('hideColumn','businessInsuranceTime');
+	  vehicleCheck_dg.datagrid('reload');
+	 }
+	</script>
+	<div id="yearPlan_tb">
+		<div>
+			<a href="#" class="easyui-linkbutton" onclick="compulsoryRemind()"
+				data-options="plain:true,iconCls:'icon-standard-medal-silver-1'">强制保险</a>
+			<a href="#" class="easyui-linkbutton" onclick="businessRemind()"
+				data-options="plain:true,iconCls:'icon-standard-medal-silver-2'">商业保险</a>
+			<a href="#" class="easyui-linkbutton" onclick="carrierRemind()"
+				data-options="plain:true,iconCls:'icon-standard-medal-silver-3'">货运保险</a>
+			<a id="export" href="#" class="easyui-linkbutton"
+				data-options="plain:true,iconCls:'icon-excel'">导出Excel</a> <a
+				href="#" class="easyui-menubutton"
+				data-options="menu:'#mm1' ,iconCls:'icon-weixin'">发送提醒</a> <a
+				href="#" class="easyui-linkbutton" onclick="editRemind()"
+				data-options="plain:true,iconCls:'icon-edit'">修改时间</a> <a href="#"
+				class="easyui-linkbutton" onclick="saveRemind()"
+				data-options="plain:true,iconCls:'icon-save'">保存</a> <a href="#"
+				class="easyui-linkbutton" onclick="rejectEdit()"
+				data-options="plain:true,iconCls:'icon-redo'">取消</a>
+		</div>
+		<div id="mm1" style="width:100px;">
+			<div id="sendInsuranceRemindWeixin"
+				data-options="iconCls:'icon-weixin'">发送微信</div>
+			<div id="sendInsuranceRemindSms" data-options="iconCls:'icon-sms'">发送短息</div>
+		</div>
+	</div>
+	<div class="easyui-layout" data-options="fit:true,border:false">
+		<div region="center" border="false">
+			<div id="vehicleCheckPanel" class="easyui-panel" fit="true"
+				border="false">
+				<!-- 将datagrid放在panel里确保重复加载的时候销毁 -->
+				<table id="vehicleCheck_dg"></table>
+			</div>
+		</div>
+	</div>
+	<!-- 微信发送窗口 -->
+	<div id="weixinDialog"
+		style="width:500;display: none;overflow: hidden;">
+		<form id="weixinForm" name="weixinForm" method="post">
+			<table>
+				<input name="employeeName" type="hidden" />
+				<tr>
+					<th>微信内容:</th>
+					<td><textarea name="content" id="wxContent"
+							class="easyui-validatebox" required="true"
+							style="width:700px;height:190px;" onkeydown="checkEnter(event)"></textarea>
+						<br />
+					<div>
+							<span class="badge">提示</span>：当前共选择<input id="smstips"
+								name="smstips" readonly="true" class="inputForm"
+								style="width:20px" />条记录
+						</div>
+					</td>
+				</tr>
+			</table>
+		</form>
+	</div>
+	<!-- 短信发送窗口 -->
+	<div id="smsDialog" style="width:500;display: none;overflow: hidden;">
+		<form id="smsForm" name="smsForm" method="post">
+			<table>
+				<input name="employeeName" type="hidden" />
+				<!-- <tr class="tr">
+					<th>用户名:</th>
+					<td><input name="username" type="text" value="zy87302728" /> </td>
+				</tr>
+				<tr class="tr">
+					<th>密码:</th>
+					<td><input name="Password" type="text" value="1C1D28F7C44F322A142D1126A003A588" /> </td>
+				</tr> -->
+				<tr>
+					<th>短信内容:</th>
+					<td><textarea name="Content" class="easyui-validatebox"
+							required="true" style="width:700px;height:190px;"
+							onkeydown="checkEnter(event)"></textarea> <br />
+					<div>
+							<span class="badge">提示</span>：当前共选择<input id="smstips"
+								name="smstips" readonly="true" class="inputForm"
+								style="width:20px" />条记录
+						</div>
+					</td>
+				</tr>
+			</table>
+		</form>
+	</div>
+</body>
+</html>

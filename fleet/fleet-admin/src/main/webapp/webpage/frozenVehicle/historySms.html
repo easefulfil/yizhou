@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>查询历史短信</title>
+    <script type="text/javascript" src="../../bootstrap.js"></script>
+</head>
+<body>
+<script type="text/javascript">
+    var historySms_dg;
+    var incomingNum = sy.getUrlParam("incomingNum");
+    $(".tr").css('display','none');//不显示用户名和密码
+    $(function () {
+        historySms_dg = $("#historySms_dg").datagrid({
+            title: '',
+            width: 1200,
+            height: 400,
+            fit:true,
+            border:false,
+            fitColumns : true,
+            nowrap: false,
+            method: "get",
+            url: "/fleet-webservice/v1/Message/listTimeMessage.do",
+            //url: "/fleet-webservice/v1/Message/listTimeMessage.do?phone="+incomingNum,
+            idField: 'id',
+            remoteSort: false,
+            multiSort: true,
+            pagination: true,
+            rownumbers:true,
+            sortName : 'id',
+            sortOrder : 'desc',
+            singleSelect:true,
+            toolbar:'#historySms_tb',
+            columns: [[
+                { field: 'id', hidden:true},
+                { field: 'receiveDay', title: '接收日期', width: 60, sortable: true},
+                { field: 'receiveTime', title: '接收时间', width: 60, sortable: true},
+                { field: 'incomingNum', title: '手机号', width: 60, sortable: true},
+                { field: 'receiveContent', title: '短信内容', width: 200, sortable: true},
+            ]],
+        });
+    });
+
+    function searchMessage() {
+        if($("#endTime").datebox('getValue')=="")
+            $("#endTime").datebox('setValue',todayTimeEn);
+        $('#historySms_dg').datagrid('load', serializeObject($('#historySmsForm')));
+        console.info(  serializeObject($('#historySmsForm'))  );
+    }
+    function clearSearch() {
+        $('#historySmsForm').form('clear');
+        $('#historySms_dg').datagrid('load', {});
+    }
+</script>
+<div id="historySms_tb">
+    <form id="historySmsForm" name="historySmsForm">
+        <table>
+            <tr class="tr">
+                <th>用户名:</th>
+                <td><input name="username" type="text" value="zy87302728" />
+                </td>
+            </tr>
+            <tr class="tr">
+                <th>密码:</th>
+                <td><input name="Password" type="text"
+                           value="1C1D28F7C44F322A142D1126A003A588" /></td>
+            </tr>
+            <tr>
+                <th>起始时间:</th>
+                <td><input id="startTime" name="startTime"
+                           class="easyui-datebox" />
+                </td>
+                <th>截止时间:</th>
+                <td><input id="endTime" name="endTime" class="easyui-datebox" />
+                <th>手机号:</th>
+                <td><input name="phone" type="text" /> <a
+                        class="easyui-linkbutton" iconCls="icon-search"
+                        onclick="searchMessage();">查询</a> <a class="easyui-linkbutton"
+                                                             iconCls="icon-redo" onclick="clearSearch();">取消</a>
+                </td>
+            </tr>
+        </table>
+    </form>
+</div>
+<div class="easyui-layout" fit="true" border="false">
+    <div region="center" title="" border="false">
+        <table id="historySms_dg"></table>
+    </div>
+</div>
+</body>
+</html>

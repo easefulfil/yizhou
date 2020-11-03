@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.fleet.dataaccess.dao.MileagePriceMapper" >
+  <resultMap id="BaseResultMap" type="com.mz3co.fleet.dataaccess.model.MileagePrice" >
+    <id column="ID" property="id" jdbcType="DECIMAL" />
+    <result column="START_TIME" property="startTime" jdbcType="DATE" />
+    <result column="END_TIME" property="endTime" jdbcType="DATE" />
+    <result column="PRICE" property="price" jdbcType="VARCHAR" />
+    <result column="MILEAGE_ID" property="mileageId" jdbcType="DECIMAL" />
+    <result column="DEL_STATUS" property="delStatus" jdbcType="DECIMAL" />
+    <result column="PRICE_TYPE" property="priceType" jdbcType="VARCHAR" />
+    <result column="MILES" property="miles" jdbcType="VARCHAR" />
+  </resultMap>
+  <sql id="Example_Where_Clause" >
+    <where >
+      <foreach collection="oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause" >
+    <where >
+      <foreach collection="example.oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List" >
+    ID, START_TIME, END_TIME, PRICE, MILEAGE_ID, DEL_STATUS, PRICE_TYPE, MILES
+  </sql>
+  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.mz3co.fleet.dataaccess.model.MileagePriceExample" >
+    <include refid="OracleDialectPrefix" />
+    select
+    <if test="distinct" >
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from CD.MILEAGE_PRICE
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null" >
+      order by ${orderByClause}
+    </if>
+    <include refid="OracleDialectSuffix" />
+  </select>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Long" >
+    select 
+    <include refid="Base_Column_List" />
+    from CD.MILEAGE_PRICE
+    where ID = #{id,jdbcType=DECIMAL}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long" >
+    delete from CD.MILEAGE_PRICE
+    where ID = #{id,jdbcType=DECIMAL}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.mz3co.fleet.dataaccess.model.MileagePriceExample" >
+    delete from CD.MILEAGE_PRICE
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.mz3co.fleet.dataaccess.model.MileagePrice" >
+    insert into CD.MILEAGE_PRICE (ID, START_TIME, END_TIME, 
+      PRICE, MILEAGE_ID, DEL_STATUS, 
+      PRICE_TYPE, MILES)
+    values (#{id,jdbcType=DECIMAL}, #{startTime,jdbcType=DATE}, #{endTime,jdbcType=DATE}, 
+      #{price,jdbcType=VARCHAR}, #{mileageId,jdbcType=DECIMAL}, #{delStatus,jdbcType=DECIMAL}, 
+      #{priceType,jdbcType=VARCHAR}, #{miles,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.mz3co.fleet.dataaccess.model.MileagePrice" >
+    insert into CD.MILEAGE_PRICE
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        ID,
+      </if>
+      <if test="startTime != null" >
+        START_TIME,
+      </if>
+      <if test="endTime != null" >
+        END_TIME,
+      </if>
+      <if test="price != null" >
+        PRICE,
+      </if>
+      <if test="mileageId != null" >
+        MILEAGE_ID,
+      </if>
+      <if test="delStatus != null" >
+        DEL_STATUS,
+      </if>
+      <if test="priceType != null" >
+        PRICE_TYPE,
+      </if>
+      <if test="miles != null" >
+        MILES,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        #{id,jdbcType=DECIMAL},
+      </if>
+      <if test="startTime != null" >
+        #{startTime,jdbcType=DATE},
+      </if>
+      <if test="endTime != null" >
+        #{endTime,jdbcType=DATE},
+      </if>
+      <if test="price != null" >
+        #{price,jdbcType=VARCHAR},
+      </if>
+      <if test="mileageId != null" >
+        #{mileageId,jdbcType=DECIMAL},
+      </if>
+      <if test="delStatus != null" >
+        #{delStatus,jdbcType=DECIMAL},
+      </if>
+      <if test="priceType != null" >
+        #{priceType,jdbcType=VARCHAR},
+      </if>
+      <if test="miles != null" >
+        #{miles,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.mz3co.fleet.dataaccess.model.MileagePriceExample" resultType="java.lang.Integer" >
+    select count(*) from CD.MILEAGE_PRICE
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map" >
+    update CD.MILEAGE_PRICE
+    <set >
+      <if test="record.id != null" >
+        ID = #{record.id,jdbcType=DECIMAL},
+      </if>
+      <if test="record.startTime != null" >
+        START_TIME = #{record.startTime,jdbcType=DATE},
+      </if>
+      <if test="record.endTime != null" >
+        END_TIME = #{record.endTime,jdbcType=DATE},
+      </if>
+      <if test="record.price != null" >
+        PRICE = #{record.price,jdbcType=VARCHAR},
+      </if>
+      <if test="record.mileageId != null" >
+        MILEAGE_ID = #{record.mileageId,jdbcType=DECIMAL},
+      </if>
+      <if test="record.delStatus != null" >
+        DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL},
+      </if>
+      <if test="record.priceType != null" >
+        PRICE_TYPE = #{record.priceType,jdbcType=VARCHAR},
+      </if>
+      <if test="record.miles != null" >
+        MILES = #{record.miles,jdbcType=VARCHAR},
+      </if>
+    </set>
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map" >
+    update CD.MILEAGE_PRICE
+    set ID = #{record.id,jdbcType=DECIMAL},
+      START_TIME = #{record.startTime,jdbcType=DATE},
+      END_TIME = #{record.endTime,jdbcType=DATE},
+      PRICE = #{record.price,jdbcType=VARCHAR},
+      MILEAGE_ID = #{record.mileageId,jdbcType=DECIMAL},
+      DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL},
+      PRICE_TYPE = #{record.priceType,jdbcType=VARCHAR},
+      MILES = #{record.miles,jdbcType=VARCHAR}
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.mz3co.fleet.dataaccess.model.MileagePrice" >
+    update CD.MILEAGE_PRICE
+    <set >
+      <if test="startTime != null" >
+        START_TIME = #{startTime,jdbcType=DATE},
+      </if>
+      <if test="endTime != null" >
+        END_TIME = #{endTime,jdbcType=DATE},
+      </if>
+      <if test="price != null" >
+        PRICE = #{price,jdbcType=VARCHAR},
+      </if>
+      <if test="mileageId != null" >
+        MILEAGE_ID = #{mileageId,jdbcType=DECIMAL},
+      </if>
+      <if test="delStatus != null" >
+        DEL_STATUS = #{delStatus,jdbcType=DECIMAL},
+      </if>
+      <if test="priceType != null" >
+        PRICE_TYPE = #{priceType,jdbcType=VARCHAR},
+      </if>
+      <if test="miles != null" >
+        MILES = #{miles,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=DECIMAL}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.mz3co.fleet.dataaccess.model.MileagePrice" >
+    update CD.MILEAGE_PRICE
+    set START_TIME = #{startTime,jdbcType=DATE},
+      END_TIME = #{endTime,jdbcType=DATE},
+      PRICE = #{price,jdbcType=VARCHAR},
+      MILEAGE_ID = #{mileageId,jdbcType=DECIMAL},
+      DEL_STATUS = #{delStatus,jdbcType=DECIMAL},
+      PRICE_TYPE = #{priceType,jdbcType=VARCHAR},
+      MILES = #{miles,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=DECIMAL}
+  </update>
+  <sql id="OracleDialectPrefix" >
+    <if test="page != null" >
+      select * from ( select row_.*, rownum rownum_ from ( 
+    </if>
+  </sql>
+  <sql id="OracleDialectSuffix" >
+    <if test="page != null" >
+      <![CDATA[ ) row_  where rownum <= #{page.end} ) where rownum_ > #{page.begin}  ]]>
+    </if>
+  </sql>
+</mapper>

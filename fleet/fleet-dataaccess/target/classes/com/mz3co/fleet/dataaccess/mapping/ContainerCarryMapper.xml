@@ -1,0 +1,634 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.fleet.dataaccess.dao.ContainerCarryMapper" >
+  <resultMap id="BaseResultMap" type="com.mz3co.fleet.dataaccess.model.ContainerCarry" >
+    <id column="ID" property="id" jdbcType="DECIMAL" />
+    <result column="CARRY_TYPE" property="carryType" jdbcType="VARCHAR" />
+    <result column="PRODUCT" property="product" jdbcType="VARCHAR" />
+    <result column="IN_OR_OUT" property="inOrOut" jdbcType="VARCHAR" />
+    <result column="START_ADDR" property="startAddr" jdbcType="VARCHAR" />
+    <result column="END_ADDR" property="endAddr" jdbcType="VARCHAR" />
+    <result column="START_TIME" property="startTime" jdbcType="VARCHAR" />
+    <result column="END_TIME" property="endTime" jdbcType="VARCHAR" />
+    <result column="AMOUNT" property="amount" jdbcType="VARCHAR" />
+    <result column="PUT_TYPE" property="putType" jdbcType="VARCHAR" />
+    <result column="REMARK" property="remark" jdbcType="VARCHAR" />
+    <result column="MONEY" property="money" jdbcType="VARCHAR" />
+    <result column="OTHER_COST" property="otherCost" jdbcType="VARCHAR" />
+    <result column="DEL_STATUS" property="delStatus" jdbcType="DECIMAL" />
+    <result column="EDIT_TIME" property="editTime" jdbcType="VARCHAR" />
+    <result column="BUSINESS_ID" property="businessId" jdbcType="DECIMAL" />
+    <result column="CLIENT" property="client" jdbcType="VARCHAR" />
+    <result column="CARRY_TON" property="carryTon" jdbcType="VARCHAR" />
+    <result column="CARRY_RATE" property="carryRate" jdbcType="VARCHAR" />
+    <result column="MILES" property="miles" jdbcType="VARCHAR" />
+    <result column="BACK_FLAG" property="backFlag" jdbcType="VARCHAR" />
+    <result column="MONEY_TOTAL" property="moneyTotal" jdbcType="VARCHAR" />
+    <result column="SELF_CODE" property="selfCode" jdbcType="VARCHAR" />
+    <result column="VEHICLE_NO" property="vehicleNo" jdbcType="VARCHAR" />
+    <result column="FLEET_NAME" property="fleetName" jdbcType="VARCHAR" />
+    <result column="BILL_NO" property="billNo" jdbcType="VARCHAR" />
+    <result column="BOX_NO" property="boxNo" jdbcType="VARCHAR" />
+    <result column="DRIVER_NAME" property="driverName" jdbcType="VARCHAR" />
+    <result column="DRIVER_TEL" property="driverTel" jdbcType="VARCHAR" />
+    <result column="CLIENT_TEL" property="clientTel" jdbcType="VARCHAR" />
+    <result column="CLIENT_EMAIL" property="clientEmail" jdbcType="VARCHAR" />
+  </resultMap>
+  <sql id="Example_Where_Clause" >
+    <where >
+      <foreach collection="oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause" >
+    <where >
+      <foreach collection="example.oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List" >
+    ID, CARRY_TYPE, PRODUCT, IN_OR_OUT, START_ADDR, END_ADDR, START_TIME, END_TIME, AMOUNT, 
+    PUT_TYPE, REMARK, MONEY, OTHER_COST, DEL_STATUS, EDIT_TIME, BUSINESS_ID, CLIENT, 
+    CARRY_TON, CARRY_RATE, MILES, BACK_FLAG, MONEY_TOTAL, SELF_CODE, VEHICLE_NO, FLEET_NAME, 
+    BILL_NO, BOX_NO, DRIVER_NAME, DRIVER_TEL, CLIENT_TEL, CLIENT_EMAIL
+  </sql>
+  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.mz3co.fleet.dataaccess.model.ContainerCarryExample" >
+    <include refid="OracleDialectPrefix" />
+    select
+    <if test="distinct" >
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from CONTAINER_CARRY
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null" >
+      order by ${orderByClause}
+    </if>
+    <include refid="OracleDialectSuffix" />
+  </select>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.math.BigDecimal" >
+    select 
+    <include refid="Base_Column_List" />
+    from CONTAINER_CARRY
+    where ID = #{id,jdbcType=DECIMAL}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.math.BigDecimal" >
+    delete from CONTAINER_CARRY
+    where ID = #{id,jdbcType=DECIMAL}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.mz3co.fleet.dataaccess.model.ContainerCarryExample" >
+    delete from CONTAINER_CARRY
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.mz3co.fleet.dataaccess.model.ContainerCarry" >
+    insert into CONTAINER_CARRY (ID, CARRY_TYPE, PRODUCT, 
+      IN_OR_OUT, START_ADDR, END_ADDR, 
+      START_TIME, END_TIME, AMOUNT, 
+      PUT_TYPE, REMARK, MONEY, 
+      OTHER_COST, DEL_STATUS, EDIT_TIME, 
+      BUSINESS_ID, CLIENT, CARRY_TON, 
+      CARRY_RATE, MILES, BACK_FLAG, 
+      MONEY_TOTAL, SELF_CODE, VEHICLE_NO, 
+      FLEET_NAME, BILL_NO, BOX_NO, 
+      DRIVER_NAME, DRIVER_TEL, CLIENT_TEL, 
+      CLIENT_EMAIL)
+    values (#{id,jdbcType=DECIMAL}, #{carryType,jdbcType=VARCHAR}, #{product,jdbcType=VARCHAR}, 
+      #{inOrOut,jdbcType=VARCHAR}, #{startAddr,jdbcType=VARCHAR}, #{endAddr,jdbcType=VARCHAR}, 
+      #{startTime,jdbcType=VARCHAR}, #{endTime,jdbcType=VARCHAR}, #{amount,jdbcType=VARCHAR}, 
+      #{putType,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR}, #{money,jdbcType=VARCHAR}, 
+      #{otherCost,jdbcType=VARCHAR}, #{delStatus,jdbcType=DECIMAL}, #{editTime,jdbcType=VARCHAR}, 
+      #{businessId,jdbcType=DECIMAL}, #{client,jdbcType=VARCHAR}, #{carryTon,jdbcType=VARCHAR}, 
+      #{carryRate,jdbcType=VARCHAR}, #{miles,jdbcType=VARCHAR}, #{backFlag,jdbcType=VARCHAR}, 
+      #{moneyTotal,jdbcType=VARCHAR}, #{selfCode,jdbcType=VARCHAR}, #{vehicleNo,jdbcType=VARCHAR}, 
+      #{fleetName,jdbcType=VARCHAR}, #{billNo,jdbcType=VARCHAR}, #{boxNo,jdbcType=VARCHAR}, 
+      #{driverName,jdbcType=VARCHAR}, #{driverTel,jdbcType=VARCHAR}, #{clientTel,jdbcType=VARCHAR}, 
+      #{clientEmail,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.mz3co.fleet.dataaccess.model.ContainerCarry" >
+    insert into CONTAINER_CARRY
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        ID,
+      </if>
+      <if test="carryType != null" >
+        CARRY_TYPE,
+      </if>
+      <if test="product != null" >
+        PRODUCT,
+      </if>
+      <if test="inOrOut != null" >
+        IN_OR_OUT,
+      </if>
+      <if test="startAddr != null" >
+        START_ADDR,
+      </if>
+      <if test="endAddr != null" >
+        END_ADDR,
+      </if>
+      <if test="startTime != null" >
+        START_TIME,
+      </if>
+      <if test="endTime != null" >
+        END_TIME,
+      </if>
+      <if test="amount != null" >
+        AMOUNT,
+      </if>
+      <if test="putType != null" >
+        PUT_TYPE,
+      </if>
+      <if test="remark != null" >
+        REMARK,
+      </if>
+      <if test="money != null" >
+        MONEY,
+      </if>
+      <if test="otherCost != null" >
+        OTHER_COST,
+      </if>
+      <if test="delStatus != null" >
+        DEL_STATUS,
+      </if>
+      <if test="editTime != null" >
+        EDIT_TIME,
+      </if>
+      <if test="businessId != null" >
+        BUSINESS_ID,
+      </if>
+      <if test="client != null" >
+        CLIENT,
+      </if>
+      <if test="carryTon != null" >
+        CARRY_TON,
+      </if>
+      <if test="carryRate != null" >
+        CARRY_RATE,
+      </if>
+      <if test="miles != null" >
+        MILES,
+      </if>
+      <if test="backFlag != null" >
+        BACK_FLAG,
+      </if>
+      <if test="moneyTotal != null" >
+        MONEY_TOTAL,
+      </if>
+      <if test="selfCode != null" >
+        SELF_CODE,
+      </if>
+      <if test="vehicleNo != null" >
+        VEHICLE_NO,
+      </if>
+      <if test="fleetName != null" >
+        FLEET_NAME,
+      </if>
+      <if test="billNo != null" >
+        BILL_NO,
+      </if>
+      <if test="boxNo != null" >
+        BOX_NO,
+      </if>
+      <if test="driverName != null" >
+        DRIVER_NAME,
+      </if>
+      <if test="driverTel != null" >
+        DRIVER_TEL,
+      </if>
+      <if test="clientTel != null" >
+        CLIENT_TEL,
+      </if>
+      <if test="clientEmail != null" >
+        CLIENT_EMAIL,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        #{id,jdbcType=DECIMAL},
+      </if>
+      <if test="carryType != null" >
+        #{carryType,jdbcType=VARCHAR},
+      </if>
+      <if test="product != null" >
+        #{product,jdbcType=VARCHAR},
+      </if>
+      <if test="inOrOut != null" >
+        #{inOrOut,jdbcType=VARCHAR},
+      </if>
+      <if test="startAddr != null" >
+        #{startAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="endAddr != null" >
+        #{endAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="startTime != null" >
+        #{startTime,jdbcType=VARCHAR},
+      </if>
+      <if test="endTime != null" >
+        #{endTime,jdbcType=VARCHAR},
+      </if>
+      <if test="amount != null" >
+        #{amount,jdbcType=VARCHAR},
+      </if>
+      <if test="putType != null" >
+        #{putType,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null" >
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="money != null" >
+        #{money,jdbcType=VARCHAR},
+      </if>
+      <if test="otherCost != null" >
+        #{otherCost,jdbcType=VARCHAR},
+      </if>
+      <if test="delStatus != null" >
+        #{delStatus,jdbcType=DECIMAL},
+      </if>
+      <if test="editTime != null" >
+        #{editTime,jdbcType=VARCHAR},
+      </if>
+      <if test="businessId != null" >
+        #{businessId,jdbcType=DECIMAL},
+      </if>
+      <if test="client != null" >
+        #{client,jdbcType=VARCHAR},
+      </if>
+      <if test="carryTon != null" >
+        #{carryTon,jdbcType=VARCHAR},
+      </if>
+      <if test="carryRate != null" >
+        #{carryRate,jdbcType=VARCHAR},
+      </if>
+      <if test="miles != null" >
+        #{miles,jdbcType=VARCHAR},
+      </if>
+      <if test="backFlag != null" >
+        #{backFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="moneyTotal != null" >
+        #{moneyTotal,jdbcType=VARCHAR},
+      </if>
+      <if test="selfCode != null" >
+        #{selfCode,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleNo != null" >
+        #{vehicleNo,jdbcType=VARCHAR},
+      </if>
+      <if test="fleetName != null" >
+        #{fleetName,jdbcType=VARCHAR},
+      </if>
+      <if test="billNo != null" >
+        #{billNo,jdbcType=VARCHAR},
+      </if>
+      <if test="boxNo != null" >
+        #{boxNo,jdbcType=VARCHAR},
+      </if>
+      <if test="driverName != null" >
+        #{driverName,jdbcType=VARCHAR},
+      </if>
+      <if test="driverTel != null" >
+        #{driverTel,jdbcType=VARCHAR},
+      </if>
+      <if test="clientTel != null" >
+        #{clientTel,jdbcType=VARCHAR},
+      </if>
+      <if test="clientEmail != null" >
+        #{clientEmail,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.mz3co.fleet.dataaccess.model.ContainerCarryExample" resultType="java.lang.Integer" >
+    select count(*) from CONTAINER_CARRY
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map" >
+    update CONTAINER_CARRY
+    <set >
+      <if test="record.id != null" >
+        ID = #{record.id,jdbcType=DECIMAL},
+      </if>
+      <if test="record.carryType != null" >
+        CARRY_TYPE = #{record.carryType,jdbcType=VARCHAR},
+      </if>
+      <if test="record.product != null" >
+        PRODUCT = #{record.product,jdbcType=VARCHAR},
+      </if>
+      <if test="record.inOrOut != null" >
+        IN_OR_OUT = #{record.inOrOut,jdbcType=VARCHAR},
+      </if>
+      <if test="record.startAddr != null" >
+        START_ADDR = #{record.startAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="record.endAddr != null" >
+        END_ADDR = #{record.endAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="record.startTime != null" >
+        START_TIME = #{record.startTime,jdbcType=VARCHAR},
+      </if>
+      <if test="record.endTime != null" >
+        END_TIME = #{record.endTime,jdbcType=VARCHAR},
+      </if>
+      <if test="record.amount != null" >
+        AMOUNT = #{record.amount,jdbcType=VARCHAR},
+      </if>
+      <if test="record.putType != null" >
+        PUT_TYPE = #{record.putType,jdbcType=VARCHAR},
+      </if>
+      <if test="record.remark != null" >
+        REMARK = #{record.remark,jdbcType=VARCHAR},
+      </if>
+      <if test="record.money != null" >
+        MONEY = #{record.money,jdbcType=VARCHAR},
+      </if>
+      <if test="record.otherCost != null" >
+        OTHER_COST = #{record.otherCost,jdbcType=VARCHAR},
+      </if>
+      <if test="record.delStatus != null" >
+        DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL},
+      </if>
+      <if test="record.editTime != null" >
+        EDIT_TIME = #{record.editTime,jdbcType=VARCHAR},
+      </if>
+      <if test="record.businessId != null" >
+        BUSINESS_ID = #{record.businessId,jdbcType=DECIMAL},
+      </if>
+      <if test="record.client != null" >
+        CLIENT = #{record.client,jdbcType=VARCHAR},
+      </if>
+      <if test="record.carryTon != null" >
+        CARRY_TON = #{record.carryTon,jdbcType=VARCHAR},
+      </if>
+      <if test="record.carryRate != null" >
+        CARRY_RATE = #{record.carryRate,jdbcType=VARCHAR},
+      </if>
+      <if test="record.miles != null" >
+        MILES = #{record.miles,jdbcType=VARCHAR},
+      </if>
+      <if test="record.backFlag != null" >
+        BACK_FLAG = #{record.backFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="record.moneyTotal != null" >
+        MONEY_TOTAL = #{record.moneyTotal,jdbcType=VARCHAR},
+      </if>
+      <if test="record.selfCode != null" >
+        SELF_CODE = #{record.selfCode,jdbcType=VARCHAR},
+      </if>
+      <if test="record.vehicleNo != null" >
+        VEHICLE_NO = #{record.vehicleNo,jdbcType=VARCHAR},
+      </if>
+      <if test="record.fleetName != null" >
+        FLEET_NAME = #{record.fleetName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.billNo != null" >
+        BILL_NO = #{record.billNo,jdbcType=VARCHAR},
+      </if>
+      <if test="record.boxNo != null" >
+        BOX_NO = #{record.boxNo,jdbcType=VARCHAR},
+      </if>
+      <if test="record.driverName != null" >
+        DRIVER_NAME = #{record.driverName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.driverTel != null" >
+        DRIVER_TEL = #{record.driverTel,jdbcType=VARCHAR},
+      </if>
+      <if test="record.clientTel != null" >
+        CLIENT_TEL = #{record.clientTel,jdbcType=VARCHAR},
+      </if>
+      <if test="record.clientEmail != null" >
+        CLIENT_EMAIL = #{record.clientEmail,jdbcType=VARCHAR},
+      </if>
+    </set>
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map" >
+    update CONTAINER_CARRY
+    set ID = #{record.id,jdbcType=DECIMAL},
+      CARRY_TYPE = #{record.carryType,jdbcType=VARCHAR},
+      PRODUCT = #{record.product,jdbcType=VARCHAR},
+      IN_OR_OUT = #{record.inOrOut,jdbcType=VARCHAR},
+      START_ADDR = #{record.startAddr,jdbcType=VARCHAR},
+      END_ADDR = #{record.endAddr,jdbcType=VARCHAR},
+      START_TIME = #{record.startTime,jdbcType=VARCHAR},
+      END_TIME = #{record.endTime,jdbcType=VARCHAR},
+      AMOUNT = #{record.amount,jdbcType=VARCHAR},
+      PUT_TYPE = #{record.putType,jdbcType=VARCHAR},
+      REMARK = #{record.remark,jdbcType=VARCHAR},
+      MONEY = #{record.money,jdbcType=VARCHAR},
+      OTHER_COST = #{record.otherCost,jdbcType=VARCHAR},
+      DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL},
+      EDIT_TIME = #{record.editTime,jdbcType=VARCHAR},
+      BUSINESS_ID = #{record.businessId,jdbcType=DECIMAL},
+      CLIENT = #{record.client,jdbcType=VARCHAR},
+      CARRY_TON = #{record.carryTon,jdbcType=VARCHAR},
+      CARRY_RATE = #{record.carryRate,jdbcType=VARCHAR},
+      MILES = #{record.miles,jdbcType=VARCHAR},
+      BACK_FLAG = #{record.backFlag,jdbcType=VARCHAR},
+      MONEY_TOTAL = #{record.moneyTotal,jdbcType=VARCHAR},
+      SELF_CODE = #{record.selfCode,jdbcType=VARCHAR},
+      VEHICLE_NO = #{record.vehicleNo,jdbcType=VARCHAR},
+      FLEET_NAME = #{record.fleetName,jdbcType=VARCHAR},
+      BILL_NO = #{record.billNo,jdbcType=VARCHAR},
+      BOX_NO = #{record.boxNo,jdbcType=VARCHAR},
+      DRIVER_NAME = #{record.driverName,jdbcType=VARCHAR},
+      DRIVER_TEL = #{record.driverTel,jdbcType=VARCHAR},
+      CLIENT_TEL = #{record.clientTel,jdbcType=VARCHAR},
+      CLIENT_EMAIL = #{record.clientEmail,jdbcType=VARCHAR}
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.mz3co.fleet.dataaccess.model.ContainerCarry" >
+    update CONTAINER_CARRY
+    <set >
+      <if test="carryType != null" >
+        CARRY_TYPE = #{carryType,jdbcType=VARCHAR},
+      </if>
+      <if test="product != null" >
+        PRODUCT = #{product,jdbcType=VARCHAR},
+      </if>
+      <if test="inOrOut != null" >
+        IN_OR_OUT = #{inOrOut,jdbcType=VARCHAR},
+      </if>
+      <if test="startAddr != null" >
+        START_ADDR = #{startAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="endAddr != null" >
+        END_ADDR = #{endAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="startTime != null" >
+        START_TIME = #{startTime,jdbcType=VARCHAR},
+      </if>
+      <if test="endTime != null" >
+        END_TIME = #{endTime,jdbcType=VARCHAR},
+      </if>
+      <if test="amount != null" >
+        AMOUNT = #{amount,jdbcType=VARCHAR},
+      </if>
+      <if test="putType != null" >
+        PUT_TYPE = #{putType,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null" >
+        REMARK = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="money != null" >
+        MONEY = #{money,jdbcType=VARCHAR},
+      </if>
+      <if test="otherCost != null" >
+        OTHER_COST = #{otherCost,jdbcType=VARCHAR},
+      </if>
+      <if test="delStatus != null" >
+        DEL_STATUS = #{delStatus,jdbcType=DECIMAL},
+      </if>
+      <if test="editTime != null" >
+        EDIT_TIME = #{editTime,jdbcType=VARCHAR},
+      </if>
+      <if test="businessId != null" >
+        BUSINESS_ID = #{businessId,jdbcType=DECIMAL},
+      </if>
+      <if test="client != null" >
+        CLIENT = #{client,jdbcType=VARCHAR},
+      </if>
+      <if test="carryTon != null" >
+        CARRY_TON = #{carryTon,jdbcType=VARCHAR},
+      </if>
+      <if test="carryRate != null" >
+        CARRY_RATE = #{carryRate,jdbcType=VARCHAR},
+      </if>
+      <if test="miles != null" >
+        MILES = #{miles,jdbcType=VARCHAR},
+      </if>
+      <if test="backFlag != null" >
+        BACK_FLAG = #{backFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="moneyTotal != null" >
+        MONEY_TOTAL = #{moneyTotal,jdbcType=VARCHAR},
+      </if>
+      <if test="selfCode != null" >
+        SELF_CODE = #{selfCode,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleNo != null" >
+        VEHICLE_NO = #{vehicleNo,jdbcType=VARCHAR},
+      </if>
+      <if test="fleetName != null" >
+        FLEET_NAME = #{fleetName,jdbcType=VARCHAR},
+      </if>
+      <if test="billNo != null" >
+        BILL_NO = #{billNo,jdbcType=VARCHAR},
+      </if>
+      <if test="boxNo != null" >
+        BOX_NO = #{boxNo,jdbcType=VARCHAR},
+      </if>
+      <if test="driverName != null" >
+        DRIVER_NAME = #{driverName,jdbcType=VARCHAR},
+      </if>
+      <if test="driverTel != null" >
+        DRIVER_TEL = #{driverTel,jdbcType=VARCHAR},
+      </if>
+      <if test="clientTel != null" >
+        CLIENT_TEL = #{clientTel,jdbcType=VARCHAR},
+      </if>
+      <if test="clientEmail != null" >
+        CLIENT_EMAIL = #{clientEmail,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=DECIMAL}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.mz3co.fleet.dataaccess.model.ContainerCarry" >
+    update CONTAINER_CARRY
+    set CARRY_TYPE = #{carryType,jdbcType=VARCHAR},
+      PRODUCT = #{product,jdbcType=VARCHAR},
+      IN_OR_OUT = #{inOrOut,jdbcType=VARCHAR},
+      START_ADDR = #{startAddr,jdbcType=VARCHAR},
+      END_ADDR = #{endAddr,jdbcType=VARCHAR},
+      START_TIME = #{startTime,jdbcType=VARCHAR},
+      END_TIME = #{endTime,jdbcType=VARCHAR},
+      AMOUNT = #{amount,jdbcType=VARCHAR},
+      PUT_TYPE = #{putType,jdbcType=VARCHAR},
+      REMARK = #{remark,jdbcType=VARCHAR},
+      MONEY = #{money,jdbcType=VARCHAR},
+      OTHER_COST = #{otherCost,jdbcType=VARCHAR},
+      DEL_STATUS = #{delStatus,jdbcType=DECIMAL},
+      EDIT_TIME = #{editTime,jdbcType=VARCHAR},
+      BUSINESS_ID = #{businessId,jdbcType=DECIMAL},
+      CLIENT = #{client,jdbcType=VARCHAR},
+      CARRY_TON = #{carryTon,jdbcType=VARCHAR},
+      CARRY_RATE = #{carryRate,jdbcType=VARCHAR},
+      MILES = #{miles,jdbcType=VARCHAR},
+      BACK_FLAG = #{backFlag,jdbcType=VARCHAR},
+      MONEY_TOTAL = #{moneyTotal,jdbcType=VARCHAR},
+      SELF_CODE = #{selfCode,jdbcType=VARCHAR},
+      VEHICLE_NO = #{vehicleNo,jdbcType=VARCHAR},
+      FLEET_NAME = #{fleetName,jdbcType=VARCHAR},
+      BILL_NO = #{billNo,jdbcType=VARCHAR},
+      BOX_NO = #{boxNo,jdbcType=VARCHAR},
+      DRIVER_NAME = #{driverName,jdbcType=VARCHAR},
+      DRIVER_TEL = #{driverTel,jdbcType=VARCHAR},
+      CLIENT_TEL = #{clientTel,jdbcType=VARCHAR},
+      CLIENT_EMAIL = #{clientEmail,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=DECIMAL}
+  </update>
+  <sql id="OracleDialectPrefix" >
+    <if test="page != null" >
+      select * from ( select row_.*, rownum rownum_ from ( 
+    </if>
+  </sql>
+  <sql id="OracleDialectSuffix" >
+    <if test="page != null" >
+      <![CDATA[ ) row_  where rownum <= #{page.end} ) where rownum_ > #{page.begin}  ]]>
+    </if>
+  </sql>
+</mapper>

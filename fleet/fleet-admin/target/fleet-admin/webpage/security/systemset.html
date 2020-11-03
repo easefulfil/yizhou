@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html" charset="utf-8">
+<title>系统设置</title>
+<script type="text/javascript" src="../../bootstrap.js"></script>
+</head>
+
+<body>
+	<div class="easyui-panel" title="系统设置"
+		data-options="iconCls:'icon-serveredit',fit:true,border:false"
+		style="width:800px;">
+		<div style="padding:5px">
+			<form id="sysForm" name="sysForm" method="post" action="">
+				<div id="systeminfo">
+					<fieldset>
+						<legend>系统基本信息</legend>
+						<table>
+							<tr>
+								<th>系统中文名称</th>
+								<td><input id="sys_ChineseName" name="sys_ChineseName" />
+								</td>
+								<th>系统英文名称</th>
+								<td><input id="sys_EnglishName" name="sys_EnglishName" />
+								</td>
+								<th>单位代码</th>
+								<td><input id="companyCode" name="companyCode" />
+								</td>
+							</tr>
+							<tr>
+								<th>EDI发送方代码</th>
+								<td><input id="sentCode_EDI" name="sentCode_EDI" />
+								</td>
+								<th>装货港代码</th>
+								<td><input id="portCode" name="portCode" />
+								</td>
+								<th>提单签发地</th>
+								<td><input id="billSentLocation" name="billSentLocation" />
+								</td>
+							</tr>
+							<tr>
+								<th>美元开户行</th>
+								<td><input id="dollarAccount_Bank"
+									name="dollarAccount_Bank" />
+								</td>
+								<th>美元账号</th>
+								<td><input id="dollarAccount" name="dollarAccount" />
+								</td>
+							</tr>
+							<tr>
+								<th>人民币开户行</th>
+								<td><input id="chineseAccount_Bank"
+									name="chineseAccount_Bank" />
+								</td>
+								<th>人民币账号</th>
+								<td><input id="chineseAccount" name="chineseAccount" />
+								</td>
+							</tr>
+							<tr>
+								<th>业务号编制方案</th>
+								<td><input id="serviceNumberCompileScheme"
+									name="serviceNumberCompileScheme" />
+								</td>
+								<th>业务号前缀</th>
+								<td><input id="serviceNumberPrefix"
+									name="serviceNumberPrefix" />
+								</td>
+							</tr>
+							<tr>
+								<th>印花税</th>
+								<td><input id="stampTax" name="stampTax"
+									class="easyui-numberbox" data-options="min:0,precision:4" />
+								</td>
+								<th>汇率</th>
+								<td><input id="exchangeRate" name="exchangeRate"
+									class="easyui-numberbox" data-options="min:0,precision:2" />
+								</td>
+							</tr>
+							<tr>
+								<th>营业执照号</th>
+								<td><input id="businessLicenseNumber"
+									name="businessLicenseNumber" class="easyui-numberbox" />
+								</td>
+								<th>税务登记号</th>
+								<td><input id="taxRegistrationNumber"
+									name="taxRegistrationNumber" class="easyui-numberbox" />
+								</td>
+							</tr>
+						</table>
+					</fieldset>
+				</div>
+				<fieldset>
+					<legend>车辆管理配置</legend>
+					<table class="TableForm" style="width:100%;align:center">
+						<tr>
+							<th>车辆季检提醒</th>
+							<td><input id="vehicleSeasonPlan" name="vehicleSeasonPlan"
+								placeholder="请输入提前提醒天数" />
+							</td>
+							<th>车辆年检提醒</th>
+							<td><input id="vehicleYearPlan" name="vehicleYearPlan"
+								placeholder="请输入提前提醒天数" />
+							</td>
+							<th>机油更换提醒</th>
+							<td><input id="oilRemind" name="oilRemind"
+								placeholder="请输入提前提醒天数" />
+							</td>
+							<th>轮毂保养提醒</th>
+							<td><input id="hubRemind" name="hubRemind"
+								placeholder="请输入提前提醒天数" />
+							</td>
+						</tr>
+						<tr>
+							<th>强制保险提醒</th>
+							<td><input id="compulsoryInsuranceTime"
+								name="compulsoryInsuranceTime" placeholder="请输入提前提醒天数" />
+							</td>
+							<th>商业保险提醒</th>
+							<td><input id="businessInsuranceTime"
+								name="businessInsuranceTime" placeholder="请输入提前提醒天数" />
+							</td>
+							<th>货运保险提醒</th>
+							<td><input id="carrierInsuranceTime"
+								name="carrierInsuranceTime" placeholder="请输入提前提醒天数" />
+							</td>
+						</tr>
+					</table>
+				</fieldset>
+				<fieldset>
+					<legend>司机管理配置</legend>
+					<table class="TableForm" style="width:100%;align:center">
+						<tr>
+							<th>司机从业资格证年检提醒</th>
+							<td><input id="driverQualificationExam"
+								name="driverQualificationExam" placeholder="请输入提前提醒天数" />
+							</td>
+							<th>司机驾照年检提醒</th>
+							<td><input id="driverLicenseExam" name="driverLicenseExam"
+								placeholder="请输入提前提醒天数" />
+							</td>
+						</tr>
+					</table>
+				</fieldset>
+			</form>
+		</div>
+		<div style="text-align:center;padding:10px">
+			<a onclick="onClik();" href="javascript:void(0)"
+				class="easyui-linkbutton" data-options="iconCls:'icon-ok'">提交</a> <a
+				onclick="clearForm()" href="javascript:void(0)"
+				class="easyui-linkbutton" data-options="iconCls:'icon-undo'">重置</a>
+		</div>
+	</div>
+	<script type="text/javascript" src="../../js/webpage/systemset-form.js"></script>
+</body>
+</html>

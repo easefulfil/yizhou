@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?><wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:ns1="http://org.apache.axis2/xsd" xmlns:ns="http://release.wsRelease.ic.gwms.crea.com" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:ax2248="http://activerecord.mybatisplus.baomidou.com/xsd" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:ax2247="http://entity.ishVehicleArriveInfo.wsRelease.ic.gwms.crea.com/xsd" xmlns:ax2250="http://entity.commom.gwms.crea.com/xsd" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://release.wsRelease.ic.gwms.crea.com">
+    <wsdl:documentation>oa_OTMS_SendVehicleArriveInfo</wsdl:documentation>
+    <wsdl:types>
+        <xs:schema attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://entity.commom.gwms.crea.com/xsd">
+            <xs:complexType name="Header">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="bbType" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="msgId" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="operTime" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="sendTime" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="senderSys" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="RespCommonEntity">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="mblnr" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="msgText" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="remark1" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="remark2" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="remark3" nillable="true" type="xs:string"/>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="respItemCommonEntities" nillable="true" type="ax2250:RespItemCommonEntity"/>
+                    <xs:element minOccurs="0" name="result" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="RespItemCommonEntity">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="item_id" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="remark1" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="remark2" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="remark3" nillable="true" type="xs:string"/>
+                    <xs:element minOccurs="0" name="zeile" nillable="true" type="xs:string"/>
+                </xs:sequence>
+            </xs:complexType>
+        </xs:schema>
+        <xs:schema xmlns:ax2249="http://activerecord.mybatisplus.baomidou.com/xsd" xmlns:ax2251="http://entity.commom.gwms.crea.com/xsd" attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://entity.ishVehicleArriveInfo.wsRelease.ic.gwms.crea.com/xsd">
+            <xs:import namespace="http://activerecord.mybatisplus.baomidou.com/xsd"/>
+            <xs:import namespace="http://entity.commom.gwms.crea.com/xsd"/>
+            <xs:complexType name="IShVehiclearriveinfoWsEntity">
+                <xs:sequence>
+                    <xs:element minOccurs="0" name="dataList" nillable="true" type="ax2247:IShVehiclearriveinfoWsDataEntity"/>
+                    <xs:element minOccurs="0" name="header" nillable="true" type="ax2250:Header"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="IShVehiclearriveinfoWsDataEntity">
+                <xs:sequence>
+                    <xs:element maxOccurs="unbounded" minOccurs="0" name="data" nillable="true" type="ax2247:IShVehiclearriveinfo"/>
+                </xs:sequence>
+            </xs:complexType>
+            <xs:complexType name="IShVehiclearriveinfo">
+                <xs:complexContent>
+                    <xs:extension base="ax2248:Model">
+                        <xs:sequence>
+                            <xs:element minOccurs="0" name="createtime" nillable="true" type="xs:string"/>
+                            <xs:element minOccurs="0" name="dlvcorpname" nillable="true" type="xs:string"/>
+                            <xs:element minOccurs="0" name="dlvcorpsid" nillable="true" type="xs:string"/>
+                            <xs:element minOccurs="0" name="dlvinvlid" nillable="true" type="xs:string"/>
+                            <xs:element minOccurs="0" name="drivername" nillable="true" type="xs:string"/>
+                            <xs:element minOccurs="0" name="invphotodata" nillable="true" type="xs:string"/>
+                            <xs:element minOccurs="0" name="mobileno" nillable="true" type="xs:string"/>
+                            <xs:element minOccurs="0" name="remark1" nillable="true" type="xs:string"/>
+                            <xs:element minOccurs="0" name="remark2" nillable="true" type="xs:string"/>
+                            <xs:element minOccurs="0" name="remark3" nillable="true" type="xs:string"/>
+                            <xs:element minOccurs="0" name="tmsinvsid" nillable="true" type="xs:string"/>
+                            <xs:element minOccurs="0" name="vehiclemark" nillable="true" type="xs:string"/>
+                        </xs:sequence>
+                    </xs:extension>
+                </xs:complexContent>
+            </xs:complexType>
+        </xs:schema>
+        <xs:schema attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://activerecord.mybatisplus.baomidou.com/xsd">
+            <xs:complexType name="Model">
+                <xs:sequence/>
+            </xs:complexType>
+        </xs:schema>
+        <xs:schema xmlns:ax2252="http://entity.ishVehicleArriveInfo.wsRelease.ic.gwms.crea.com/xsd" xmlns:ax2253="http://entity.commom.gwms.crea.com/xsd" attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://release.wsRelease.ic.gwms.crea.com">
+            <xs:import namespace="http://entity.ishVehicleArriveInfo.wsRelease.ic.gwms.crea.com/xsd"/>
+            <xs:import namespace="http://entity.commom.gwms.crea.com/xsd"/>
+            <xs:element name="sendData">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="iShVehiclearriveinfoWsEntity" nillable="true" type="ax2252:IShVehiclearriveinfoWsEntity"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+            <xs:element name="sendDataResponse">
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element minOccurs="0" name="return" nillable="true" type="ax2253:RespCommonEntity"/>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+        </xs:schema>
+    </wsdl:types>
+    <wsdl:message name="sendDataRequest">
+        <wsdl:part name="parameters" element="ns:sendData"/>
+    </wsdl:message>
+    <wsdl:message name="sendDataResponse">
+        <wsdl:part name="parameters" element="ns:sendDataResponse"/>
+    </wsdl:message>
+    <wsdl:portType name="oa_OTMS_SendVehicleArriveInfoPortType">
+        <wsdl:operation name="sendData">
+            <wsdl:input message="ns:sendDataRequest" wsaw:Action="urn:sendData"/>
+            <wsdl:output message="ns:sendDataResponse" wsaw:Action="urn:sendDataResponse"/>
+        </wsdl:operation>
+    </wsdl:portType>
+    <wsdl:binding name="oa_OTMS_SendVehicleArriveInfoSoap11Binding" type="ns:oa_OTMS_SendVehicleArriveInfoPortType">
+        <soap:binding transport="http://schemas.xmlsoap.org/soap/http" style="document"/>
+        <wsdl:operation name="sendData">
+            <soap:operation soapAction="urn:sendData" style="document"/>
+            <wsdl:input>
+                <soap:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+    <wsdl:binding name="oa_OTMS_SendVehicleArriveInfoSoap12Binding" type="ns:oa_OTMS_SendVehicleArriveInfoPortType">
+        <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" style="document"/>
+        <wsdl:operation name="sendData">
+            <soap12:operation soapAction="urn:sendData" style="document"/>
+            <wsdl:input>
+                <soap12:body use="literal"/>
+            </wsdl:input>
+            <wsdl:output>
+                <soap12:body use="literal"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+    <wsdl:binding name="oa_OTMS_SendVehicleArriveInfoHttpBinding" type="ns:oa_OTMS_SendVehicleArriveInfoPortType">
+        <http:binding verb="POST"/>
+        <wsdl:operation name="sendData">
+            <http:operation location="sendData"/>
+            <wsdl:input>
+                <mime:content type="application/xml" part="parameters"/>
+            </wsdl:input>
+            <wsdl:output>
+                <mime:content type="application/xml" part="parameters"/>
+            </wsdl:output>
+        </wsdl:operation>
+    </wsdl:binding>
+    <wsdl:service name="oa_OTMS_SendVehicleArriveInfo">
+        <wsdl:port name="oa_OTMS_SendVehicleArriveInfoHttpSoap11Endpoint" binding="ns:oa_OTMS_SendVehicleArriveInfoSoap11Binding">
+            <soap:address location="http://127.0.0.1:8085/gwmsws/services/oa_OTMS_SendTransportInv.oa_OTMS_SendVehicleArriveInfoHttpEndpoint/"/>
+        </wsdl:port>
+        <wsdl:port name="oa_OTMS_SendVehicleArriveInfoHttpSoap12Endpoint" binding="ns:oa_OTMS_SendVehicleArriveInfoSoap12Binding">
+            <soap12:address location="http://127.0.0.1:8085/gwmsws/services/oa_OTMS_SendTransportInv.oa_OTMS_SendVehicleArriveInfoHttpEndpoint/"/>
+        </wsdl:port>
+        <wsdl:port name="oa_OTMS_SendVehicleArriveInfoHttpEndpoint" binding="ns:oa_OTMS_SendVehicleArriveInfoHttpBinding">
+            <http:address location="http://127.0.0.1:8085/gwmsws/services/oa_OTMS_SendTransportInv.oa_OTMS_SendVehicleArriveInfoHttpEndpoint/"/>
+        </wsdl:port>
+    </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,125 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="UTF-8" />
+<title>一洲货运有限公司V1.0</title>
+<link rel="shortcut icon" href="images/logo.ico" />
+<link rel="stylesheet" type="text/css" href="css/main.css" />
+<script type="text/javascript" src="bootstrap.js"></script>
+<script type="text/javascript" src="js/jquery.cookie.js"></script>
+<script type="text/javascript" src="easyui.all.min.js"></script>
+</head>
+<body id="body" class="easyui-layout" border="false" fit="true">
+	<div id="header" style="height:42px;"
+		data-options="region:'north',border:false">
+		<div id="header-inner">
+			<table cellspacing="0" cellpadding="0" style="width:100%;">
+				<tbody>
+					<tr>
+
+
+						<td style="height:35px;">
+							<div style="color:#fff;font-size:22px;font-weight:bold;">
+								<div
+									style="color:#fff;font-size:22px;font-weight:bold;text-decoration:none;margin-left:100px;">
+									<img src="images/logo.png" width="33" height="33"
+										align="absmiddle" /> 一洲货运TMS系统
+								</div>
+							</div></td>
+						<td
+							style="padding-right:5px;text-align:center;vertical-align:bottom;width:250px;">
+							<span style="color:#fff;font-size:12px;">切换主题: </span> <input
+							id="themes" class="easyui-combobox" style="width:135px;"
+							data-options="panelHeight:'auto',
+                            url: 'webpage/themes_data.json',
+                            method: 'get',
+                            valueField:'value',
+                            textField:'text',
+                            groupField:'group',
+                            editable:false,
+                            onChange : function(newValue, oldValue){
+                                Index.onChangeTheme(newValue);
+                            },
+                            onLoadSuccess:function(){
+                                $(this).combobox('setValue',bootstrap.defaultTheme);
+                            }
+                        " />
+						</td>
+						<td
+							style="padding-right:5px;text-align:right;vertical-align:bottom;">
+							<div id="topmenu">
+								<a href="../docs/index.html">登录</a>
+							</div></td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+	<div id="west"
+		data-options="
+				region:'west',
+				title:'导航菜单',
+				headerCls:'header-center'
+	"
+		style="width:180px;">
+		<div id="demoLinks" class="easyui-accordion"
+			data-options="border:false,fit:true">
+			<!-- <div data-options="iconCls:'icon-search',collapsed:false,collapsible:false" style="padding:10px;">
+            <input id='category' class="easyui-combobox" data-options="
+						   width : 120,
+                           url: 'webpage/category_data.json', 
+                           valueField:'pindex',
+                           textField:'text',
+                           groupField:'group',
+						   onChange : function(newValue, oldValue){
+								Index.positionPanel(newValue);
+						   }
+				    " />
+        </div> -->
+		</div>
+	</div>
+	<div id="center" data-options="region:'center',border:false">
+		<div id="demoTabs" class="easyui-tabs"
+			data-options="fit:true,tools:'#tab-tools'">
+			<div title="欢迎使用" data-options="iconCls:'icon-house',fit:true"
+				style="padding:20px;overflow:hidden; color:red; ">
+				<h1 style="font-size:24px;">
+					<img src="images/logo.png" width="50" height="50" align="absmiddle" />
+					一洲货运有限公司欢迎您
+				</h1>
+			</div>
+			<!-- <div id="About" title="关于" style="padding:5px" data-options="fit:true,href:''"></div> -->
+		</div>
+		<div id="tab-tools">
+			<a href="javascript:void(0)" class="easyui-linkbutton"
+				data-options="plain:true,iconCls:'icon-reload'"
+				onclick="refreshPanel()"></a> <a href="javascript:void(0)"
+				class="easyui-linkbutton"
+				data-options="plain:true,iconCls:'icon-remove'"
+				onclick="removePanel()"></a>
+		</div>
+	</div>
+	<div id="footer" data-options="region:'south',border:false"
+		style="background:#969696;padding:5px;">
+		<div>
+			Copyright@ 宁波市一洲货运有限公司&nbsp;&nbsp;浙ICP备 06009160 号  技术支持：宁波数联软件有限公司　0574-27780887
+			<!-- <a href="http://www.miibeian.gov.cn/"> </a> -->
+		</div>
+	</div>
+
+	<div id="mm" class="easyui-menu" style="width:150px;">
+		<div id="refresh" data-options="iconCls:'icon-tabrefresh'">刷新</div>
+		<div class="menu-sep"></div>
+		<div id="close" data-options="iconCls:'icon-tabdelete'">关闭</div>
+		<div id="closeall" data-options="iconCls:'icon-cancel'">全部关闭</div>
+		<div id="closeother" data-options="iconCls:'icon-cancelsmall'">除此之外全部关闭</div>
+		<div class="menu-sep"></div>
+		<div id="closeright" data-options="iconCls:'icon-tabcloseright'">当前页右侧全部关闭</div>
+		<div id="closeleft" data-options="iconCls:'icon-tabcloseleft'">当前页左侧全部关闭</div>
+	</div>
+</body>
+<script type="text/javascript" src="webpage/examples.js"></script>
+<link rel="stylesheet" type="text/css"
+	href="webpage/prettify/prettify.css" />
+<script type="text/javascript" src="webpage/prettify/prettify.js"></script>
+</html>

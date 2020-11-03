@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="war" name="gwmc:war">
+    <output-path>$PROJECT_DIR$/gwmc/target</output-path>
+    <root id="archive" name="gwmc.war">
+      <element id="artifact" artifact-name="gwmc:war exploded" />
+    </root>
+  </artifact>
+</component>

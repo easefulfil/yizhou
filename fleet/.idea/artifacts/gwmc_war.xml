@@ -1,0 +1,14 @@
+<component name="ArtifactManager">
+  <artifact type="war" name="gwmc:war">
+    <output-path>$PROJECT_DIR$/../gwms/gwmc/target</output-path>
+    <properties id="maven-jee-properties">
+      <options>
+        <module>gwmc</module>
+        <packaging>war</packaging>
+      </options>
+    </properties>
+    <root id="archive" name="gwmc.war">
+      <element id="artifact" artifact-name="gwmc:war exploded" />
+    </root>
+  </artifact>
+</component>

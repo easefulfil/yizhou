@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>财务报表</title>
+<script type="text/javascript" src="../../bootstrap.js"></script>
+<script type="text/javascript"
+	src="../../Exteasyui/My97DatePicker/WdatePicker.js"></script>
+<script type="text/javascript" src="../../js/jquery.cookie.js"></script>
+
+<script type="text/javascript" src="../../js/jquery.jdirk.js"></script>
+<script type="text/javascript" src="../../js/webpage/fianceReport.js"></script>
+<style type="text/css">
+.container>b {
+	margin-left: 10px;
+	margin-right: 10px;
+}
+</style>
+</head>
+<body>
+	<div class="easyui-layout" fit="true" border="false">
+		<div region="center"
+			data-options="border:false,title:'集卡财务报表',iconCls:'icon-search'"
+			style="height:170px;overflow: hidden;">
+			<form id="SearchForm">
+				<table class="datagrid-toolbar" style="width:100%;height:100%;">
+
+					<tr>
+						<!--/fleet-admin/contact/getContactCombox.do?type=客户  -->
+						<td class="container"><b>起止时间：</b><input id="timeStart"
+							name="timeStart" class="Wdate"
+							onclick="WdatePicker({dateFmt:'yyyy-MM-dd'});"
+							style="width:120px;" />——<input id="timeEnd" name="timeEnd"
+							class="Wdate" style="width: 120px"
+							onclick="WdatePicker({dateFmt:'yyyy-MM-dd'});"
+							style="width:100px;" />
+
+						</td>
+					</tr>
+					<tr>
+						<td class="container">
+						<b>拖卡/带货：</b><input id="businessType"
+							name="businessType" class="easyui-combobox" style="width: 50px"
+							value="拖卡"
+							data-options="valueField: 'label',textField: 'value',data: [{label: '拖卡',value: '拖卡'},{label: '带货',value: '带货'}]" />
+							<b>收/付：</b>
+							<input id="io" name="io" class="easyui-combobox"
+							style="width: 50px" value="收"
+							data-options="valueField: 'label',textField: 'value',data: [{label: '收',value: '收'},{label: '付',value: '付'}]" />
+							<b>分项审核：</b>
+							<input id="check" name="check" class="easyui-combobox"
+							style="width: 60px" value="已审核"
+							data-options="valueField: 'label',textField: 'value',data: [{label: '已审核',value: '已审核'},{label: '未审核',value: '未审核'},{label: '全部',value: '全部'}]" />
+							<b>客户（往来户）：</b><input id="cc" class="easyui-combobox" name="clientId"
+							data-options="valueField:'id',textField:'cname',url:'/fleet-admin/contact/getContactCombox.do?type=客户 ',filter : filterPinYin">
+							<a href="javascript:void(0);" class="easyui-linkbutton"
+							iconCls="icon-redo" onclick="export2();"
+							style="float: right;margin-right: 10px">导出核算利润</a><a
+							href="javascript:void(0);" class="easyui-linkbutton"
+							iconCls="icon-redo" onclick="export1();"
+							style="float: right;margin-right: 10px">导出</a><a
+							href="javascript:void(0);" class="easyui-linkbutton"
+							data-options="iconCls:'icon-undo'" onclick="clear1();"
+							style="margin-left:10px">清空</a></td>
+							<td>
+						<a href="javascript:void(0);" class="easyui-linkbutton"
+							iconCls="icon-redo" onclick="export5();"
+							style="float;margin-right: 10px">导出集卡带货分类型产值报表</a>
+						</td>
+
+					</tr>
+				</table>
+			</form>
+		</div>
+		
+
+
+	</div>
+
+</body>
+</html>

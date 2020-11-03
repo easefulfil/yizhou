@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<template>
+  <table>
+    <maintable name="BULK_VEHICLE" description="散货总单表">
+      <column name="START_TIME" field="日期" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="FLEET_NAME" field="车队" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="VEHICLE_NO" field="车牌号" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="SELF_CODE" field="外部车号备份" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="DRIVER_NAME" field="司机" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="CLIENT_NAME" field="客户" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="START_ADDR" field="始发地" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="END_ADDR" field="目的地" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="CARRY_TYPE" field="货物类型" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="SHORT_STOP_BOX" field="数量" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="AMOUNT" field="计重(吨)" jdbcType="VARCHAR2" notNull="true"/>
+    </maintable>
+  </table>
+</template>

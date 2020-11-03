@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.fleet.dataaccess.dao.CodeLibraryMapper">
+	<resultMap id="BaseResultMap" type="com.mz3co.fleet.dataaccess.model.CodeLibrary">
+		<id column="CODE_ID" property="codeId" jdbcType="DECIMAL" />
+		<result column="CODE_PID" property="codePid" jdbcType="DECIMAL" />
+		<result column="TEXT" property="text" jdbcType="VARCHAR" />
+		<result column="CODE" property="code" jdbcType="VARCHAR" />
+		<result column="DESCRIPT" property="descript" jdbcType="VARCHAR" />
+		<result column="ICONCLS" property="iconcls" jdbcType="VARCHAR" />
+		<result column="DEFAULT_VALUE" property="defaultValue"
+			jdbcType="VARCHAR" />
+		<result column="DATATYPE" property="datatype" jdbcType="VARCHAR" />
+		<result column="SEQ" property="seq" jdbcType="DECIMAL" />
+		<result column="CODE_STATUS" property="codeStatus" jdbcType="DECIMAL" />
+	</resultMap>
+	<sql id="Example_Where_Clause">
+		<where>
+			<foreach collection="oredCriteria" item="criteria" separator="or">
+				<if test="criteria.valid">
+					<trim prefix="(" suffix=")" prefixOverrides="and">
+						<foreach collection="criteria.criteria" item="criterion">
+							<choose>
+								<when test="criterion.noValue">
+									and ${criterion.condition}
+								</when>
+								<when test="criterion.singleValue">
+									and ${criterion.condition} #{criterion.value}
+								</when>
+								<when test="criterion.betweenValue">
+									and ${criterion.condition} #{criterion.value} and
+									#{criterion.secondValue}
+								</when>
+								<when test="criterion.listValue">
+									and ${criterion.condition}
+									<foreach collection="criterion.value" item="listItem"
+										open="(" close=")" separator=",">
+										#{listItem}
+									</foreach>
+								</when>
+							</choose>
+						</foreach>
+					</trim>
+				</if>
+			</foreach>
+		</where>
+	</sql>
+	<sql id="Update_By_Example_Where_Clause">
+		<where>
+			<foreach collection="example.oredCriteria" item="criteria"
+				separator="or">
+				<if test="criteria.valid">
+					<trim prefix="(" suffix=")" prefixOverrides="and">
+						<foreach collection="criteria.criteria" item="criterion">
+							<choose>
+								<when test="criterion.noValue">
+									and ${criterion.condition}
+								</when>
+								<when test="criterion.singleValue">
+									and ${criterion.condition} #{criterion.value}
+								</when>
+								<when test="criterion.betweenValue">
+									and ${criterion.condition} #{criterion.value} and
+									#{criterion.secondValue}
+								</when>
+								<when test="criterion.listValue">
+									and ${criterion.condition}
+									<foreach collection="criterion.value" item="listItem"
+										open="(" close=")" separator=",">
+										#{listItem}
+									</foreach>
+								</when>
+							</choose>
+						</foreach>
+					</trim>
+				</if>
+			</foreach>
+		</where>
+	</sql>
+	<sql id="Base_Column_List">
+		CODE_ID, CODE_PID, TEXT, CODE, DESCRIPT, ICONCLS, DEFAULT_VALUE, DATATYPE,
+		SEQ, CODE_STATUS
+	</sql>
+	<select id="selectByExample" resultMap="BaseResultMap"
+		parameterType="com.mz3co.fleet.dataaccess.model.CodeLibraryExample">
+		<include refid="OracleDialectPrefix" />
+		select
+		<if test="distinct">
+			distinct
+		</if>
+		<include refid="Base_Column_List" />
+		from CODE_LIBRARY
+		<if test="_parameter != null">
+			<include refid="Example_Where_Clause" />
+		</if>
+		<if test="orderByClause != null">
+			order by ${orderByClause}
+		</if>
+		<include refid="OracleDialectSuffix" />
+	</select>
+	<select id="selectByPrimaryKey" resultMap="BaseResultMap"
+		parameterType="java.math.BigDecimal">
+		select
+		<include refid="Base_Column_List" />
+		from CODE_LIBRARY
+		where CODE_ID = #{codeId,jdbcType=DECIMAL}
+	</select>
+	<delete id="deleteByPrimaryKey" parameterType="java.math.BigDecimal">
+		delete from CODE_LIBRARY
+		where CODE_ID = #{codeId,jdbcType=DECIMAL}
+	</delete>
+	<delete id="deleteByExample" parameterType="com.mz3co.fleet.dataaccess.model.CodeLibraryExample">
+		delete from CODE_LIBRARY
+		<if test="_parameter != null">
+			<include refid="Example_Where_Clause" />
+		</if>
+	</delete>
+	<insert id="insert" parameterType="com.mz3co.fleet.dataaccess.model.CodeLibrary">
+		insert into CODE_LIBRARY (CODE_ID, CODE_PID, TEXT,
+		CODE, DESCRIPT, ICONCLS,
+		DEFAULT_VALUE, DATATYPE, SEQ,
+		CODE_STATUS)
+		values (#{codeId,jdbcType=DECIMAL}, #{codePid,jdbcType=DECIMAL},
+		#{text,jdbcType=VARCHAR},
+		#{code,jdbcType=VARCHAR}, #{descript,jdbcType=VARCHAR}, #{iconcls,jdbcType=VARCHAR},
+		#{defaultValue,jdbcType=VARCHAR}, #{datatype,jdbcType=VARCHAR},
+		#{seq,jdbcType=DECIMAL},
+		#{codeStatus,jdbcType=DECIMAL})
+	</insert>
+	<insert id="insertSelective" parameterType="com.mz3co.fleet.dataaccess.model.CodeLibrary">
+		insert into CODE_LIBRARY
+		<trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="codeId != null">
+				CODE_ID,
+			</if>
+			<if test="codePid != null">
+				CODE_PID,
+			</if>
+			<if test="text != null">
+				TEXT,
+			</if>
+			<if test="code != null">
+				CODE,
+			</if>
+			<if test="descript != null">
+				DESCRIPT,
+			</if>
+			<if test="iconcls != null">
+				ICONCLS,
+			</if>
+			<if test="defaultValue != null">
+				DEFAULT_VALUE,
+			</if>
+			<if test="datatype != null">
+				DATATYPE,
+			</if>
+			<if test="seq != null">
+				SEQ,
+			</if>
+			<if test="codeStatus != null">
+				CODE_STATUS,
+			</if>
+		</trim>
+		<trim prefix="values (" suffix=")" suffixOverrides=",">
+			<if test="codeId != null">
+				#{codeId,jdbcType=DECIMAL},
+			</if>
+			<if test="codePid != null">
+				#{codePid,jdbcType=DECIMAL},
+			</if>
+			<if test="text != null">
+				#{text,jdbcType=VARCHAR},
+			</if>
+			<if test="code != null">
+				#{code,jdbcType=VARCHAR},
+			</if>
+			<if test="descript != null">
+				#{descript,jdbcType=VARCHAR},
+			</if>
+			<if test="iconcls != null">
+				#{iconcls,jdbcType=VARCHAR},
+			</if>
+			<if test="defaultValue != null">
+				#{defaultValue,jdbcType=VARCHAR},
+			</if>
+			<if test="datatype != null">
+				#{datatype,jdbcType=VARCHAR},
+			</if>
+			<if test="seq != null">
+				#{seq,jdbcType=DECIMAL},
+			</if>
+			<if test="codeStatus != null">
+				#{codeStatus,jdbcType=DECIMAL},
+			</if>
+		</trim>
+	</insert>
+	<select id="countByExample" parameterType="com.mz3co.fleet.dataaccess.model.CodeLibraryExample"
+		resultType="java.lang.Integer">
+		select count(*) from CODE_LIBRARY
+		<if test="_parameter != null">
+			<include refid="Example_Where_Clause" />
+		</if>
+	</select>
+	<update id="updateByExampleSelective" parameterType="map">
+		update CODE_LIBRARY
+		<set>
+			<if test="record.codeId != null">
+				CODE_ID = #{record.codeId,jdbcType=DECIMAL},
+			</if>
+			<if test="record.codePid != null">
+				CODE_PID = #{record.codePid,jdbcType=DECIMAL},
+			</if>
+			<if test="record.text != null">
+				TEXT = #{record.text,jdbcType=VARCHAR},
+			</if>
+			<if test="record.code != null">
+				CODE = #{record.code,jdbcType=VARCHAR},
+			</if>
+			<if test="record.descript != null">
+				DESCRIPT = #{record.descript,jdbcType=VARCHAR},
+			</if>
+			<if test="record.iconcls != null">
+				ICONCLS = #{record.iconcls,jdbcType=VARCHAR},
+			</if>
+			<if test="record.defaultValue != null">
+				DEFAULT_VALUE = #{record.defaultValue,jdbcType=VARCHAR},
+			</if>
+			<if test="record.datatype != null">
+				DATATYPE = #{record.datatype,jdbcType=VARCHAR},
+			</if>
+			<if test="record.seq != null">
+				SEQ = #{record.seq,jdbcType=DECIMAL},
+			</if>
+			<if test="record.codeStatus != null">
+				CODE_STATUS = #{record.codeStatus,jdbcType=DECIMAL},
+			</if>
+		</set>
+		<if test="_parameter != null">
+			<include refid="Update_By_Example_Where_Clause" />
+		</if>
+	</update>
+	<update id="updateByExample" parameterType="map">
+		update CODE_LIBRARY
+		set CODE_ID = #{record.codeId,jdbcType=DECIMAL},
+		CODE_PID = #{record.codePid,jdbcType=DECIMAL},
+		TEXT = #{record.text,jdbcType=VARCHAR},
+		CODE = #{record.code,jdbcType=VARCHAR},
+		DESCRIPT = #{record.descript,jdbcType=VARCHAR},
+		ICONCLS = #{record.iconcls,jdbcType=VARCHAR},
+		DEFAULT_VALUE = #{record.defaultValue,jdbcType=VARCHAR},
+		DATATYPE = #{record.datatype,jdbcType=VARCHAR},
+		SEQ = #{record.seq,jdbcType=DECIMAL},
+		CODE_STATUS = #{record.codeStatus,jdbcType=DECIMAL}
+		<if test="_parameter != null">
+			<include refid="Update_By_Example_Where_Clause" />
+		</if>
+	</update>
+	<update id="updateByPrimaryKeySelective" parameterType="com.mz3co.fleet.dataaccess.model.CodeLibrary">
+		update CODE_LIBRARY
+		<set>
+			<if test="codePid != null">
+				CODE_PID = #{codePid,jdbcType=DECIMAL},
+			</if>
+			<if test="text != null">
+				TEXT = #{text,jdbcType=VARCHAR},
+			</if>
+			<if test="code != null">
+				CODE = #{code,jdbcType=VARCHAR},
+			</if>
+			<if test="descript != null">
+				DESCRIPT = #{descript,jdbcType=VARCHAR},
+			</if>
+			<if test="iconcls != null">
+				ICONCLS = #{iconcls,jdbcType=VARCHAR},
+			</if>
+			<if test="defaultValue != null">
+				DEFAULT_VALUE = #{defaultValue,jdbcType=VARCHAR},
+			</if>
+			<if test="datatype != null">
+				DATATYPE = #{datatype,jdbcType=VARCHAR},
+			</if>
+			<if test="seq != null">
+				SEQ = #{seq,jdbcType=DECIMAL},
+			</if>
+			<if test="codeStatus != null">
+				CODE_STATUS = #{codeStatus,jdbcType=DECIMAL},
+			</if>
+		</set>
+		where CODE_ID = #{codeId,jdbcType=DECIMAL}
+	</update>
+	<update id="updateByPrimaryKey" parameterType="com.mz3co.fleet.dataaccess.model.CodeLibrary">
+		update CODE_LIBRARY
+		set CODE_PID = #{codePid,jdbcType=DECIMAL},
+		TEXT = #{text,jdbcType=VARCHAR},
+		CODE = #{code,jdbcType=VARCHAR},
+		DESCRIPT = #{descript,jdbcType=VARCHAR},
+		ICONCLS = #{iconcls,jdbcType=VARCHAR},
+		DEFAULT_VALUE = #{defaultValue,jdbcType=VARCHAR},
+		DATATYPE = #{datatype,jdbcType=VARCHAR},
+		SEQ = #{seq,jdbcType=DECIMAL},
+		CODE_STATUS = #{codeStatus,jdbcType=DECIMAL}
+		where CODE_ID = #{codeId,jdbcType=DECIMAL}
+	</update>
+	<sql id="OracleDialectPrefix">
+		<if test="page != null">
+			select * from ( select row_.*, rownum rownum_ from (
+		</if>
+	</sql>
+	<sql id="OracleDialectSuffix">
+		<if test="page != null">
+      <![CDATA[ ) row_  where rownum <= #{page.end} ) where rownum_ > #{page.begin}  ]]>
+		</if>
+	</sql>
+</mapper>

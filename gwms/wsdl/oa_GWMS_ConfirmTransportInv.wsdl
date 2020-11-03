@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='UTF-8'?><wsdl:definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://webservice.web.tms.iloop.tf56.com/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:ns1="http://schemas.xmlsoap.org/soap/http" name="ConfirmTransportInvImplService" targetNamespace="http://webservice.web.tms.iloop.tf56.com/">
+  <wsdl:types>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://webservice.web.tms.iloop.tf56.com/" elementFormDefault="unqualified" targetNamespace="http://webservice.web.tms.iloop.tf56.com/" version="1.0">
+
+  <xs:element name="confirmTransport" type="tns:confirmTransport"/>
+
+  <xs:element name="confirmTransportResponse" type="tns:confirmTransportResponse"/>
+
+  <xs:complexType name="confirmTransport">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="arg0" type="tns:requestTraInfo"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="requestTraInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="datalist" type="tns:datalist"/>
+      <xs:element minOccurs="0" name="header" type="tns:header"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="datalist">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="data" nillable="true" type="tns:data"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="data">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="confirmType" type="xs:string"/>
+      <xs:element minOccurs="0" name="dlvCorpName" type="xs:string"/>
+      <xs:element minOccurs="0" name="dlvCorpSid" type="xs:string"/>
+      <xs:element minOccurs="0" name="remark1" type="xs:string"/>
+      <xs:element minOccurs="0" name="remark2" type="xs:string"/>
+      <xs:element minOccurs="0" name="remark3" type="xs:string"/>
+      <xs:element minOccurs="0" name="TMSInvSid" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="header">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BB_TYPE" type="xs:string"/>
+      <xs:element minOccurs="0" name="MSG_ID" type="xs:string"/>
+      <xs:element minOccurs="0" name="SENDER_SYS" type="xs:string"/>
+      <xs:element minOccurs="0" name="SEND_TIME" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="confirmTransportResponse">
+    <xs:sequence/>
+  </xs:complexType>
+
+</xs:schema>
+  </wsdl:types>
+  <wsdl:message name="confirmTransport">
+    <wsdl:part element="tns:confirmTransport" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="confirmTransportResponse">
+    <wsdl:part element="tns:confirmTransportResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="ConfirmTransportInv">
+    <wsdl:operation name="confirmTransport">
+      <wsdl:input message="tns:confirmTransport" name="confirmTransport">
+    </wsdl:input>
+      <wsdl:output message="tns:confirmTransportResponse" name="confirmTransportResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ConfirmTransportInvImplServiceSoapBinding" type="tns:ConfirmTransportInv">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="confirmTransport">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="confirmTransport">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="confirmTransportResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ConfirmTransportInvImplService">
+    <wsdl:port binding="tns:ConfirmTransportInvImplServiceSoapBinding" name="ConfirmTransportInvImplPort">
+      <soap:address location="http://192.168.1.130:8080/iloopTms/services/oa_GWMS_ConfirmTransportInv"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

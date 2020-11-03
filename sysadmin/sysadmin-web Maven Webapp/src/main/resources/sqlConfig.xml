@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
+    PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-config.dtd">
+
+<configuration>
+
+	<environments default="development">
+		<environment id="development">
+			<transactionManager type="JDBC" />
+			<dataSource type="POOLED">
+				<property name="driver" value="oracle.jdbc.driver.OracleDriver" />
+				<property name="url" value="jdbc:oracle:thin:@10.82.1.143:1521:cd" />
+				<property name="username" value="cd" />
+				<property name="password" value="cd" />
+			</dataSource>
+		</environment>
+	</environments>
+
+	<mappers>
+		<mapper resource="com/mz3co/sysadmin/dao/SysAuthenticationInfoMapper.xml" />
+		<mapper resource="com/mz3co/sysadmin/dao/SysOrganizationStructureMapper.xml" />
+		<mapper resource="com/mz3co/sysadmin/dao/SysResourcesMapper.xml" />
+		<mapper resource="com/mz3co/sysadmin/dao/SysRolesMapper.xml" />
+		<mapper resource="com/mz3co/sysadmin/dao/SysRolesResourcesMapper.xml" />
+		<mapper resource="com/mz3co/sysadmin/dao/SysUsersExMapper.xml" />
+		<mapper resource="com/mz3co/sysadmin/dao/SysUsersMapper.xml" />
+		<mapper resource="com/mz3co/sysadmin/dao/SysUsersRolesMapper.xml" />
+	</mappers>
+
+</configuration>

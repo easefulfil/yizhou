@@ -1,0 +1,18 @@
+二、按模板导入数据过程
+1、前端页面通过form表单提交 ，处理的url和控制器如下
+	@Controller
+	@RequestMapping(value = "/commonImport")
+	public class CommonImportController {
+
+2、
+
+一、模板定义步骤：
+1、选定需要导入的excel文件
+2、在电子单证里面选择需要导入的表进行模板的定义
+3、如果表不存在需要修改配置文件：fleet-admin/resources/vanImport.properties
+
+注意事项：
+1、数据从第3行开始导入
+2、时间有固定格式要求，格式为：2016-05-05 
+3、名字转ID，需要在表的触发器里面处理
+

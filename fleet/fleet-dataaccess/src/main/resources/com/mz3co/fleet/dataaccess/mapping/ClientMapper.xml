@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.fleet.dataaccess.dao.ClientMapper">
+	<resultMap id="BaseResultMap" type="com.mz3co.fleet.dataaccess.model.Client">
+		<id column="CLIENT_ID" property="clientId" jdbcType="DECIMAL" />
+		<result column="CLIENT_CODE" property="clientCode" jdbcType="VARCHAR" />
+		<result column="CLIENT_NAME" property="clientName" jdbcType="VARCHAR" />
+		<result column="AREA_CODE" property="areaCode" jdbcType="VARCHAR" />
+		<result column="AREA_NAME" property="areaName" jdbcType="VARCHAR" />
+		<result column="CLIENT_TEL" property="clientTel" jdbcType="VARCHAR" />
+		<result column="CLIENT_ADDR" property="clientAddr" jdbcType="VARCHAR" />
+		<result column="DEL_STATUS" property="delStatus" jdbcType="DECIMAL" />
+		<result column="EDIT_TIME" property="editTime" jdbcType="VARCHAR" />
+		<result column="EMP_ID" property="empId" jdbcType="DECIMAL" />
+		<result column="REMARK" property="remark" jdbcType="VARCHAR" />
+		<result column="CLEARING_ACCOUNT" property="clearingAccount"
+			jdbcType="VARCHAR" />
+		<result column="IS_DHY" property="isDhy" jdbcType="VARCHAR" />
+		<result column="TYPE" property="type" jdbcType="VARCHAR" />
+		<result column="EMP_NAME" property="empName" jdbcType="VARCHAR" />
+	</resultMap>
+	<sql id="Example_Where_Clause">
+		<where>
+			<foreach collection="oredCriteria" item="criteria" separator="or">
+				<if test="criteria.valid">
+					<trim prefix="(" suffix=")" prefixOverrides="and">
+						<foreach collection="criteria.criteria" item="criterion">
+							<choose>
+								<when test="criterion.noValue">
+									and ${criterion.condition}
+								</when>
+								<when test="criterion.singleValue">
+									and ${criterion.condition} #{criterion.value}
+								</when>
+								<when test="criterion.betweenValue">
+									and ${criterion.condition} #{criterion.value} and
+									#{criterion.secondValue}
+								</when>
+								<when test="criterion.listValue">
+									and ${criterion.condition}
+									<foreach collection="criterion.value" item="listItem"
+										open="(" close=")" separator=",">
+										#{listItem}
+									</foreach>
+								</when>
+							</choose>
+						</foreach>
+					</trim>
+				</if>
+			</foreach>
+		</where>
+	</sql>
+	<sql id="Update_By_Example_Where_Clause">
+		<where>
+			<foreach collection="example.oredCriteria" item="criteria"
+				separator="or">
+				<if test="criteria.valid">
+					<trim prefix="(" suffix=")" prefixOverrides="and">
+						<foreach collection="criteria.criteria" item="criterion">
+							<choose>
+								<when test="criterion.noValue">
+									and ${criterion.condition}
+								</when>
+								<when test="criterion.singleValue">
+									and ${criterion.condition} #{criterion.value}
+								</when>
+								<when test="criterion.betweenValue">
+									and ${criterion.condition} #{criterion.value} and
+									#{criterion.secondValue}
+								</when>
+								<when test="criterion.listValue">
+									and ${criterion.condition}
+									<foreach collection="criterion.value" item="listItem"
+										open="(" close=")" separator=",">
+										#{listItem}
+									</foreach>
+								</when>
+							</choose>
+						</foreach>
+					</trim>
+				</if>
+			</foreach>
+		</where>
+	</sql>
+	<sql id="Base_Column_List">
+		CLIENT_ID, CLIENT_CODE, CLIENT_NAME, AREA_CODE, AREA_NAME, CLIENT_TEL,
+		CLIENT_ADDR,
+		DEL_STATUS, EDIT_TIME, EMP_ID, REMARK, CLEARING_ACCOUNT, IS_DHY, TYPE, EMP_NAME
+	</sql>
+	<select id="selectByExample" resultMap="BaseResultMap"
+		parameterType="com.mz3co.fleet.dataaccess.model.ClientExample">
+		<include refid="OracleDialectPrefix" />
+		select
+		<if test="distinct">
+			distinct
+		</if>
+		<include refid="Base_Column_List" />
+		from CLIENT
+		<if test="_parameter != null">
+			<include refid="Example_Where_Clause" />
+		</if>
+		<if test="orderByClause != null">
+			order by ${orderByClause}
+		</if>
+		<include refid="OracleDialectSuffix" />
+	</select>
+	<select id="selectByPrimaryKey" resultMap="BaseResultMap"
+		parameterType="java.lang.Long">
+		select
+		<include refid="Base_Column_List" />
+		from CLIENT
+		where CLIENT_ID = #{clientId,jdbcType=DECIMAL}
+	</select>
+	<delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+		delete from CLIENT
+		where CLIENT_ID = #{clientId,jdbcType=DECIMAL}
+	</delete>
+	<delete id="deleteByExample" parameterType="com.mz3co.fleet.dataaccess.model.ClientExample">
+		delete from CLIENT
+		<if test="_parameter != null">
+			<include refid="Example_Where_Clause" />
+		</if>
+	</delete>
+	<insert id="insert" parameterType="com.mz3co.fleet.dataaccess.model.Client">
+		insert into CLIENT (CLIENT_ID, CLIENT_CODE, CLIENT_NAME,
+		AREA_CODE, AREA_NAME, CLIENT_TEL,
+		CLIENT_ADDR, DEL_STATUS, EDIT_TIME,
+		EMP_ID, REMARK, CLEARING_ACCOUNT,
+		IS_DHY, TYPE, EMP_NAME
+		)
+		values (#{clientId,jdbcType=DECIMAL}, #{clientCode,jdbcType=VARCHAR},
+		#{clientName,jdbcType=VARCHAR},
+		#{areaCode,jdbcType=VARCHAR}, #{areaName,jdbcType=VARCHAR}, #{clientTel,jdbcType=VARCHAR},
+		#{clientAddr,jdbcType=VARCHAR}, #{delStatus,jdbcType=DECIMAL},
+		#{editTime,jdbcType=VARCHAR},
+		#{empId,jdbcType=DECIMAL}, #{remark,jdbcType=VARCHAR}, #{clearingAccount,jdbcType=VARCHAR},
+		#{isDhy,jdbcType=VARCHAR}, #{type,jdbcType=VARCHAR},
+		#{empName,jdbcType=VARCHAR}
+		)
+	</insert>
+	<insert id="insertSelective" parameterType="com.mz3co.fleet.dataaccess.model.Client">
+		insert into CLIENT
+		<trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="clientId != null">
+				CLIENT_ID,
+			</if>
+			<if test="clientCode != null">
+				CLIENT_CODE,
+			</if>
+			<if test="clientName != null">
+				CLIENT_NAME,
+			</if>
+			<if test="areaCode != null">
+				AREA_CODE,
+			</if>
+			<if test="areaName != null">
+				AREA_NAME,
+			</if>
+			<if test="clientTel != null">
+				CLIENT_TEL,
+			</if>
+			<if test="clientAddr != null">
+				CLIENT_ADDR,
+			</if>
+			<if test="delStatus != null">
+				DEL_STATUS,
+			</if>
+			<if test="editTime != null">
+				EDIT_TIME,
+			</if>
+			<if test="empId != null">
+				EMP_ID,
+			</if>
+			<if test="remark != null">
+				REMARK,
+			</if>
+			<if test="clearingAccount != null">
+				CLEARING_ACCOUNT,
+			</if>
+			<if test="isDhy != null">
+				IS_DHY,
+			</if>
+			<if test="type != null">
+				TYPE,
+			</if>
+			<if test="empName != null">
+				EMP_NAME,
+			</if>
+		</trim>
+		<trim prefix="values (" suffix=")" suffixOverrides=",">
+			<if test="clientId != null">
+				#{clientId,jdbcType=DECIMAL},
+			</if>
+			<if test="clientCode != null">
+				#{clientCode,jdbcType=VARCHAR},
+			</if>
+			<if test="clientName != null">
+				#{clientName,jdbcType=VARCHAR},
+			</if>
+			<if test="areaCode != null">
+				#{areaCode,jdbcType=VARCHAR},
+			</if>
+			<if test="areaName != null">
+				#{areaName,jdbcType=VARCHAR},
+			</if>
+			<if test="clientTel != null">
+				#{clientTel,jdbcType=VARCHAR},
+			</if>
+			<if test="clientAddr != null">
+				#{clientAddr,jdbcType=VARCHAR},
+			</if>
+			<if test="delStatus != null">
+				#{delStatus,jdbcType=DECIMAL},
+			</if>
+			<if test="editTime != null">
+				#{editTime,jdbcType=VARCHAR},
+			</if>
+			<if test="empId != null">
+				#{empId,jdbcType=DECIMAL},
+			</if>
+			<if test="remark != null">
+				#{remark,jdbcType=VARCHAR},
+			</if>
+			<if test="clearingAccount != null">
+				#{clearingAccount,jdbcType=VARCHAR},
+			</if>
+			<if test="isDhy != null">
+				#{isDhy,jdbcType=VARCHAR},
+			</if>
+			<if test="type != null">
+				#{type,jdbcType=VARCHAR},
+			</if>
+			<if test="empName != null">
+				#{empName,jdbcType=VARCHAR},
+			</if>
+		</trim>
+	</insert>
+	<select id="countByExample" parameterType="com.mz3co.fleet.dataaccess.model.ClientExample"
+		resultType="java.lang.Integer">
+		select count(*) from CLIENT
+		<if test="_parameter != null">
+			<include refid="Example_Where_Clause" />
+		</if>
+	</select>
+	<update id="updateByExampleSelective" parameterType="map">
+		update CLIENT
+		<set>
+			<if test="record.clientId != null">
+				CLIENT_ID = #{record.clientId,jdbcType=DECIMAL},
+			</if>
+			<if test="record.clientCode != null">
+				CLIENT_CODE = #{record.clientCode,jdbcType=VARCHAR},
+			</if>
+			<if test="record.clientName != null">
+				CLIENT_NAME = #{record.clientName,jdbcType=VARCHAR},
+			</if>
+			<if test="record.areaCode != null">
+				AREA_CODE = #{record.areaCode,jdbcType=VARCHAR},
+			</if>
+			<if test="record.areaName != null">
+				AREA_NAME = #{record.areaName,jdbcType=VARCHAR},
+			</if>
+			<if test="record.clientTel != null">
+				CLIENT_TEL = #{record.clientTel,jdbcType=VARCHAR},
+			</if>
+			<if test="record.clientAddr != null">
+				CLIENT_ADDR = #{record.clientAddr,jdbcType=VARCHAR},
+			</if>
+			<if test="record.delStatus != null">
+				DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL},
+			</if>
+			<if test="record.editTime != null">
+				EDIT_TIME = #{record.editTime,jdbcType=VARCHAR},
+			</if>
+			<if test="record.empId != null">
+				EMP_ID = #{record.empId,jdbcType=DECIMAL},
+			</if>
+			<if test="record.remark != null">
+				REMARK = #{record.remark,jdbcType=VARCHAR},
+			</if>
+			<if test="record.clearingAccount != null">
+				CLEARING_ACCOUNT = #{record.clearingAccount,jdbcType=VARCHAR},
+			</if>
+			<if test="record.isDhy != null">
+				IS_DHY = #{record.isDhy,jdbcType=VARCHAR},
+			</if>
+			<if test="record.type != null">
+				TYPE = #{record.type,jdbcType=VARCHAR},
+			</if>
+			<if test="record.empName != null">
+				EMP_NAME = #{record.empName,jdbcType=VARCHAR},
+			</if>
+		</set>
+		<if test="_parameter != null">
+			<include refid="Update_By_Example_Where_Clause" />
+		</if>
+	</update>
+	<update id="updateByExample" parameterType="map">
+		update CLIENT
+		set CLIENT_ID = #{record.clientId,jdbcType=DECIMAL},
+		CLIENT_CODE = #{record.clientCode,jdbcType=VARCHAR},
+		CLIENT_NAME = #{record.clientName,jdbcType=VARCHAR},
+		AREA_CODE = #{record.areaCode,jdbcType=VARCHAR},
+		AREA_NAME = #{record.areaName,jdbcType=VARCHAR},
+		CLIENT_TEL = #{record.clientTel,jdbcType=VARCHAR},
+		CLIENT_ADDR = #{record.clientAddr,jdbcType=VARCHAR},
+		DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL},
+		EDIT_TIME = #{record.editTime,jdbcType=VARCHAR},
+		EMP_ID = #{record.empId,jdbcType=DECIMAL},
+		REMARK = #{record.remark,jdbcType=VARCHAR},
+		CLEARING_ACCOUNT = #{record.clearingAccount,jdbcType=VARCHAR},
+		IS_DHY = #{record.isDhy,jdbcType=VARCHAR},
+		TYPE = #{record.type,jdbcType=VARCHAR},
+		EMP_NAME = #{record.empName,jdbcType=VARCHAR}
+		<if test="_parameter != null">
+			<include refid="Update_By_Example_Where_Clause" />
+		</if>
+	</update>
+	<update id="updateByPrimaryKeySelective" parameterType="com.mz3co.fleet.dataaccess.model.Client">
+		update CLIENT
+		<set>
+			<if test="clientCode != null">
+				CLIENT_CODE = #{clientCode,jdbcType=VARCHAR},
+			</if>
+			<if test="clientName != null">
+				CLIENT_NAME = #{clientName,jdbcType=VARCHAR},
+			</if>
+			<if test="areaCode != null">
+				AREA_CODE = #{areaCode,jdbcType=VARCHAR},
+			</if>
+			<if test="areaName != null">
+				AREA_NAME = #{areaName,jdbcType=VARCHAR},
+			</if>
+			<if test="clientTel != null">
+				CLIENT_TEL = #{clientTel,jdbcType=VARCHAR},
+			</if>
+			<if test="clientAddr != null">
+				CLIENT_ADDR = #{clientAddr,jdbcType=VARCHAR},
+			</if>
+			<if test="delStatus != null">
+				DEL_STATUS = #{delStatus,jdbcType=DECIMAL},
+			</if>
+			<if test="editTime != null">
+				EDIT_TIME = #{editTime,jdbcType=VARCHAR},
+			</if>
+			<if test="empId != null">
+				EMP_ID = #{empId,jdbcType=DECIMAL},
+			</if>
+			<if test="remark != null">
+				REMARK = #{remark,jdbcType=VARCHAR},
+			</if>
+			<if test="clearingAccount != null">
+				CLEARING_ACCOUNT = #{clearingAccount,jdbcType=VARCHAR},
+			</if>
+			<if test="isDhy != null">
+				IS_DHY = #{isDhy,jdbcType=VARCHAR},
+			</if>
+			<if test="type != null">
+				TYPE = #{type,jdbcType=VARCHAR},
+			</if>
+			<if test="empName != null">
+				EMP_NAME = #{empName,jdbcType=VARCHAR},
+			</if>
+		</set>
+		where CLIENT_ID = #{clientId,jdbcType=DECIMAL}
+	</update>
+	<update id="updateByPrimaryKey" parameterType="com.mz3co.fleet.dataaccess.model.Client">
+		update CLIENT
+		set CLIENT_CODE = #{clientCode,jdbcType=VARCHAR},
+		CLIENT_NAME = #{clientName,jdbcType=VARCHAR},
+		AREA_CODE = #{areaCode,jdbcType=VARCHAR},
+		AREA_NAME = #{areaName,jdbcType=VARCHAR},
+		CLIENT_TEL = #{clientTel,jdbcType=VARCHAR},
+		CLIENT_ADDR = #{clientAddr,jdbcType=VARCHAR},
+		DEL_STATUS = #{delStatus,jdbcType=DECIMAL},
+		EDIT_TIME = #{editTime,jdbcType=VARCHAR},
+		EMP_ID = #{empId,jdbcType=DECIMAL},
+		REMARK = #{remark,jdbcType=VARCHAR},
+		CLEARING_ACCOUNT = #{clearingAccount,jdbcType=VARCHAR},
+		IS_DHY = #{isDhy,jdbcType=VARCHAR},
+		TYPE = #{type,jdbcType=VARCHAR},
+		EMP_NAME = #{empName,jdbcType=VARCHAR}
+		where CLIENT_ID = #{clientId,jdbcType=DECIMAL}
+	</update>
+	<sql id="OracleDialectPrefix">
+		<if test="page != null">
+			select * from ( select row_.*, rownum rownum_ from (
+		</if>
+	</sql>
+	<sql id="OracleDialectSuffix">
+		<if test="page != null">
+      <![CDATA[ ) row_  where rownum <= #{page.end} ) where rownum_ > #{page.begin}  ]]>
+		</if>
+	</sql>
+</mapper>

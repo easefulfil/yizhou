@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.fleet.dataaccess.dao.GwmsTransportTaskDetailMapper" >
+  <resultMap id="BaseResultMap" type="com.mz3co.fleet.dataaccess.model.GwmsTransportTaskDetail" >
+    <id column="TASK_DETAIL_ID" property="taskDetailId" jdbcType="DECIMAL" />
+    <result column="TASK_ID" property="taskId" jdbcType="DECIMAL" />
+    <result column="TASK_INV_SID" property="taskInvSid" jdbcType="VARCHAR" />
+    <result column="FROM_STOR_SID" property="fromStorSid" jdbcType="VARCHAR" />
+    <result column="FROM_STOR_NAME" property="fromStorName" jdbcType="VARCHAR" />
+    <result column="FROM_BUILDING_SID" property="fromBuildingSid" jdbcType="VARCHAR" />
+    <result column="FROM_BUILDING_NAME" property="fromBuildingName" jdbcType="VARCHAR" />
+    <result column="DLV_CORP_SID" property="dlvCorpSid" jdbcType="VARCHAR" />
+    <result column="DLV_CORP_NAME" property="dlvCorpName" jdbcType="VARCHAR" />
+    <result column="CREATE_DATE" property="createDate" jdbcType="DATE" />
+    <result column="MATERIAL_CODE" property="materialCode" jdbcType="VARCHAR" />
+    <result column="MATERIAL_NAME" property="materialName" jdbcType="VARCHAR" />
+    <result column="MATERIAL_BATCH" property="materialBatch" jdbcType="VARCHAR" />
+    <result column="SUPPLIER_SID" property="supplierSid" jdbcType="VARCHAR" />
+    <result column="DELIVER_DATE" property="deliverDate" jdbcType="VARCHAR" />
+    <result column="QUANTITY" property="quantity" jdbcType="FLOAT" />
+    <result column="QUANTITY_UNIT" property="quantityUnit" jdbcType="VARCHAR" />
+    <result column="QUANTITY2" property="quantity2" jdbcType="FLOAT" />
+    <result column="QUANTITY_UNIT2" property="quantityUnit2" jdbcType="VARCHAR" />
+    <result column="REMARK11" property="remark11" jdbcType="VARCHAR" />
+    <result column="REMARK12" property="remark12" jdbcType="VARCHAR" />
+    <result column="REMARK13" property="remark13" jdbcType="VARCHAR" />
+    <result column="INV_STATUS" property="invStatus" jdbcType="VARCHAR" />
+    <result column="INV_TIME" property="invTime" jdbcType="DATE" />
+    <result column="INV_QUANTITY" property="invQuantity" jdbcType="FLOAT" />
+    <result column="INV_QUANTITY2" property="invQuantity2" jdbcType="FLOAT" />
+  </resultMap>
+  <sql id="Example_Where_Clause" >
+    <where >
+      <foreach collection="oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause" >
+    <where >
+      <foreach collection="example.oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List" >
+    TASK_DETAIL_ID, TASK_ID, TASK_INV_SID, FROM_STOR_SID, FROM_STOR_NAME, FROM_BUILDING_SID, 
+    FROM_BUILDING_NAME, DLV_CORP_SID, DLV_CORP_NAME, CREATE_DATE, MATERIAL_CODE, MATERIAL_NAME, 
+    MATERIAL_BATCH, SUPPLIER_SID, DELIVER_DATE, QUANTITY, QUANTITY_UNIT, QUANTITY2, QUANTITY_UNIT2, 
+    REMARK11, REMARK12, REMARK13, INV_STATUS, INV_TIME, INV_QUANTITY, INV_QUANTITY2
+  </sql>
+  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportTaskDetailExample" >
+    <include refid="OracleDialectPrefix" />
+    select
+    <if test="distinct" >
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from GWMS_TRANSPORT_TASK_DETAIL
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null" >
+      order by ${orderByClause}
+    </if>
+    <include refid="OracleDialectSuffix" />
+  </select>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.math.BigDecimal" >
+    select 
+    <include refid="Base_Column_List" />
+    from GWMS_TRANSPORT_TASK_DETAIL
+    where TASK_DETAIL_ID = #{taskDetailId,jdbcType=DECIMAL}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.math.BigDecimal" >
+    delete from GWMS_TRANSPORT_TASK_DETAIL
+    where TASK_DETAIL_ID = #{taskDetailId,jdbcType=DECIMAL}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportTaskDetailExample" >
+    delete from GWMS_TRANSPORT_TASK_DETAIL
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportTaskDetail" >
+    insert into GWMS_TRANSPORT_TASK_DETAIL (TASK_DETAIL_ID, TASK_ID, TASK_INV_SID, 
+      FROM_STOR_SID, FROM_STOR_NAME, FROM_BUILDING_SID, 
+      FROM_BUILDING_NAME, DLV_CORP_SID, DLV_CORP_NAME, 
+      CREATE_DATE, MATERIAL_CODE, MATERIAL_NAME, 
+      MATERIAL_BATCH, SUPPLIER_SID, DELIVER_DATE, 
+      QUANTITY, QUANTITY_UNIT, QUANTITY2, 
+      QUANTITY_UNIT2, REMARK11, REMARK12, 
+      REMARK13, INV_STATUS, INV_TIME, 
+      INV_QUANTITY, INV_QUANTITY2)
+    values (#{taskDetailId,jdbcType=DECIMAL}, #{taskId,jdbcType=DECIMAL}, #{taskInvSid,jdbcType=VARCHAR}, 
+      #{fromStorSid,jdbcType=VARCHAR}, #{fromStorName,jdbcType=VARCHAR}, #{fromBuildingSid,jdbcType=VARCHAR}, 
+      #{fromBuildingName,jdbcType=VARCHAR}, #{dlvCorpSid,jdbcType=VARCHAR}, #{dlvCorpName,jdbcType=VARCHAR}, 
+      #{createDate,jdbcType=DATE}, #{materialCode,jdbcType=VARCHAR}, #{materialName,jdbcType=VARCHAR}, 
+      #{materialBatch,jdbcType=VARCHAR}, #{supplierSid,jdbcType=VARCHAR}, #{deliverDate,jdbcType=VARCHAR}, 
+      #{quantity,jdbcType=FLOAT}, #{quantityUnit,jdbcType=VARCHAR}, #{quantity2,jdbcType=FLOAT}, 
+      #{quantityUnit2,jdbcType=VARCHAR}, #{remark11,jdbcType=VARCHAR}, #{remark12,jdbcType=VARCHAR}, 
+      #{remark13,jdbcType=VARCHAR}, #{invStatus,jdbcType=VARCHAR}, #{invTime,jdbcType=DATE}, 
+      #{invQuantity,jdbcType=FLOAT}, #{invQuantity2,jdbcType=FLOAT})
+  </insert>
+  <insert id="insertSelective" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportTaskDetail" >
+    insert into GWMS_TRANSPORT_TASK_DETAIL
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="taskDetailId != null" >
+        TASK_DETAIL_ID,
+      </if>
+      <if test="taskId != null" >
+        TASK_ID,
+      </if>
+      <if test="taskInvSid != null" >
+        TASK_INV_SID,
+      </if>
+      <if test="fromStorSid != null" >
+        FROM_STOR_SID,
+      </if>
+      <if test="fromStorName != null" >
+        FROM_STOR_NAME,
+      </if>
+      <if test="fromBuildingSid != null" >
+        FROM_BUILDING_SID,
+      </if>
+      <if test="fromBuildingName != null" >
+        FROM_BUILDING_NAME,
+      </if>
+      <if test="dlvCorpSid != null" >
+        DLV_CORP_SID,
+      </if>
+      <if test="dlvCorpName != null" >
+        DLV_CORP_NAME,
+      </if>
+      <if test="createDate != null" >
+        CREATE_DATE,
+      </if>
+      <if test="materialCode != null" >
+        MATERIAL_CODE,
+      </if>
+      <if test="materialName != null" >
+        MATERIAL_NAME,
+      </if>
+      <if test="materialBatch != null" >
+        MATERIAL_BATCH,
+      </if>
+      <if test="supplierSid != null" >
+        SUPPLIER_SID,
+      </if>
+      <if test="deliverDate != null" >
+        DELIVER_DATE,
+      </if>
+      <if test="quantity != null" >
+        QUANTITY,
+      </if>
+      <if test="quantityUnit != null" >
+        QUANTITY_UNIT,
+      </if>
+      <if test="quantity2 != null" >
+        QUANTITY2,
+      </if>
+      <if test="quantityUnit2 != null" >
+        QUANTITY_UNIT2,
+      </if>
+      <if test="remark11 != null" >
+        REMARK11,
+      </if>
+      <if test="remark12 != null" >
+        REMARK12,
+      </if>
+      <if test="remark13 != null" >
+        REMARK13,
+      </if>
+      <if test="invStatus != null" >
+        INV_STATUS,
+      </if>
+      <if test="invTime != null" >
+        INV_TIME,
+      </if>
+      <if test="invQuantity != null" >
+        INV_QUANTITY,
+      </if>
+      <if test="invQuantity2 != null" >
+        INV_QUANTITY2,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="taskDetailId != null" >
+        #{taskDetailId,jdbcType=DECIMAL},
+      </if>
+      <if test="taskId != null" >
+        #{taskId,jdbcType=DECIMAL},
+      </if>
+      <if test="taskInvSid != null" >
+        #{taskInvSid,jdbcType=VARCHAR},
+      </if>
+      <if test="fromStorSid != null" >
+        #{fromStorSid,jdbcType=VARCHAR},
+      </if>
+      <if test="fromStorName != null" >
+        #{fromStorName,jdbcType=VARCHAR},
+      </if>
+      <if test="fromBuildingSid != null" >
+        #{fromBuildingSid,jdbcType=VARCHAR},
+      </if>
+      <if test="fromBuildingName != null" >
+        #{fromBuildingName,jdbcType=VARCHAR},
+      </if>
+      <if test="dlvCorpSid != null" >
+        #{dlvCorpSid,jdbcType=VARCHAR},
+      </if>
+      <if test="dlvCorpName != null" >
+        #{dlvCorpName,jdbcType=VARCHAR},
+      </if>
+      <if test="createDate != null" >
+        #{createDate,jdbcType=DATE},
+      </if>
+      <if test="materialCode != null" >
+        #{materialCode,jdbcType=VARCHAR},
+      </if>
+      <if test="materialName != null" >
+        #{materialName,jdbcType=VARCHAR},
+      </if>
+      <if test="materialBatch != null" >
+        #{materialBatch,jdbcType=VARCHAR},
+      </if>
+      <if test="supplierSid != null" >
+        #{supplierSid,jdbcType=VARCHAR},
+      </if>
+      <if test="deliverDate != null" >
+        #{deliverDate,jdbcType=VARCHAR},
+      </if>
+      <if test="quantity != null" >
+        #{quantity,jdbcType=FLOAT},
+      </if>
+      <if test="quantityUnit != null" >
+        #{quantityUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="quantity2 != null" >
+        #{quantity2,jdbcType=FLOAT},
+      </if>
+      <if test="quantityUnit2 != null" >
+        #{quantityUnit2,jdbcType=VARCHAR},
+      </if>
+      <if test="remark11 != null" >
+        #{remark11,jdbcType=VARCHAR},
+      </if>
+      <if test="remark12 != null" >
+        #{remark12,jdbcType=VARCHAR},
+      </if>
+      <if test="remark13 != null" >
+        #{remark13,jdbcType=VARCHAR},
+      </if>
+      <if test="invStatus != null" >
+        #{invStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="invTime != null" >
+        #{invTime,jdbcType=DATE},
+      </if>
+      <if test="invQuantity != null" >
+        #{invQuantity,jdbcType=FLOAT},
+      </if>
+      <if test="invQuantity2 != null" >
+        #{invQuantity2,jdbcType=FLOAT},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportTaskDetailExample" resultType="java.lang.Integer" >
+    select count(*) from GWMS_TRANSPORT_TASK_DETAIL
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map" >
+    update GWMS_TRANSPORT_TASK_DETAIL
+    <set >
+      <if test="record.taskDetailId != null" >
+        TASK_DETAIL_ID = #{record.taskDetailId,jdbcType=DECIMAL},
+      </if>
+      <if test="record.taskId != null" >
+        TASK_ID = #{record.taskId,jdbcType=DECIMAL},
+      </if>
+      <if test="record.taskInvSid != null" >
+        TASK_INV_SID = #{record.taskInvSid,jdbcType=VARCHAR},
+      </if>
+      <if test="record.fromStorSid != null" >
+        FROM_STOR_SID = #{record.fromStorSid,jdbcType=VARCHAR},
+      </if>
+      <if test="record.fromStorName != null" >
+        FROM_STOR_NAME = #{record.fromStorName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.fromBuildingSid != null" >
+        FROM_BUILDING_SID = #{record.fromBuildingSid,jdbcType=VARCHAR},
+      </if>
+      <if test="record.fromBuildingName != null" >
+        FROM_BUILDING_NAME = #{record.fromBuildingName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.dlvCorpSid != null" >
+        DLV_CORP_SID = #{record.dlvCorpSid,jdbcType=VARCHAR},
+      </if>
+      <if test="record.dlvCorpName != null" >
+        DLV_CORP_NAME = #{record.dlvCorpName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.createDate != null" >
+        CREATE_DATE = #{record.createDate,jdbcType=DATE},
+      </if>
+      <if test="record.materialCode != null" >
+        MATERIAL_CODE = #{record.materialCode,jdbcType=VARCHAR},
+      </if>
+      <if test="record.materialName != null" >
+        MATERIAL_NAME = #{record.materialName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.materialBatch != null" >
+        MATERIAL_BATCH = #{record.materialBatch,jdbcType=VARCHAR},
+      </if>
+      <if test="record.supplierSid != null" >
+        SUPPLIER_SID = #{record.supplierSid,jdbcType=VARCHAR},
+      </if>
+      <if test="record.deliverDate != null" >
+        DELIVER_DATE = #{record.deliverDate,jdbcType=VARCHAR},
+      </if>
+      <if test="record.quantity != null" >
+        QUANTITY = #{record.quantity,jdbcType=FLOAT},
+      </if>
+      <if test="record.quantityUnit != null" >
+        QUANTITY_UNIT = #{record.quantityUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="record.quantity2 != null" >
+        QUANTITY2 = #{record.quantity2,jdbcType=FLOAT},
+      </if>
+      <if test="record.quantityUnit2 != null" >
+        QUANTITY_UNIT2 = #{record.quantityUnit2,jdbcType=VARCHAR},
+      </if>
+      <if test="record.remark11 != null" >
+        REMARK11 = #{record.remark11,jdbcType=VARCHAR},
+      </if>
+      <if test="record.remark12 != null" >
+        REMARK12 = #{record.remark12,jdbcType=VARCHAR},
+      </if>
+      <if test="record.remark13 != null" >
+        REMARK13 = #{record.remark13,jdbcType=VARCHAR},
+      </if>
+      <if test="record.invStatus != null" >
+        INV_STATUS = #{record.invStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="record.invTime != null" >
+        INV_TIME = #{record.invTime,jdbcType=DATE},
+      </if>
+      <if test="record.invQuantity != null" >
+        INV_QUANTITY = #{record.invQuantity,jdbcType=FLOAT},
+      </if>
+      <if test="record.invQuantity2 != null" >
+        INV_QUANTITY2 = #{record.invQuantity2,jdbcType=FLOAT},
+      </if>
+    </set>
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map" >
+    update GWMS_TRANSPORT_TASK_DETAIL
+    set TASK_DETAIL_ID = #{record.taskDetailId,jdbcType=DECIMAL},
+      TASK_ID = #{record.taskId,jdbcType=DECIMAL},
+      TASK_INV_SID = #{record.taskInvSid,jdbcType=VARCHAR},
+      FROM_STOR_SID = #{record.fromStorSid,jdbcType=VARCHAR},
+      FROM_STOR_NAME = #{record.fromStorName,jdbcType=VARCHAR},
+      FROM_BUILDING_SID = #{record.fromBuildingSid,jdbcType=VARCHAR},
+      FROM_BUILDING_NAME = #{record.fromBuildingName,jdbcType=VARCHAR},
+      DLV_CORP_SID = #{record.dlvCorpSid,jdbcType=VARCHAR},
+      DLV_CORP_NAME = #{record.dlvCorpName,jdbcType=VARCHAR},
+      CREATE_DATE = #{record.createDate,jdbcType=DATE},
+      MATERIAL_CODE = #{record.materialCode,jdbcType=VARCHAR},
+      MATERIAL_NAME = #{record.materialName,jdbcType=VARCHAR},
+      MATERIAL_BATCH = #{record.materialBatch,jdbcType=VARCHAR},
+      SUPPLIER_SID = #{record.supplierSid,jdbcType=VARCHAR},
+      DELIVER_DATE = #{record.deliverDate,jdbcType=VARCHAR},
+      QUANTITY = #{record.quantity,jdbcType=FLOAT},
+      QUANTITY_UNIT = #{record.quantityUnit,jdbcType=VARCHAR},
+      QUANTITY2 = #{record.quantity2,jdbcType=FLOAT},
+      QUANTITY_UNIT2 = #{record.quantityUnit2,jdbcType=VARCHAR},
+      REMARK11 = #{record.remark11,jdbcType=VARCHAR},
+      REMARK12 = #{record.remark12,jdbcType=VARCHAR},
+      REMARK13 = #{record.remark13,jdbcType=VARCHAR},
+      INV_STATUS = #{record.invStatus,jdbcType=VARCHAR},
+      INV_TIME = #{record.invTime,jdbcType=DATE},
+      INV_QUANTITY = #{record.invQuantity,jdbcType=FLOAT},
+      INV_QUANTITY2 = #{record.invQuantity2,jdbcType=FLOAT}
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportTaskDetail" >
+    update GWMS_TRANSPORT_TASK_DETAIL
+    <set >
+      <if test="taskId != null" >
+        TASK_ID = #{taskId,jdbcType=DECIMAL},
+      </if>
+      <if test="taskInvSid != null" >
+        TASK_INV_SID = #{taskInvSid,jdbcType=VARCHAR},
+      </if>
+      <if test="fromStorSid != null" >
+        FROM_STOR_SID = #{fromStorSid,jdbcType=VARCHAR},
+      </if>
+      <if test="fromStorName != null" >
+        FROM_STOR_NAME = #{fromStorName,jdbcType=VARCHAR},
+      </if>
+      <if test="fromBuildingSid != null" >
+        FROM_BUILDING_SID = #{fromBuildingSid,jdbcType=VARCHAR},
+      </if>
+      <if test="fromBuildingName != null" >
+        FROM_BUILDING_NAME = #{fromBuildingName,jdbcType=VARCHAR},
+      </if>
+      <if test="dlvCorpSid != null" >
+        DLV_CORP_SID = #{dlvCorpSid,jdbcType=VARCHAR},
+      </if>
+      <if test="dlvCorpName != null" >
+        DLV_CORP_NAME = #{dlvCorpName,jdbcType=VARCHAR},
+      </if>
+      <if test="createDate != null" >
+        CREATE_DATE = #{createDate,jdbcType=DATE},
+      </if>
+      <if test="materialCode != null" >
+        MATERIAL_CODE = #{materialCode,jdbcType=VARCHAR},
+      </if>
+      <if test="materialName != null" >
+        MATERIAL_NAME = #{materialName,jdbcType=VARCHAR},
+      </if>
+      <if test="materialBatch != null" >
+        MATERIAL_BATCH = #{materialBatch,jdbcType=VARCHAR},
+      </if>
+      <if test="supplierSid != null" >
+        SUPPLIER_SID = #{supplierSid,jdbcType=VARCHAR},
+      </if>
+      <if test="deliverDate != null" >
+        DELIVER_DATE = #{deliverDate,jdbcType=VARCHAR},
+      </if>
+      <if test="quantity != null" >
+        QUANTITY = #{quantity,jdbcType=FLOAT},
+      </if>
+      <if test="quantityUnit != null" >
+        QUANTITY_UNIT = #{quantityUnit,jdbcType=VARCHAR},
+      </if>
+      <if test="quantity2 != null" >
+        QUANTITY2 = #{quantity2,jdbcType=FLOAT},
+      </if>
+      <if test="quantityUnit2 != null" >
+        QUANTITY_UNIT2 = #{quantityUnit2,jdbcType=VARCHAR},
+      </if>
+      <if test="remark11 != null" >
+        REMARK11 = #{remark11,jdbcType=VARCHAR},
+      </if>
+      <if test="remark12 != null" >
+        REMARK12 = #{remark12,jdbcType=VARCHAR},
+      </if>
+      <if test="remark13 != null" >
+        REMARK13 = #{remark13,jdbcType=VARCHAR},
+      </if>
+      <if test="invStatus != null" >
+        INV_STATUS = #{invStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="invTime != null" >
+        INV_TIME = #{invTime,jdbcType=DATE},
+      </if>
+      <if test="invQuantity != null" >
+        INV_QUANTITY = #{invQuantity,jdbcType=FLOAT},
+      </if>
+      <if test="invQuantity2 != null" >
+        INV_QUANTITY2 = #{invQuantity2,jdbcType=FLOAT},
+      </if>
+    </set>
+    where TASK_DETAIL_ID = #{taskDetailId,jdbcType=DECIMAL}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportTaskDetail" >
+    update GWMS_TRANSPORT_TASK_DETAIL
+    set TASK_ID = #{taskId,jdbcType=DECIMAL},
+      TASK_INV_SID = #{taskInvSid,jdbcType=VARCHAR},
+      FROM_STOR_SID = #{fromStorSid,jdbcType=VARCHAR},
+      FROM_STOR_NAME = #{fromStorName,jdbcType=VARCHAR},
+      FROM_BUILDING_SID = #{fromBuildingSid,jdbcType=VARCHAR},
+      FROM_BUILDING_NAME = #{fromBuildingName,jdbcType=VARCHAR},
+      DLV_CORP_SID = #{dlvCorpSid,jdbcType=VARCHAR},
+      DLV_CORP_NAME = #{dlvCorpName,jdbcType=VARCHAR},
+      CREATE_DATE = #{createDate,jdbcType=DATE},
+      MATERIAL_CODE = #{materialCode,jdbcType=VARCHAR},
+      MATERIAL_NAME = #{materialName,jdbcType=VARCHAR},
+      MATERIAL_BATCH = #{materialBatch,jdbcType=VARCHAR},
+      SUPPLIER_SID = #{supplierSid,jdbcType=VARCHAR},
+      DELIVER_DATE = #{deliverDate,jdbcType=VARCHAR},
+      QUANTITY = #{quantity,jdbcType=FLOAT},
+      QUANTITY_UNIT = #{quantityUnit,jdbcType=VARCHAR},
+      QUANTITY2 = #{quantity2,jdbcType=FLOAT},
+      QUANTITY_UNIT2 = #{quantityUnit2,jdbcType=VARCHAR},
+      REMARK11 = #{remark11,jdbcType=VARCHAR},
+      REMARK12 = #{remark12,jdbcType=VARCHAR},
+      REMARK13 = #{remark13,jdbcType=VARCHAR},
+      INV_STATUS = #{invStatus,jdbcType=VARCHAR},
+      INV_TIME = #{invTime,jdbcType=DATE},
+      INV_QUANTITY = #{invQuantity,jdbcType=FLOAT},
+      INV_QUANTITY2 = #{invQuantity2,jdbcType=FLOAT}
+    where TASK_DETAIL_ID = #{taskDetailId,jdbcType=DECIMAL}
+  </update>
+  <sql id="OracleDialectPrefix" >
+    <if test="page != null" >
+      select * from ( select row_.*, rownum rownum_ from ( 
+    </if>
+  </sql>
+  <sql id="OracleDialectSuffix" >
+    <if test="page != null" >
+      <![CDATA[ ) row_  where rownum <= #{page.end} ) where rownum_ > #{page.begin}  ]]>
+    </if>
+  </sql>
+</mapper>

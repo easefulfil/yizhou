@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<template>
+  <table>
+    <maintable name="CONTAINER" description="集卡带货总单表">
+    	<column name="FLEET_NAME" field="车队" jdbcType="VARCHAR2" notNull="true"/>
+     <column name="VEHICLE_NO" field="车牌号" jdbcType="VARCHAR2" notNull="true"/>
+     <column name="SELF_CODE" field="自编号" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="START_TIME" field="发运时间" jdbcType="VARCHAR2" notNull="true"/>
+		<column name="START_ADDR" field="始发地" jdbcType="VARCHAR2" notNull="true"/>
+			<column name="END_ADDR" field="目的地" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="AMOUNT" field="件数" jdbcType="VARCHAR2" notNull="true"/>
+       <column name="CARRY_TYPE" field="类型" jdbcType="VARCHAR2" notNull="true"/>
+        <column name="PUT_TYPE" field="装运类型" jdbcType="VARCHAR2" notNull="true"/>
+         <column name="IS_PIN" field="是否拼车" jdbcType="VARCHAR2" notNull="true"/>      
+         <column name="CLIENT_NAME" field="客户" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="BUSINESS_TYPE" field="业务类型" jdbcType="VARCHAR2" notNull="true"/>
+    </maintable>
+  </table>
+</template>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE generatorConfiguration PUBLIC "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN" "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd" >
+
+
+<generatorConfiguration>
+
+    <properties resource="generatorConfig.properties"/>
+	<classPathEntry location="${mdb.classPathEntry}" />
+	<context id="oracle" targetRuntime="MyBatis3">
+
+
+		<plugin type="org.mybatis.generator.plugins.CaseInsensitiveLikePlugin"></plugin>
+		<plugin type="org.mybatis.generator.plugins.SerializablePlugin"></plugin>
+		<plugin type="com.mz3co.fleet.page.OraclePaginationPlugin"></plugin>
+
+		<commentGenerator>
+			<property name="suppressDate" value="true" />
+			<property name="suppressAllComments" value="true" />
+		</commentGenerator>
+
+		<jdbcConnection driverClass="${jdbc.driverClass}"
+			connectionURL="${jdbc.jdbcUrl}" userId="${jdbc.username}"
+			password="${jdbc.password}">
+		</jdbcConnection>
+
+		<javaTypeResolver>
+			<property name="forceBigDecimals" value="false" />
+		</javaTypeResolver>
+
+		<javaModelGenerator targetPackage="${mdb.javaModelGenerator.targetPackage}"
+			targetProject="${mdb.javaModelGenerator.targetProject}">
+			<property name="enableSubPackages" value="false" />
+			<property name="trimStrings" value="true" />
+		</javaModelGenerator>
+
+		<sqlMapGenerator targetPackage="${mdb.sqlMapGenerator.targetPackage}"
+			targetProject="${mdb.sqlMapGenerator.targetProject}">
+			<property name="enableSubPackages" value="false" />
+		</sqlMapGenerator>
+
+		<javaClientGenerator targetPackage="${mdb.javaClientGenerator.targetPackage}"
+			targetProject="${mdb.javaClientGenerator.targetProject}" type="XMLMAPPER">
+			<property name="enableSubPackages" value="false" />
+		</javaClientGenerator>
+<!-- 
+		<table schema="CD" tableName="CONTAINER_FORMAL"></table>
+		<table schema="CD" tableName="CONTAINER"></table> -->
+		<!-- <table  schema="CD" tableName="COSTS"></table> -->
+
+		<!--<table tableName="CDEMP_CDROLE"></table> <table tableName="CDRESOURCES"></table> 
+			<table tableName="DEPARTMENT"></table> <table tableName="SMENU"></table> 
+			<table tableName="CLIENT"></table> <table tableName="CDROLE"></table> <table 
+			tableName="OPERATELOG"></table> <table tableName="EMPLOYEE"></table> <table 
+			tableName="CDROLE_CDRESOURCES"></table> <table tableName="CODE_LIBRARY"></table> 
+			<table tableName="CONTAINER"></table> <table tableName="log"></table> 
+			<table tableName="COSTS"></table>
+			<table tableName="CONTAINER_CARRY"></table>
+			<table tableName="SMS_SEND"></table> <table tableName="COSTS"></table> <table tableName="CDROLE"></table> 
+			<table tableName="CDRESOURCES"></table> <table tableName="CDROLE_CDRESOURCES"></table>
+			<table tableName="WINXIN_ACCOUNT"></table> -->
+<!-- 	<table tableName="FROZEN_VEHICLE_FORMAL" schema="CD"></table>
+	<table tableName="FROZEN_VEHICLE" schema="CD"></table> -->
+		<!-- <table tableName="MILEAGE"></table> -->
+		<!-- <table tableName="MILEAGE_PRICE"></table> -->
+		<!-- <table tableName="EXCEL_TEMPLATE"></table> -->
+		<!-- <table tableName="DRIVER"></table> -->
+		<!-- <table tableName="VEHICLE"></table> -->
+		<!-- <table tableName="LOGS"></table> -->
+		<!-- <table tableName="MONTH_ACCOUNT"></table> -->
+		<!--<table tableName="CONTACT"></table>-->
+		<!-- <table tableName="CONTAINER"></table> -->
+        <!-- <table tableName="CONTAINER_FORMAL"></table> -->
+		<!--<table tableName="BULK_LOAD"></table>-->
+		<!--<table tableName="VAN"></table>-->
+		<!-- <table tableName="DAN_VEHICLE"></table>
+		<table tableName="DAN_VEHICLE_CARRY"></table>
+		<table tableName="DAN_VEHICLE_FORMAL"></table> -->
+		<!--<table tableName="BULK_VEHICLE"></table>
+		<table tableName="BULK_VEHICLE_FORMAL"></table>-->
+		<!-- <table tableName="FROZEN_VEHICLE"></table>
+		<table tableName="FROZEN_VEHICLE_FORMAL"></table> -->
+		<!--<table tableName="GWMS_TRANSPORT_TASK" ></table>-->
+		<!--<table tableName="GWMS_TRANSPORT_TASK_DETAIL" ></table>-->
+		<!--<table tableName="GWMS_TRANSPORT_INV_LOG" ></table>-->
+		<table tableName="GWMS_TRANSPORT_MSG" ></table>
+		<!--<table tableName="GWMS_TRANSPORT_INV" ></table>-->
+		<!--<table tableName="GWMS_TRANSPORT_INV_ITEM" ></table>-->
+	</context>
+</generatorConfiguration>

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.fleet.dataaccess.dao.CustomContainerMapper">
+	<resultMap id="BaseResultMap" type="com.mz3co.fleet.dataaccess.model.Container">
+		 <id column="ID" property="id" jdbcType="DECIMAL" />
+    <result column="FLEET_NAME" property="fleetName" jdbcType="VARCHAR" />
+    <result column="VEHICLE_NO" property="vehicleNo" jdbcType="VARCHAR" />
+    <result column="DRIVER_NAME" property="driverName" jdbcType="VARCHAR" />
+    <result column="DRIVER_TEL" property="driverTel" jdbcType="DECIMAL" />
+    <result column="CLIENT_NAME" property="clientName" jdbcType="VARCHAR" />
+    <result column="CLIENT_EMAIL" property="clientEmail" jdbcType="VARCHAR" />
+    <result column="CLIENT_TEL" property="clientTel" jdbcType="VARCHAR" />
+    <result column="BILL_NO" property="billNo" jdbcType="VARCHAR" />
+    <result column="BOX_NO" property="boxNo" jdbcType="VARCHAR" />
+    <result column="SEAL_NO" property="sealNo" jdbcType="VARCHAR" />
+    <result column="BOX_TYPE" property="boxType" jdbcType="VARCHAR" />
+    <result column="CLOSING_DATE" property="closingDate" jdbcType="DATE" />
+    <result column="REACH_TIME" property="reachTime" jdbcType="VARCHAR" />
+    <result column="LEAVE_TIME" property="leaveTime" jdbcType="VARCHAR" />
+    <result column="ENTRY_TIME" property="entryTime" jdbcType="VARCHAR" />
+    <result column="CHECK_SIGN" property="checkSign" jdbcType="VARCHAR" />
+    <result column="FACTORY_TEL" property="factoryTel" jdbcType="DECIMAL" />
+    <result column="WHITE_CON" property="whiteCon" jdbcType="VARCHAR" />
+    <result column="VOY" property="voy" jdbcType="VARCHAR" />
+    <result column="VESSEL" property="vessel" jdbcType="VARCHAR" />
+    <result column="ENTRY_ADDR" property="entryAddr" jdbcType="VARCHAR" />
+    <result column="WAYBILL_STATUS" property="waybillStatus" jdbcType="VARCHAR" />
+    <result column="AMOUNT" property="amount" jdbcType="VARCHAR" />
+    <result column="TON" property="ton" jdbcType="VARCHAR" />
+    <result column="CUBE" property="cube" jdbcType="VARCHAR" />
+    <result column="BUSINESS_TYPE" property="businessType" jdbcType="VARCHAR" />
+    <result column="CARRY_TYPE" property="carryType" jdbcType="VARCHAR" />
+    <result column="PRODUCT" property="product" jdbcType="VARCHAR" />
+    <result column="IN_OR_OUT" property="inOrOut" jdbcType="VARCHAR" />
+    <result column="START_ADDR" property="startAddr" jdbcType="VARCHAR" />
+    <result column="END_ADDR" property="endAddr" jdbcType="VARCHAR" />
+    <result column="END_TIME" property="endTime" jdbcType="VARCHAR" />
+    <result column="PUT_TYPE" property="putType" jdbcType="VARCHAR" />
+    <result column="MONEY" property="money" jdbcType="VARCHAR" />
+    <result column="MONEY_TOTAL" property="moneyTotal" jdbcType="VARCHAR" />
+    <result column="CARRY_RATE" property="carryRate" jdbcType="VARCHAR" />
+    <result column="MILES" property="miles" jdbcType="VARCHAR" />
+    <result column="BACK_FLAG" property="backFlag" jdbcType="VARCHAR" />
+    <result column="SELF_CODE" property="selfCode" jdbcType="VARCHAR" />
+    <result column="START_TIME" property="startTime" jdbcType="VARCHAR" />
+    <result column="REMARK" property="remark" jdbcType="VARCHAR" />
+    <result column="OTHER_COST" property="otherCost" jdbcType="VARCHAR" />
+    <result column="EDIT_TIME" property="editTime" jdbcType="VARCHAR" />
+    <result column="EDIT_NAME" property="editName" jdbcType="VARCHAR" />
+    <result column="EXTERNAL_VEHICLE" property="externalVehicle" jdbcType="VARCHAR" />
+    <result column="DEL_STATUS" property="delStatus" jdbcType="DECIMAL" />
+    <result column="BUSINESS_ID" property="businessId" jdbcType="DECIMAL" />
+  </resultMap>
+  <sql id="Example_Where_Clause" >
+    <where >
+      <foreach collection="oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause" >
+    <where >
+      <foreach collection="example.oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List" >
+    ID, FLEET_NAME, VEHICLE_NO, DRIVER_NAME, DRIVER_TEL, CLIENT_NAME, CLIENT_EMAIL, CLIENT_TEL, 
+    BILL_NO, BOX_NO, SEAL_NO, BOX_TYPE, CLOSING_DATE, REACH_TIME, LEAVE_TIME, ENTRY_TIME, 
+    CHECK_SIGN, FACTORY_TEL, WHITE_CON, VOY, VESSEL, ENTRY_ADDR, WAYBILL_STATUS, AMOUNT, 
+    TON, CUBE, BUSINESS_TYPE, CARRY_TYPE, PRODUCT, IN_OR_OUT, START_ADDR, END_ADDR, END_TIME, 
+    PUT_TYPE, MONEY, MONEY_TOTAL, CARRY_RATE, MILES, BACK_FLAG, SELF_CODE, START_TIME, 
+    REMARK, OTHER_COST, EDIT_TIME, EDIT_NAME, EXTERNAL_VEHICLE, DEL_STATUS, BUSINESS_ID
+  </sql>
+	<select id="selectByDriverTel" resultMap="BaseResultMap"
+		parameterType="java.math.BigDecimal">
+		select
+		<include refid="Base_Column_List" />
+		from CONTAINER where id = (select max(id) from CONTAINER
+		where DRIVER_TEL = #{driverTel,jdbcType=DECIMAL} AND DEL_STATUS = 0 AND WAYBILL_STATUS IS NULL)
+	</select>
+
+	<select id="selectByBillNo" resultMap="BaseResultMap"
+		parameterType="java.lang.String">
+		select
+		<include refid="Base_Column_List" />
+		from CONTAINER
+		where bill_no = #{billNo,jdbcType=VARCHAR} AND DEL_STATUS = 0 AND WAYBILL_STATUS IS NULL
+	</select>
+</mapper>

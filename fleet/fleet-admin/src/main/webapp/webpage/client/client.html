@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<script type="text/javascript" src="../../bootstrap.js"></script>
+</head>
+<body>
+	<div class="easyui-layout" data-options="fit:true,border:false,">
+		<div
+			data-options="region:'north',border:false,title:'查询',iconCls:'icon-search'"
+			style="height:128px;overflow:hidden;">
+			<form id="clientSearchForm">
+				<table class="tableForm datagrid-toolbar"
+					style="width:100%;height:100%;">
+					<tr>
+						<th>客户名称</th>
+						<td><input class="easyui-validatebox"
+							data-options="prompt: '请输入包含客户名称的中文字符'" name="cname"
+							style="width:218px;" /></td>
+					</tr>
+					<tr>
+						<th>客户类型</th>
+						<td><input class="easyui-validatebox"
+							data-options="prompt: '请输入包含客户类型的中文字符'" name="type"
+							style="width:218px;" /></td>
+					</tr>
+					<tr>
+						<th>业务类型:</th>
+						<td>
+							<!-- <input id="cartype1" name="cartype1"   type="checkbox"  onclick="clearSearchVehicle();"/>全部  &nbsp&nbsp -->
+							<input id="type1" name="clientType" type="checkbox" value="集卡"
+							onclick="searchClient();" /><label for="type1">集卡&nbsp&nbsp</label>
+							<input id="type2" name="clientType" type="checkbox" value="厢车"
+							onclick="searchClient();" /><label for="type2">厢卡&nbsp&nbsp</label>
+							<input id="type3" name="clientType" type="checkbox" value="散货"
+							onclick="searchClient();" /><label for="type3">散货&nbsp&nbsp</label>
+							<input id="type4" name="clientType" type="checkbox" value="冷藏"
+							onclick="searchClient();" /><label for="type4">冷藏&nbsp&nbsp</label>
+							<input id="type5" name="clientType" type="checkbox" value="危化品"
+							onclick="searchClient();" /><label for="type5">危化品&nbsp&nbsp</label>
+						</td>
+					</tr>
+
+					<tr>
+						<th>所属地区</th>
+						<td><select name="areaName" class="easyui-combobox"
+							style="width:110px"
+							data-options="valueField:'text',textField:'text',url: '/fleet-admin/codeLibrary/getCodeLibraryCombox.do?pId=107'">
+						</select> <a href="javascript:void(0);" class="easyui-linkbutton"
+							iconCls="icon-search" onclick="searchClient();">查询</a> <a
+							href="javascript:void(0);" class="easyui-linkbutton"
+							iconCls="icon-undo" onclick="clearclient();">清空</a></td>
+					</tr>
+				</table>
+			</form>
+		</div>
+		<div data-options="region:'center',border:false" title="">
+			<table id="datagrid"></table>
+		</div>
+	</div>
+	<div id="uploadFile" class="easyui-window" title="导入"
+		data-options="iconCls:'icon-table',draggable:true,minimizable:true,collapsible:false, closable:true,closed:true,shadow:true,modal:true"
+		style="width:300px;height:150px;">
+		<form id="form1" method="post"
+			action="/fleet-admin/commonImport/importExcel.do?type=CONTACT"
+			enctype="multipart/form-data"
+			style="margin-left: 5px;margin-right: 5px;margin-top: 10px">
+			<fieldset>
+				<input type="file" name="clientFile" style="width:160px" />
+			</fieldset>
+			<div style="padding:5px 10px;text-align:center">
+				<input type="submit" value="导入" /> <input type="button"
+					onclick="rejectChooseExcel();" value="取消" />
+			</div>
+		</form>
+	</div>
+	<script type="text/javascript"
+		src="../../js/webpage/client-datagrid.js"></script>
+</body>
+</html>

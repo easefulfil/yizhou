@@ -1,0 +1,27 @@
+第一步 安装JDK 1.7
+
+第二步 在系统的环境变量中新增JAVA_HOME，变量值为第一步中安装的JDK的路径:C:\Program Files\Java\jdk1.7.0_17
+
+第三步 在系统的环境变量中Path中，新增第一步中安装的jre7的路径：C:\Program Files\Java\jre7\bin
+
+第四步 C:\Users\IBM_ADMIN\Downloads\apache-cxf-2.6.2\apache-cxf-2.6.2\bin>keytool -import -alias cacerts -keystore cacerts -file F:\test1.cer -trustcacerts
+密码为123456
+
+第五步 安装picertificate.cer
+
+第六步 安装pitest.zjtobacco.com.pfx 公钥口令为：11111111
+
+弟七步 把第四步生成的cacerts文件放入JAVA_HOME目录里 jre\lib\security
+
+
+补充说明：-import【说明是导入证书文件功能】，-alias【指定密钥库别名】，-keystore【指定密钥库生成的路径】-file【指定导入证书的路径】-trustcacerts【说明信任导入的证书】
+-delete【说明是删除功能】 -printcert【说明打印证书内容】
+
+示例如下：
+keytool -import -alias cacerts -keystore "C:\Program Files\Java\jdk1.7.0_67\jre\lib\security\cacerts" -file "C:\test\picertificate.cer" -trustcacerts
+
+keytool -delete -alias cacerts -keystore "C:\Program Files\Java\jdk1.7.0_67\jre\lib\security\cacerts"
+
+keytool -printcert -file c:\test\picertificate.cer
+
+keytool -import -alias cacerts -keystore cacerts -file C:\picertificate.cer -trustcacerts

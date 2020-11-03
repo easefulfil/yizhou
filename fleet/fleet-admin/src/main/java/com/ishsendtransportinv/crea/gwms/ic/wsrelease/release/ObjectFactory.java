@@ -1,0 +1,74 @@
+
+package com.ishsendtransportinv.crea.gwms.ic.wsrelease.release;
+
+import com.ishsendtransportinv.crea.gwms.commom.entity.xsd.RespCommonEntity;
+import com.ishsendtransportinv.crea.gwms.ic.wsrelease.ishmatdlvinvmst.entity.xsd.IShMatdlvinvmstWsEntiy;
+
+import javax.xml.bind.JAXBElement;
+import javax.xml.bind.annotation.XmlElementDecl;
+import javax.xml.bind.annotation.XmlRegistry;
+import javax.xml.namespace.QName;
+
+
+/**
+ * This object contains factory methods for each 
+ * Java content interface and Java element interface 
+ * generated in the com.crea.gwms.ic.wsrelease.release package. 
+ * <p>An ObjectFactory allows you to programatically 
+ * construct new instances of the Java representation 
+ * for XML content. The Java representation of XML 
+ * content can consist of schema derived interfaces 
+ * and classes representing the binding of schema 
+ * type definitions, element declarations and model 
+ * groups.  Factory methods for each of these are 
+ * provided in this class.
+ * 
+ */
+@XmlRegistry
+public class ObjectFactory {
+
+    private final static QName _SendDataIShMatdlvinvmstWsEntiy_QNAME = new QName("http://release.wsRelease.ic.gwms.crea.com", "iShMatdlvinvmstWsEntiy");
+    private final static QName _SendDataResponseReturn_QNAME = new QName("http://release.wsRelease.ic.gwms.crea.com", "return");
+
+    /**
+     * Create a new ObjectFactory that can be used to create new instances of schema derived classes for package: com.crea.gwms.ic.wsrelease.release
+     * 
+     */
+    public ObjectFactory() {
+    }
+
+    /**
+     * Create an instance of {@link SendData }
+     * 
+     */
+    public SendData createSendData() {
+        return new SendData();
+    }
+
+    /**
+     * Create an instance of {@link SendDataResponse }
+     * 
+     */
+    public SendDataResponse createSendDataResponse() {
+        return new SendDataResponse();
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link IShMatdlvinvmstWsEntiy }{@code >}}
+     * 
+     */
+    @XmlElementDecl(namespace = "http://release.wsRelease.ic.gwms.crea.com", name = "iShMatdlvinvmstWsEntiy", scope = SendData.class)
+    public JAXBElement<IShMatdlvinvmstWsEntiy> createSendDataIShMatdlvinvmstWsEntiy( IShMatdlvinvmstWsEntiy value) {
+        return new JAXBElement<IShMatdlvinvmstWsEntiy>(_SendDataIShMatdlvinvmstWsEntiy_QNAME, IShMatdlvinvmstWsEntiy.class, SendData.class, value);
+    }
+
+    /**
+     * Create an instance of {@link JAXBElement }{@code <}{@link RespCommonEntity }{@code >}}
+     * 
+     */
+    @XmlElementDecl(namespace = "http://release.wsRelease.ic.gwms.crea.com", name = "return", scope = SendDataResponse.class)
+    public JAXBElement<RespCommonEntity> createSendDataResponseReturn( RespCommonEntity value) {
+        return new JAXBElement<RespCommonEntity>(_SendDataResponseReturn_QNAME, RespCommonEntity.class, SendDataResponse.class, value);
+    }
+
+}

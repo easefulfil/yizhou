@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans:beans xmlns="http://www.springframework.org/schema/security"
+ 	xmlns:beans="http://www.springframework.org/schema/beans"	
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:security="http://www.springframework.org/schema/security"
+	xsi:schemaLocation="
+			http://www.springframework.org/schema/beans
+			http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+			http://www.springframework.org/schema/security
+			http://www.springframework.org/schema/security/spring-security-3.1.xsd">
+			
+	<global-method-security pre-post-annotations="enabled" />
+<!--for test  -->
+	<http pattern="/gwms/inv/confirmTransportInv.do" security="none" />
+
+	<http pattern="/autoCalculateCost.do" security="none" />
+
+	<http pattern="/login.jsp" security="none" />
+	<http pattern="/denied.jsp" security="none" />
+	<http pattern="/js/**" security="none" />
+	<http pattern="/easyui/**" security="none" />
+	<http pattern="/jquery-easyui-1.3.6/**" security="none" />
+	<http pattern="/images/**" security="none" />
+	<http pattern="/css/**" security="none" />
+<!-- 	<http pattern="/login/**" security="none" /> -->
+	<http pattern="/role/getRoleCombox.do" security="none" />
+	<http pattern="/department/getDeptCombox.do" security="none" />
+	<http pattern="/client/getArea.do" security="none" />
+	<http pattern="/employee/get*" security="none" />
+	<http pattern="/container/list.do*" security="none" />
+	<http pattern="/codeLibrary/**" security="none" />
+	<http pattern="/client/get**" security="none" />
+	<http pattern="/vehicle/getVehicleNoCombox.do**" security="none" />
+	<http pattern="/driver/getDriver**" security="none" />
+	<http pattern="/webpage/themes_data.json" security="none" />
+	<http pattern="/webpage/webpage_menu.json" security="none" />
+
+	<http use-expressions='true'  entry-point-ref="myAuthenticationEntryPoint">	
+		<custom-filter ref="myAuthorizationFilter" before="FILTER_SECURITY_INTERCEPTOR" />
+        <logout logout-url="/j_spring_security_logout" invalidate-session="true" 
+                logout-success-url="/login.jsp"/>
+        <custom-filter ref="myAuthenticationFilter" position="FORM_LOGIN_FILTER" />
+        <access-denied-handler ref="accessDeniedHandler"/>
+	</http>
+		
+	<beans:bean id="myAuthenticationEntryPoint" class="org.springframework.security.web.authentication.LoginUrlAuthenticationEntryPoint">
+		<beans:property name="loginFormUrl" value="/login.jsp"></beans:property>
+	</beans:bean>
+	<!-- 自定义权限不足处理程序 -->  
+	<beans:bean id="accessDeniedHandler" class="com.mz3co.sysadmin.security.MyAccessDeniedHandler">
+    	<beans:property name="errorPage" value="/error.jsp?errorCode=1"></beans:property>  
+	</beans:bean> 
+
+	<!-- 认证过滤器 -->
+	<beans:bean id="myAuthenticationFilter" class="com.mz3co.fleet.admin.sec.MyAuthenticationFilter">
+		<beans:property name="authenticationManager" ref="myAuthenticationManager" />
+		<beans:property name="filterProcessesUrl" value="/j_spring_security_check" />
+		<beans:property name="authenticationSuccessHandler"
+			ref="loginLogAuthenticationSuccessHandler">
+		</beans:property>		
+		<beans:property name="authenticationFailureHandler">
+				<beans:bean class="com.mz3co.fleet.admin.sec.MySimpleUrlAuthenticationFailureHandler">
+				  <beans:property name="defaultFailureUrl" value="/login.html" />
+				</beans:bean>		
+		</beans:property>
+	</beans:bean>
+	
+	<beans:bean id="loginLogAuthenticationSuccessHandler"
+		class="com.mz3co.fleet.admin.sec.MySimpleUrlAuthenticationSuccessHandler">
+	</beans:bean>
+
+	<!-- 授权过滤器 -->
+	<beans:bean id="myAuthorizationFilter" class="com.mz3co.sysadmin.security.MyAuthorizationFilter">
+		<beans:property name="authenticationManager" ref="myAuthenticationManager" />
+		<beans:property name="accessDecisionManager">
+			<beans:bean class="com.mz3co.sysadmin.security.MyAccessDecisionManager" />
+		</beans:property>
+		<beans:property name="securityMetadataSource">
+			<beans:bean class="com.mz3co.sysadmin.security.MySecurityMetadataSource">
+			</beans:bean>
+		</beans:property>
+	</beans:bean>
+	
+	<authentication-manager alias="myAuthenticationManager">
+		<!-- 调用myUserDetailService -->
+		<authentication-provider user-service-ref="myUserDetailService">
+		</authentication-provider>
+	</authentication-manager>
+
+
+	<beans:bean id="myUserDetailService" class="com.mz3co.sysadmin.security.MyUserDetailService">
+	</beans:bean>
+	
+
+</beans:beans>

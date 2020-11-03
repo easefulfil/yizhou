@@ -1,0 +1,537 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.sysadmin.dao.SysEmployeeMapper" >
+  <resultMap id="BaseResultMap" type="com.mz3co.sysadmin.model.SysEmployee" >
+    <id column="employee_id" property="employeeId" jdbcType="INTEGER" />
+    <result column="employee_name" property="employeeName" jdbcType="VARCHAR" />
+    <result column="sex" property="sex" jdbcType="VARCHAR" />
+    <result column="identifier" property="identifier" jdbcType="VARCHAR" />
+    <result column="employee_department" property="employeeDepartment" jdbcType="INTEGER" />
+    <result column="employee_duties" property="employeeDuties" jdbcType="VARCHAR" />
+    <result column="work_group" property="workGroup" jdbcType="VARCHAR" />
+    <result column="work_group_duties" property="workGroupDuties" jdbcType="VARCHAR" />
+    <result column="employee_cell_phone" property="employeeCellPhone" jdbcType="VARCHAR" />
+    <result column="employee_office_phone" property="employeeOfficePhone" jdbcType="VARCHAR" />
+    <result column="employee_QQ" property="employeeQq" jdbcType="VARCHAR" />
+    <result column="email" property="email" jdbcType="VARCHAR" />
+    <result column="fax" property="fax" jdbcType="VARCHAR" />
+    <result column="employee_status" property="employeeStatus" jdbcType="VARCHAR" />
+    <result column="creator_Id" property="creatorId" jdbcType="INTEGER" />
+    <result column="employee_access_group" property="employeeAccessGroup" jdbcType="VARCHAR" />
+    <result column="create_time" property="createTime" jdbcType="TIMESTAMP" />
+    <result column="comment" property="comment" jdbcType="VARCHAR" />
+  </resultMap>
+  <sql id="Example_Where_Clause" >
+    <where >
+      <foreach collection="oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause" >
+    <where >
+      <foreach collection="example.oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List" >
+    employee_id, employee_name, sex, identifier, employee_department, employee_duties, 
+    work_group, work_group_duties, employee_cell_phone, employee_office_phone, employee_QQ, 
+    email, fax, employee_status, creator_Id, employee_access_group, create_time, comment
+  </sql>
+  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.mz3co.sysadmin.model.SysEmployeeExample" >
+    select
+    <if test="distinct" >
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from sys_employee
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null" >
+      order by ${orderByClause}
+    </if>
+    <if test="page != null" >
+      limit #{page.begin} , #{page.length}
+    </if>
+  </select>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+    select 
+    <include refid="Base_Column_List" />
+    from sys_employee
+    where employee_id = #{employeeId,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+    delete from sys_employee
+    where employee_id = #{employeeId,jdbcType=INTEGER}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.mz3co.sysadmin.model.SysEmployeeExample" >
+    delete from sys_employee
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.mz3co.sysadmin.model.SysEmployee" >
+    insert into sys_employee (employee_id, employee_name, sex, 
+      identifier, employee_department, employee_duties, 
+      work_group, work_group_duties, employee_cell_phone, 
+      employee_office_phone, employee_QQ, email, 
+      fax, employee_status, creator_Id, 
+      employee_access_group, create_time, comment
+      )
+    values (#{employeeId,jdbcType=INTEGER}, #{employeeName,jdbcType=VARCHAR}, #{sex,jdbcType=VARCHAR}, 
+      #{identifier,jdbcType=VARCHAR}, #{employeeDepartment,jdbcType=INTEGER}, #{employeeDuties,jdbcType=VARCHAR}, 
+      #{workGroup,jdbcType=VARCHAR}, #{workGroupDuties,jdbcType=VARCHAR}, #{employeeCellPhone,jdbcType=VARCHAR}, 
+      #{employeeOfficePhone,jdbcType=VARCHAR}, #{employeeQq,jdbcType=VARCHAR}, #{email,jdbcType=VARCHAR}, 
+      #{fax,jdbcType=VARCHAR}, #{employeeStatus,jdbcType=VARCHAR}, #{creatorId,jdbcType=INTEGER}, 
+      #{employeeAccessGroup,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, #{comment,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.mz3co.sysadmin.model.SysEmployee" >
+    insert into sys_employee
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="employeeId != null" >
+        employee_id,
+      </if>
+      <if test="employeeName != null" >
+        employee_name,
+      </if>
+      <if test="sex != null" >
+        sex,
+      </if>
+      <if test="identifier != null" >
+        identifier,
+      </if>
+      <if test="employeeDepartment != null" >
+        employee_department,
+      </if>
+      <if test="employeeDuties != null" >
+        employee_duties,
+      </if>
+      <if test="workGroup != null" >
+        work_group,
+      </if>
+      <if test="workGroupDuties != null" >
+        work_group_duties,
+      </if>
+      <if test="employeeCellPhone != null" >
+        employee_cell_phone,
+      </if>
+      <if test="employeeOfficePhone != null" >
+        employee_office_phone,
+      </if>
+      <if test="employeeQq != null" >
+        employee_QQ,
+      </if>
+      <if test="email != null" >
+        email,
+      </if>
+      <if test="fax != null" >
+        fax,
+      </if>
+      <if test="employeeStatus != null" >
+        employee_status,
+      </if>
+      <if test="creatorId != null" >
+        creator_Id,
+      </if>
+      <if test="employeeAccessGroup != null" >
+        employee_access_group,
+      </if>
+      <if test="createTime != null" >
+        create_time,
+      </if>
+      <if test="comment != null" >
+        comment,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="employeeId != null" >
+        #{employeeId,jdbcType=INTEGER},
+      </if>
+      <if test="employeeName != null" >
+        #{employeeName,jdbcType=VARCHAR},
+      </if>
+      <if test="sex != null" >
+        #{sex,jdbcType=VARCHAR},
+      </if>
+      <if test="identifier != null" >
+        #{identifier,jdbcType=VARCHAR},
+      </if>
+      <if test="employeeDepartment != null" >
+        #{employeeDepartment,jdbcType=INTEGER},
+      </if>
+      <if test="employeeDuties != null" >
+        #{employeeDuties,jdbcType=VARCHAR},
+      </if>
+      <if test="workGroup != null" >
+        #{workGroup,jdbcType=VARCHAR},
+      </if>
+      <if test="workGroupDuties != null" >
+        #{workGroupDuties,jdbcType=VARCHAR},
+      </if>
+      <if test="employeeCellPhone != null" >
+        #{employeeCellPhone,jdbcType=VARCHAR},
+      </if>
+      <if test="employeeOfficePhone != null" >
+        #{employeeOfficePhone,jdbcType=VARCHAR},
+      </if>
+      <if test="employeeQq != null" >
+        #{employeeQq,jdbcType=VARCHAR},
+      </if>
+      <if test="email != null" >
+        #{email,jdbcType=VARCHAR},
+      </if>
+      <if test="fax != null" >
+        #{fax,jdbcType=VARCHAR},
+      </if>
+      <if test="employeeStatus != null" >
+        #{employeeStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="creatorId != null" >
+        #{creatorId,jdbcType=INTEGER},
+      </if>
+      <if test="employeeAccessGroup != null" >
+        #{employeeAccessGroup,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null" >
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="comment != null" >
+        #{comment,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.mz3co.sysadmin.model.SysEmployeeExample" resultType="java.lang.Integer" >
+    select count(*) from sys_employee
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map" >
+    update sys_employee
+    <set >
+      <if test="record.employeeId != null" >
+        employee_id = #{record.employeeId,jdbcType=INTEGER},
+      </if>
+      <if test="record.employeeName != null" >
+        employee_name = #{record.employeeName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.sex != null" >
+        sex = #{record.sex,jdbcType=VARCHAR},
+      </if>
+      <if test="record.identifier != null" >
+        identifier = #{record.identifier,jdbcType=VARCHAR},
+      </if>
+      <if test="record.employeeDepartment != null" >
+        employee_department = #{record.employeeDepartment,jdbcType=INTEGER},
+      </if>
+      <if test="record.employeeDuties != null" >
+        employee_duties = #{record.employeeDuties,jdbcType=VARCHAR},
+      </if>
+      <if test="record.workGroup != null" >
+        work_group = #{record.workGroup,jdbcType=VARCHAR},
+      </if>
+      <if test="record.workGroupDuties != null" >
+        work_group_duties = #{record.workGroupDuties,jdbcType=VARCHAR},
+      </if>
+      <if test="record.employeeCellPhone != null" >
+        employee_cell_phone = #{record.employeeCellPhone,jdbcType=VARCHAR},
+      </if>
+      <if test="record.employeeOfficePhone != null" >
+        employee_office_phone = #{record.employeeOfficePhone,jdbcType=VARCHAR},
+      </if>
+      <if test="record.employeeQq != null" >
+        employee_QQ = #{record.employeeQq,jdbcType=VARCHAR},
+      </if>
+      <if test="record.email != null" >
+        email = #{record.email,jdbcType=VARCHAR},
+      </if>
+      <if test="record.fax != null" >
+        fax = #{record.fax,jdbcType=VARCHAR},
+      </if>
+      <if test="record.employeeStatus != null" >
+        employee_status = #{record.employeeStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="record.creatorId != null" >
+        creator_Id = #{record.creatorId,jdbcType=INTEGER},
+      </if>
+      <if test="record.employeeAccessGroup != null" >
+        employee_access_group = #{record.employeeAccessGroup,jdbcType=VARCHAR},
+      </if>
+      <if test="record.createTime != null" >
+        create_time = #{record.createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="record.comment != null" >
+        comment = #{record.comment,jdbcType=VARCHAR},
+      </if>
+    </set>
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map" >
+    update sys_employee
+    set employee_id = #{record.employeeId,jdbcType=INTEGER},
+      employee_name = #{record.employeeName,jdbcType=VARCHAR},
+      sex = #{record.sex,jdbcType=VARCHAR},
+      identifier = #{record.identifier,jdbcType=VARCHAR},
+      employee_department = #{record.employeeDepartment,jdbcType=INTEGER},
+      employee_duties = #{record.employeeDuties,jdbcType=VARCHAR},
+      work_group = #{record.workGroup,jdbcType=VARCHAR},
+      work_group_duties = #{record.workGroupDuties,jdbcType=VARCHAR},
+      employee_cell_phone = #{record.employeeCellPhone,jdbcType=VARCHAR},
+      employee_office_phone = #{record.employeeOfficePhone,jdbcType=VARCHAR},
+      employee_QQ = #{record.employeeQq,jdbcType=VARCHAR},
+      email = #{record.email,jdbcType=VARCHAR},
+      fax = #{record.fax,jdbcType=VARCHAR},
+      employee_status = #{record.employeeStatus,jdbcType=VARCHAR},
+      creator_Id = #{record.creatorId,jdbcType=INTEGER},
+      employee_access_group = #{record.employeeAccessGroup,jdbcType=VARCHAR},
+      create_time = #{record.createTime,jdbcType=TIMESTAMP},
+      comment = #{record.comment,jdbcType=VARCHAR}
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.mz3co.sysadmin.model.SysEmployee" >
+    update sys_employee
+    <set >
+      <if test="employeeName != null" >
+        employee_name = #{employeeName,jdbcType=VARCHAR},
+      </if>
+      <if test="sex != null" >
+        sex = #{sex,jdbcType=VARCHAR},
+      </if>
+      <if test="identifier != null" >
+        identifier = #{identifier,jdbcType=VARCHAR},
+      </if>
+      <if test="employeeDepartment != null" >
+        employee_department = #{employeeDepartment,jdbcType=INTEGER},
+      </if>
+      <if test="employeeDuties != null" >
+        employee_duties = #{employeeDuties,jdbcType=VARCHAR},
+      </if>
+      <if test="workGroup != null" >
+        work_group = #{workGroup,jdbcType=VARCHAR},
+      </if>
+      <if test="workGroupDuties != null" >
+        work_group_duties = #{workGroupDuties,jdbcType=VARCHAR},
+      </if>
+      <if test="employeeCellPhone != null" >
+        employee_cell_phone = #{employeeCellPhone,jdbcType=VARCHAR},
+      </if>
+      <if test="employeeOfficePhone != null" >
+        employee_office_phone = #{employeeOfficePhone,jdbcType=VARCHAR},
+      </if>
+      <if test="employeeQq != null" >
+        employee_QQ = #{employeeQq,jdbcType=VARCHAR},
+      </if>
+      <if test="email != null" >
+        email = #{email,jdbcType=VARCHAR},
+      </if>
+      <if test="fax != null" >
+        fax = #{fax,jdbcType=VARCHAR},
+      </if>
+      <if test="employeeStatus != null" >
+        employee_status = #{employeeStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="creatorId != null" >
+        creator_Id = #{creatorId,jdbcType=INTEGER},
+      </if>
+      <if test="employeeAccessGroup != null" >
+        employee_access_group = #{employeeAccessGroup,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null" >
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="comment != null" >
+        comment = #{comment,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where employee_id = #{employeeId,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.mz3co.sysadmin.model.SysEmployee" >
+    update sys_employee
+    set employee_name = #{employeeName,jdbcType=VARCHAR},
+      sex = #{sex,jdbcType=VARCHAR},
+      identifier = #{identifier,jdbcType=VARCHAR},
+      employee_department = #{employeeDepartment,jdbcType=INTEGER},
+      employee_duties = #{employeeDuties,jdbcType=VARCHAR},
+      work_group = #{workGroup,jdbcType=VARCHAR},
+      work_group_duties = #{workGroupDuties,jdbcType=VARCHAR},
+      employee_cell_phone = #{employeeCellPhone,jdbcType=VARCHAR},
+      employee_office_phone = #{employeeOfficePhone,jdbcType=VARCHAR},
+      employee_QQ = #{employeeQq,jdbcType=VARCHAR},
+      email = #{email,jdbcType=VARCHAR},
+      fax = #{fax,jdbcType=VARCHAR},
+      employee_status = #{employeeStatus,jdbcType=VARCHAR},
+      creator_Id = #{creatorId,jdbcType=INTEGER},
+      employee_access_group = #{employeeAccessGroup,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      comment = #{comment,jdbcType=VARCHAR}
+    where employee_id = #{employeeId,jdbcType=INTEGER}
+  </update>
+  
+   <insert id="insertSelectiveAndGetId" parameterType="com.mz3co.sysadmin.model.SysEmployee" useGeneratedKeys="true" keyProperty="employeeId" >
+    insert into sys_employee
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="employeeId != null" >
+        employee_id,
+      </if>
+      <if test="employeeName != null" >
+        employee_name,
+      </if>
+      <if test="sex != null" >
+        sex,
+      </if>
+      <if test="identifier != null" >
+        identifier,
+      </if>
+      <if test="employeeDepartment != null" >
+        employee_department,
+      </if>
+      <if test="employeeDuties != null" >
+        employee_duties,
+      </if>
+      <if test="workGroup != null" >
+        work_group,
+      </if>
+      <if test="workGroupDuties != null" >
+        work_group_duties,
+      </if>
+      <if test="employeeCellPhone != null" >
+        employee_cell_phone,
+      </if>
+      <if test="employeeOfficePhone != null" >
+        employee_office_phone,
+      </if>
+      <if test="employeeQq != null" >
+        employee_QQ,
+      </if>
+      <if test="email != null" >
+        email,
+      </if>
+      <if test="fax != null" >
+        fax,
+      </if>
+      <if test="employeeStatus != null" >
+        employee_status,
+      </if>
+      <if test="creatorId != null" >
+        creator_Id,
+      </if>
+      <if test="employeeAccessGroup != null" >
+        employee_access_group,
+      </if>
+      <if test="createTime != null" >
+        create_time,
+      </if>
+      <if test="comment != null" >
+        comment,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="employeeId != null" >
+        #{employeeId,jdbcType=INTEGER},
+      </if>
+      <if test="employeeName != null" >
+        #{employeeName,jdbcType=VARCHAR},
+      </if>
+      <if test="sex != null" >
+        #{sex,jdbcType=VARCHAR},
+      </if>
+      <if test="identifier != null" >
+        #{identifier,jdbcType=VARCHAR},
+      </if>
+      <if test="employeeDepartment != null" >
+        #{employeeDepartment,jdbcType=INTEGER},
+      </if>
+      <if test="employeeDuties != null" >
+        #{employeeDuties,jdbcType=VARCHAR},
+      </if>
+      <if test="workGroup != null" >
+        #{workGroup,jdbcType=VARCHAR},
+      </if>
+      <if test="workGroupDuties != null" >
+        #{workGroupDuties,jdbcType=VARCHAR},
+      </if>
+      <if test="employeeCellPhone != null" >
+        #{employeeCellPhone,jdbcType=VARCHAR},
+      </if>
+      <if test="employeeOfficePhone != null" >
+        #{employeeOfficePhone,jdbcType=VARCHAR},
+      </if>
+      <if test="employeeQq != null" >
+        #{employeeQq,jdbcType=VARCHAR},
+      </if>
+      <if test="email != null" >
+        #{email,jdbcType=VARCHAR},
+      </if>
+      <if test="fax != null" >
+        #{fax,jdbcType=VARCHAR},
+      </if>
+      <if test="employeeStatus != null" >
+        #{employeeStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="creatorId != null" >
+        #{creatorId,jdbcType=INTEGER},
+      </if>
+      <if test="employeeAccessGroup != null" >
+        #{employeeAccessGroup,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null" >
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="comment != null" >
+        #{comment,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+</mapper>

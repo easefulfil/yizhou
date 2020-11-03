@@ -1,0 +1,6 @@
+{"total":4,"rows":[
+	{"id":1,"client_code":"YZ","client_name":"一洲车队","areaid":"NINGBO","client_tel":"15868188162","client_addr":"老外滩18号","charge":"张翠山"},
+	{"id":2,"client_code":"DHY","client_name":"大红鹰车队","areaid":"NINGBO","client_tel":"13765001256","client_addr":"江南路1689号","charge":"冯淬帆"},
+	{"id":3,"client_code":"LAOWU","client_name":"老五车队","areaid":"HANGZHOU","client_tel":"18878562456","client_addr":"西溪路1456弄","charge":"李双江"},
+	{"id":4,"client_code":"XIAOFANG","client_name":"小方车队","areaid":"WENZHOU","client_tel":"14796452589","client_addr":"","charge":"方力申"}
+]}

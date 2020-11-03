@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<link rel="stylesheet" href="../../jquery-easyui-1.3.6/themes/default/easyui.css" type="text/css"></link>
+    <link rel="stylesheet" href="../../css/icons/icon.css" type="text/css"></link>
+	<link rel="stylesheet" type="text/css" href="../demo.css"></link>
+	<script type="text/javascript" src="../../jquery-easyui-1.3.6/jquery.min.js"></script>
+    <script type="text/javascript" src="../../jquery-easyui-1.3.6/jquery.easyui.min.js"></script>
+    <script type="text/javascript" src="../../jquery-easyui-1.3.6/locale/easyui-lang-zh_CN.js"charset="utf-8"></script>
+</head>
+<body>
+	<table id="dg" class="easyui-datagrid" title="" fit="true" border="false" style="width:100px;height:521px"
+			data-options="rownumbers:true,singleSelect:false,pagination:true,url:'',method:'get',iconCls:'icon-wrench'">
+		<thead>
+			<tr>
+				<th data-options="field:'no',width:100">车牌号</th>
+				<th data-options="field:'security',width:150">保险人</th>
+				<th data-options="field:'ower',width:80,align:'center'">车主</th>
+				<th data-options="field:'vehicle_type',width:80,align:'center'">车型</th>
+				<th data-options="field:'option',width:80,align:'center'">操作</th>
+			</tr>
+		</thead>
+	</table>
+	<script type="text/javascript">
+		$(function(){
+			var pager = $('#dg').datagrid().datagrid('getPager');	// get the pager of datagrid
+			pager.pagination({
+				buttons:[{
+				    text:'添加',
+					iconCls:'icon-add',
+					handler:function(){
+						alert('add');
+					}
+				},'-',{
+				    text:'修改',
+					iconCls:'icon-edit',
+					handler:function(){
+						alert('edit');
+					}
+				},'-',{
+				    text:'删除',
+					iconCls:'icon-cancel',
+					handler:function(){
+						alert('delete');
+					}
+				}]
+			});			
+		})
+	</script>
+</body>
+</html>

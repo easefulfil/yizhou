@@ -1,0 +1,320 @@
+.icon-smssend{
+	background:url('icons/smssend.png') no-repeat center center;
+}
+
+.icon-forum{
+	background:url('icons/forum.png') no-repeat center center;
+}
+
+.icon-Subject_forum{
+	background:url('icons/Subject_forum.png') no-repeat center center;
+}
+
+.icon-signproject{
+	background:url('icons/signproject.png') no-repeat center center;
+}
+
+.icon-company{
+	background:url('icons/company.png') no-repeat center center;
+}
+
+.icon-organization{
+	background:url('icons/organization.png') no-repeat center center;
+}
+
+.icon-syssetting{
+	background:url('icons/syssetting.png') no-repeat center center;
+}
+
+.icon-publishnews{
+	background:url('icons/publishnews.png') no-repeat center center;
+}
+
+
+.icon-meeting{
+	background:url('icons/meeting.png') no-repeat center center;
+}
+
+.icon-scesetting{
+	background:url('icons/scesetting.png') no-repeat center center;
+}
+
+.icon-signing{
+	background:url('icons/signing.png') no-repeat center center;
+}
+
+
+.icon-down{
+	background:url('icons/down.png') no-repeat center center;
+}
+
+.icon-sendMessage{
+	background:url('icons/envelope1.jpg') no-repeat center center;
+}
+.icon-sendAllMessage{
+	background:url('icons/envelope1.jpg') no-repeat center center;
+}
+.icon-close{
+	background:url('icons/close.png') no-repeat center center;
+}
+.icon-open{
+	background:url('icons/open.png') no-repeat center center;
+}
+.icon-empty{
+	background:url('icons/empty.png') no-repeat center center;
+}
+.icon-tongji{
+	background:url('icons/tongji.jpg') no-repeat;
+}
+.icon-conrole{
+	background:url('icons/con_role.jpg') no-repeat;
+}
+.icon-huiyuan{
+	background:url('icons/huiyuan.jpg') no-repeat;
+}
+.icon-potentialcus{
+	background:url('icons/potential_customer.jpg') no-repeat;
+}
+.icon-business{
+	background:url('icons/business.jpg') no-repeat;
+}
+.icon-promodelinfo{
+	background:url('icons/promodel_information.jpg') no-repeat;
+}
+.icon-productkinds{
+	background:url('icons/product_kinds.jpg') no-repeat;
+}
+.icon-bm{
+	background:url('icons/bm.png') no-repeat;
+}
+.icon-blank{
+	background:url('icons/blank.gif') no-repeat center center;
+}
+.icon-group{
+	background:url('icons/group.png') no-repeat center center;
+}
+.icon-add{
+	background:url('icons/edit_add.png') no-repeat center center;
+}
+.icon-edit{
+	background:url('icons/pencil.png') no-repeat center center;
+}
+.icon-remove{
+	background:url('icons/edit_remove.png') no-repeat center center;
+}
+.icon-save{
+	background:url('icons/filesave.png') no-repeat center center;
+}
+.icon-cut{
+	background:url('icons/cut.png') no-repeat center center;
+}
+.icon-ok{
+	background:url('icons/ok.png') no-repeat center center;
+}
+.icon-no{
+	background:url('icons/no.png') no-repeat center center;
+}
+.icon-cancel{
+	background:url('icons/cancel.png') no-repeat center center;
+}
+.icon-reload{
+	background:url('icons/reload.png') no-repeat center center;
+}
+.icon-search{
+	background:url('icons/search.png') no-repeat center center;
+}
+.icon-print{
+	background:url('icons/print.png') no-repeat center center;
+}
+.icon-help{
+	background:url('icons/help.png') no-repeat center center;
+}
+.icon-undo{
+	background:url('icons/undo.png') no-repeat center center;
+}
+.icon-redo{
+	background:url('icons/redo.png') no-repeat center center;
+}
+.icon-back{
+	background:url('icons/back.png') no-repeat center center;
+}
+.icon-sum{
+	background:url('icons/sum.png') no-repeat center center;
+}
+.icon-tip{
+	background:url('icons/tip.png') no-repeat center center;
+}
+.icon-filter{
+	background:url('icons/filter.png') no-repeat center center;
+}
+
+
+.icon-mini-add{
+	background:url('icons/mini_add.png') no-repeat center center;
+}
+.icon-mini-edit{
+	background:url('icons/mini_edit.png') no-repeat center center;
+}
+.icon-mini-refresh{
+	background:url('icons/mini_refresh.png') no-repeat center center;
+}
+
+.icon-large-picture{
+	background:url('icons/large_picture.png') no-repeat center center;
+}
+.icon-large-clipart{
+	background:url('icons/large_clipart.png') no-repeat center center;
+}
+.icon-large-shapes{
+	background:url('icons/large_shapes.png') no-repeat center center;
+}
+.icon-large-smartart{
+	background:url('icons/large_smartart.png') no-repeat center center;
+}
+.icon-large-chart{
+	background:url('icons/large_chart.png') no-repeat center center;
+}
+
+
+
+
+
+.icon-formedit{
+	background:url('icons/formedit.png') no-repeat center center;
+}
+.icon-house{
+	background:url('icons/house.png') no-repeat;
+}
+.icon-monitor{
+	background:url('icons/monitor.png') no-repeat;
+}
+.icon-monitorlightning{
+	background:url('icons/monitor_lightning.png') no-repeat;
+}
+.icon-serveredit{
+	background:url('icons/server_edit.png') no-repeat;
+}
+.icon-group{
+	background:url('icons/group.png') no-repeat;
+}
+.icon-userred{
+	background:url('icons/user_red.png') no-repeat;
+}
+.icon-groupkey{
+	background:url('icons/group_key.png') no-repeat;
+}
+.icon-car{
+	background:url('icons/car.png') no-repeat;
+}
+.icon-money{
+	background:url('icons/money_yen.png') no-repeat;
+}
+.icon-hourglass{
+	background:url('icons/hourglass.png') no-repeat;
+}
+.icon-hourglassgo{
+	background:url('icons/hourglass_go.png') no-repeat;
+}
+.icon-hourglasslink{
+	background:url('icons/hourglass_link.png') no-repeat;
+}
+.icon-usercomment{
+	background:url('icons/user_comment.png') no-repeat;
+}
+.icon-foldertable{
+	background:url('icons/folder_table.png') no-repeat;
+}
+.icon-box{
+	background:url('icons/box.png') no-repeat;
+}
+.icon-driveedit{
+	background:url('icons/drive_edit.png') no-repeat;
+}
+.icon-drivego{
+	background:url('icons/drive_go.png') no-repeat;
+}
+.icon-wrench{
+    background:url('icons/wrench.png') no-repeat;
+}
+.icon-map{
+    background:url('icons/map.png') no-repeat;
+}
+.icon-mapgo{
+    background:url('icons/map_go.png') no-repeat;
+}
+.icon-bullet_go{
+    background:url('icons/bullet_go.png') no-repeat;
+}
+
+.icon-wechat{
+	background:url('icons/wechat.png') no-repeat;
+}
+.icon-copy{
+	background:url('icons/copy.png') no-repeat;
+}
+.icon-copy1{
+	background:url('icons/copy1.png') no-repeat;
+}
+.icon-star{
+	background:url('icons/star.png') no-repeat;
+}
+.icon-vip{
+	background:url('icons/vip.png') no-repeat;
+}
+.icon-level1{
+	background:url('icons/level1.png') no-repeat;
+}
+.icon-level2{
+	background:url('icons/level2.png') no-repeat;
+}
+.icon-head1{
+	background:url('icons/head1.png') no-repeat;
+}
+.icon-news{
+	background:url('icons/news.png') no-repeat;
+}
+.icon-news1{
+	background:url('icons/news1.png') no-repeat;
+}
+.icon-ship{
+	background:url('icons/ship.png') no-repeat;
+}
+.icon-rmb{
+	background:url('icons/rmb.png') no-repeat;
+}
+.icon-full{
+	background:url('icons/full.png') no-repeat;
+}
+.icon-logout{
+	background:url('icons/logout.png') no-repeat;
+}
+.icon-pwd{
+	background:url('icons/pwd.png') no-repeat;
+}
+.icon-sys{
+	background:url('icons/sys.png') no-repeat;
+}
+.icon-file{
+	background:url('icons/file.png') no-repeat;
+}
+.icon-org{
+	background:url('icons/org.png') no-repeat;
+}
+.icon-emp{
+	background:url('icons/emp.png') no-repeat;
+}
+.icon-bar{
+	background:url('icons/bar.png') no-repeat;
+}
+.icon-bar1{
+	background:url('icons/bar1.png') no-repeat;
+}
+.icon-hot{
+	background:url('icons/hot.png') no-repeat;
+}
+.icon-res{
+	background:url('icons/res.png') no-repeat;
+}
+.icon-anchor{
+	background:url('icons/anchor.png') no-repeat;
+}

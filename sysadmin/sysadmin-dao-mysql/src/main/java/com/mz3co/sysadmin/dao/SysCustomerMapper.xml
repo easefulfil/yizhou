@@ -1,0 +1,775 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.sysadmin.dao.SysCustomerMapper" >
+  <resultMap id="BaseResultMap" type="com.mz3co.sysadmin.model.SysCustomer" >
+    <id column="customer_id" property="customerId" jdbcType="INTEGER" />
+    <result column="company_id" property="companyId" jdbcType="INTEGER" />
+    <result column="company_name" property="companyName" jdbcType="VARCHAR" />
+    <result column="customer_name" property="customerName" jdbcType="VARCHAR" />
+    <result column="sex" property="sex" jdbcType="VARCHAR" />
+    <result column="identifier" property="identifier" jdbcType="VARCHAR" />
+    <result column="duties" property="duties" jdbcType="VARCHAR" />
+    <result column="interested_products" property="interestedProducts" jdbcType="VARCHAR" />
+    <result column="target" property="target" jdbcType="VARCHAR" />
+    <result column="cell_phone" property="cellPhone" jdbcType="VARCHAR" />
+    <result column="office_phone" property="officePhone" jdbcType="VARCHAR" />
+    <result column="QQ" property="qq" jdbcType="VARCHAR" />
+    <result column="email" property="email" jdbcType="VARCHAR" />
+    <result column="fax" property="fax" jdbcType="VARCHAR" />
+    <result column="type" property="type" jdbcType="VARCHAR" />
+    <result column="status" property="status" jdbcType="VARCHAR" />
+    <result column="creator_id" property="creatorId" jdbcType="INTEGER" />
+    <result column="access_group" property="accessGroup" jdbcType="VARCHAR" />
+    <result column="create_time" property="createTime" jdbcType="TIMESTAMP" />
+    <result column="comment" property="comment" jdbcType="VARCHAR" />
+    <result column="counter_man" property="counterMan" jdbcType="INTEGER" />
+    <result column="winxin_openid" property="winxinOpenid" jdbcType="VARCHAR" />
+    <result column="ArrivalTime" property="arrivaltime" jdbcType="TIMESTAMP" />
+    <result column="DepartureTime" property="departuretime" jdbcType="TIMESTAMP" />
+    <result column="is_reception" property="isReception" jdbcType="VARCHAR" />
+    <result column="is_Accommodation" property="isAccommodation" jdbcType="VARCHAR" />
+    <result column="accommodation_requirement" property="accommodationRequirement" jdbcType="VARCHAR" />
+    <result column="Accommodation" property="accommodation" jdbcType="VARCHAR" />
+    <result column="application_time" property="applicationTime" jdbcType="TIMESTAMP" />
+  </resultMap>
+  <sql id="Example_Where_Clause" >
+    <where >
+      <foreach collection="oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause" >
+    <where >
+      <foreach collection="example.oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List" >
+    customer_id, company_id, company_name, customer_name, sex, identifier, duties, interested_products, 
+    target, cell_phone, office_phone, QQ, email, fax, type, status, creator_id, access_group, 
+    create_time, comment, counter_man, winxin_openid, ArrivalTime, DepartureTime, is_reception, 
+    is_Accommodation, accommodation_requirement, Accommodation, application_time
+  </sql>
+  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.mz3co.sysadmin.model.SysCustomerExample" >
+    select
+    <if test="distinct" >
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from sys_customer
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null" >
+      order by ${orderByClause}
+    </if>
+    <if test="page != null" >
+      limit #{page.begin} , #{page.length}
+    </if>
+  </select>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Integer" >
+    select 
+    <include refid="Base_Column_List" />
+    from sys_customer
+    where customer_id = #{customerId,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer" >
+    delete from sys_customer
+    where customer_id = #{customerId,jdbcType=INTEGER}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.mz3co.sysadmin.model.SysCustomerExample" >
+    delete from sys_customer
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.mz3co.sysadmin.model.SysCustomer" >
+    insert into sys_customer (customer_id, company_id, company_name, 
+      customer_name, sex, identifier, 
+      duties, interested_products, target, 
+      cell_phone, office_phone, QQ, 
+      email, fax, type, status, 
+      creator_id, access_group, create_time, 
+      comment, counter_man, winxin_openid, 
+      ArrivalTime, DepartureTime, is_reception, 
+      is_Accommodation, accommodation_requirement, 
+      Accommodation, application_time)
+    values (#{customerId,jdbcType=INTEGER}, #{companyId,jdbcType=INTEGER}, #{companyName,jdbcType=VARCHAR}, 
+      #{customerName,jdbcType=VARCHAR}, #{sex,jdbcType=VARCHAR}, #{identifier,jdbcType=VARCHAR}, 
+      #{duties,jdbcType=VARCHAR}, #{interestedProducts,jdbcType=VARCHAR}, #{target,jdbcType=VARCHAR}, 
+      #{cellPhone,jdbcType=VARCHAR}, #{officePhone,jdbcType=VARCHAR}, #{qq,jdbcType=VARCHAR}, 
+      #{email,jdbcType=VARCHAR}, #{fax,jdbcType=VARCHAR}, #{type,jdbcType=VARCHAR}, #{status,jdbcType=VARCHAR}, 
+      #{creatorId,jdbcType=INTEGER}, #{accessGroup,jdbcType=VARCHAR}, #{createTime,jdbcType=TIMESTAMP}, 
+      #{comment,jdbcType=VARCHAR}, #{counterMan,jdbcType=INTEGER}, #{winxinOpenid,jdbcType=VARCHAR}, 
+      #{arrivaltime,jdbcType=TIMESTAMP}, #{departuretime,jdbcType=TIMESTAMP}, #{isReception,jdbcType=VARCHAR}, 
+      #{isAccommodation,jdbcType=VARCHAR}, #{accommodationRequirement,jdbcType=VARCHAR}, 
+      #{accommodation,jdbcType=VARCHAR}, #{applicationTime,jdbcType=TIMESTAMP})
+  </insert>
+  <insert id="insertSelective" parameterType="com.mz3co.sysadmin.model.SysCustomer" >
+    insert into sys_customer
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="customerId != null" >
+        customer_id,
+      </if>
+      <if test="companyId != null" >
+        company_id,
+      </if>
+      <if test="companyName != null" >
+        company_name,
+      </if>
+      <if test="customerName != null" >
+        customer_name,
+      </if>
+      <if test="sex != null" >
+        sex,
+      </if>
+      <if test="identifier != null" >
+        identifier,
+      </if>
+      <if test="duties != null" >
+        duties,
+      </if>
+      <if test="interestedProducts != null" >
+        interested_products,
+      </if>
+      <if test="target != null" >
+        target,
+      </if>
+      <if test="cellPhone != null" >
+        cell_phone,
+      </if>
+      <if test="officePhone != null" >
+        office_phone,
+      </if>
+      <if test="qq != null" >
+        QQ,
+      </if>
+      <if test="email != null" >
+        email,
+      </if>
+      <if test="fax != null" >
+        fax,
+      </if>
+      <if test="type != null" >
+        type,
+      </if>
+      <if test="status != null" >
+        status,
+      </if>
+      <if test="creatorId != null" >
+        creator_id,
+      </if>
+      <if test="accessGroup != null" >
+        access_group,
+      </if>
+      <if test="createTime != null" >
+        create_time,
+      </if>
+      <if test="comment != null" >
+        comment,
+      </if>
+      <if test="counterMan != null" >
+        counter_man,
+      </if>
+      <if test="winxinOpenid != null" >
+        winxin_openid,
+      </if>
+      <if test="arrivaltime != null" >
+        ArrivalTime,
+      </if>
+      <if test="departuretime != null" >
+        DepartureTime,
+      </if>
+      <if test="isReception != null" >
+        is_reception,
+      </if>
+      <if test="isAccommodation != null" >
+        is_Accommodation,
+      </if>
+      <if test="accommodationRequirement != null" >
+        accommodation_requirement,
+      </if>
+      <if test="accommodation != null" >
+        Accommodation,
+      </if>
+      <if test="applicationTime != null" >
+        application_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="customerId != null" >
+        #{customerId,jdbcType=INTEGER},
+      </if>
+      <if test="companyId != null" >
+        #{companyId,jdbcType=INTEGER},
+      </if>
+      <if test="companyName != null" >
+        #{companyName,jdbcType=VARCHAR},
+      </if>
+      <if test="customerName != null" >
+        #{customerName,jdbcType=VARCHAR},
+      </if>
+      <if test="sex != null" >
+        #{sex,jdbcType=VARCHAR},
+      </if>
+      <if test="identifier != null" >
+        #{identifier,jdbcType=VARCHAR},
+      </if>
+      <if test="duties != null" >
+        #{duties,jdbcType=VARCHAR},
+      </if>
+      <if test="interestedProducts != null" >
+        #{interestedProducts,jdbcType=VARCHAR},
+      </if>
+      <if test="target != null" >
+        #{target,jdbcType=VARCHAR},
+      </if>
+      <if test="cellPhone != null" >
+        #{cellPhone,jdbcType=VARCHAR},
+      </if>
+      <if test="officePhone != null" >
+        #{officePhone,jdbcType=VARCHAR},
+      </if>
+      <if test="qq != null" >
+        #{qq,jdbcType=VARCHAR},
+      </if>
+      <if test="email != null" >
+        #{email,jdbcType=VARCHAR},
+      </if>
+      <if test="fax != null" >
+        #{fax,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null" >
+        #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null" >
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="creatorId != null" >
+        #{creatorId,jdbcType=INTEGER},
+      </if>
+      <if test="accessGroup != null" >
+        #{accessGroup,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null" >
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="comment != null" >
+        #{comment,jdbcType=VARCHAR},
+      </if>
+      <if test="counterMan != null" >
+        #{counterMan,jdbcType=INTEGER},
+      </if>
+      <if test="winxinOpenid != null" >
+        #{winxinOpenid,jdbcType=VARCHAR},
+      </if>
+      <if test="arrivaltime != null" >
+        #{arrivaltime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="departuretime != null" >
+        #{departuretime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isReception != null" >
+        #{isReception,jdbcType=VARCHAR},
+      </if>
+      <if test="isAccommodation != null" >
+        #{isAccommodation,jdbcType=VARCHAR},
+      </if>
+      <if test="accommodationRequirement != null" >
+        #{accommodationRequirement,jdbcType=VARCHAR},
+      </if>
+      <if test="accommodation != null" >
+        #{accommodation,jdbcType=VARCHAR},
+      </if>
+      <if test="applicationTime != null" >
+        #{applicationTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.mz3co.sysadmin.model.SysCustomerExample" resultType="java.lang.Integer" >
+    select count(*) from sys_customer
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map" >
+    update sys_customer
+    <set >
+      <if test="record.customerId != null" >
+        customer_id = #{record.customerId,jdbcType=INTEGER},
+      </if>
+      <if test="record.companyId != null" >
+        company_id = #{record.companyId,jdbcType=INTEGER},
+      </if>
+      <if test="record.companyName != null" >
+        company_name = #{record.companyName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.customerName != null" >
+        customer_name = #{record.customerName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.sex != null" >
+        sex = #{record.sex,jdbcType=VARCHAR},
+      </if>
+      <if test="record.identifier != null" >
+        identifier = #{record.identifier,jdbcType=VARCHAR},
+      </if>
+      <if test="record.duties != null" >
+        duties = #{record.duties,jdbcType=VARCHAR},
+      </if>
+      <if test="record.interestedProducts != null" >
+        interested_products = #{record.interestedProducts,jdbcType=VARCHAR},
+      </if>
+      <if test="record.target != null" >
+        target = #{record.target,jdbcType=VARCHAR},
+      </if>
+      <if test="record.cellPhone != null" >
+        cell_phone = #{record.cellPhone,jdbcType=VARCHAR},
+      </if>
+      <if test="record.officePhone != null" >
+        office_phone = #{record.officePhone,jdbcType=VARCHAR},
+      </if>
+      <if test="record.qq != null" >
+        QQ = #{record.qq,jdbcType=VARCHAR},
+      </if>
+      <if test="record.email != null" >
+        email = #{record.email,jdbcType=VARCHAR},
+      </if>
+      <if test="record.fax != null" >
+        fax = #{record.fax,jdbcType=VARCHAR},
+      </if>
+      <if test="record.type != null" >
+        type = #{record.type,jdbcType=VARCHAR},
+      </if>
+      <if test="record.status != null" >
+        status = #{record.status,jdbcType=VARCHAR},
+      </if>
+      <if test="record.creatorId != null" >
+        creator_id = #{record.creatorId,jdbcType=INTEGER},
+      </if>
+      <if test="record.accessGroup != null" >
+        access_group = #{record.accessGroup,jdbcType=VARCHAR},
+      </if>
+      <if test="record.createTime != null" >
+        create_time = #{record.createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="record.comment != null" >
+        comment = #{record.comment,jdbcType=VARCHAR},
+      </if>
+      <if test="record.counterMan != null" >
+        counter_man = #{record.counterMan,jdbcType=INTEGER},
+      </if>
+      <if test="record.winxinOpenid != null" >
+        winxin_openid = #{record.winxinOpenid,jdbcType=VARCHAR},
+      </if>
+      <if test="record.arrivaltime != null" >
+        ArrivalTime = #{record.arrivaltime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="record.departuretime != null" >
+        DepartureTime = #{record.departuretime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="record.isReception != null" >
+        is_reception = #{record.isReception,jdbcType=VARCHAR},
+      </if>
+      <if test="record.isAccommodation != null" >
+        is_Accommodation = #{record.isAccommodation,jdbcType=VARCHAR},
+      </if>
+      <if test="record.accommodationRequirement != null" >
+        accommodation_requirement = #{record.accommodationRequirement,jdbcType=VARCHAR},
+      </if>
+      <if test="record.accommodation != null" >
+        Accommodation = #{record.accommodation,jdbcType=VARCHAR},
+      </if>
+      <if test="record.applicationTime != null" >
+        application_time = #{record.applicationTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map" >
+    update sys_customer
+    set customer_id = #{record.customerId,jdbcType=INTEGER},
+      company_id = #{record.companyId,jdbcType=INTEGER},
+      company_name = #{record.companyName,jdbcType=VARCHAR},
+      customer_name = #{record.customerName,jdbcType=VARCHAR},
+      sex = #{record.sex,jdbcType=VARCHAR},
+      identifier = #{record.identifier,jdbcType=VARCHAR},
+      duties = #{record.duties,jdbcType=VARCHAR},
+      interested_products = #{record.interestedProducts,jdbcType=VARCHAR},
+      target = #{record.target,jdbcType=VARCHAR},
+      cell_phone = #{record.cellPhone,jdbcType=VARCHAR},
+      office_phone = #{record.officePhone,jdbcType=VARCHAR},
+      QQ = #{record.qq,jdbcType=VARCHAR},
+      email = #{record.email,jdbcType=VARCHAR},
+      fax = #{record.fax,jdbcType=VARCHAR},
+      type = #{record.type,jdbcType=VARCHAR},
+      status = #{record.status,jdbcType=VARCHAR},
+      creator_id = #{record.creatorId,jdbcType=INTEGER},
+      access_group = #{record.accessGroup,jdbcType=VARCHAR},
+      create_time = #{record.createTime,jdbcType=TIMESTAMP},
+      comment = #{record.comment,jdbcType=VARCHAR},
+      counter_man = #{record.counterMan,jdbcType=INTEGER},
+      winxin_openid = #{record.winxinOpenid,jdbcType=VARCHAR},
+      ArrivalTime = #{record.arrivaltime,jdbcType=TIMESTAMP},
+      DepartureTime = #{record.departuretime,jdbcType=TIMESTAMP},
+      is_reception = #{record.isReception,jdbcType=VARCHAR},
+      is_Accommodation = #{record.isAccommodation,jdbcType=VARCHAR},
+      accommodation_requirement = #{record.accommodationRequirement,jdbcType=VARCHAR},
+      Accommodation = #{record.accommodation,jdbcType=VARCHAR},
+      application_time = #{record.applicationTime,jdbcType=TIMESTAMP}
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.mz3co.sysadmin.model.SysCustomer" >
+    update sys_customer
+    <set >
+      <if test="companyId != null" >
+        company_id = #{companyId,jdbcType=INTEGER},
+      </if>
+      <if test="companyName != null" >
+        company_name = #{companyName,jdbcType=VARCHAR},
+      </if>
+      <if test="customerName != null" >
+        customer_name = #{customerName,jdbcType=VARCHAR},
+      </if>
+      <if test="sex != null" >
+        sex = #{sex,jdbcType=VARCHAR},
+      </if>
+      <if test="identifier != null" >
+        identifier = #{identifier,jdbcType=VARCHAR},
+      </if>
+      <if test="duties != null" >
+        duties = #{duties,jdbcType=VARCHAR},
+      </if>
+      <if test="interestedProducts != null" >
+        interested_products = #{interestedProducts,jdbcType=VARCHAR},
+      </if>
+      <if test="target != null" >
+        target = #{target,jdbcType=VARCHAR},
+      </if>
+      <if test="cellPhone != null" >
+        cell_phone = #{cellPhone,jdbcType=VARCHAR},
+      </if>
+      <if test="officePhone != null" >
+        office_phone = #{officePhone,jdbcType=VARCHAR},
+      </if>
+      <if test="qq != null" >
+        QQ = #{qq,jdbcType=VARCHAR},
+      </if>
+      <if test="email != null" >
+        email = #{email,jdbcType=VARCHAR},
+      </if>
+      <if test="fax != null" >
+        fax = #{fax,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null" >
+        type = #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null" >
+        status = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="creatorId != null" >
+        creator_id = #{creatorId,jdbcType=INTEGER},
+      </if>
+      <if test="accessGroup != null" >
+        access_group = #{accessGroup,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null" >
+        create_time = #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="comment != null" >
+        comment = #{comment,jdbcType=VARCHAR},
+      </if>
+      <if test="counterMan != null" >
+        counter_man = #{counterMan,jdbcType=INTEGER},
+      </if>
+      <if test="winxinOpenid != null" >
+        winxin_openid = #{winxinOpenid,jdbcType=VARCHAR},
+      </if>
+      <if test="arrivaltime != null" >
+        ArrivalTime = #{arrivaltime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="departuretime != null" >
+        DepartureTime = #{departuretime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isReception != null" >
+        is_reception = #{isReception,jdbcType=VARCHAR},
+      </if>
+      <if test="isAccommodation != null" >
+        is_Accommodation = #{isAccommodation,jdbcType=VARCHAR},
+      </if>
+      <if test="accommodationRequirement != null" >
+        accommodation_requirement = #{accommodationRequirement,jdbcType=VARCHAR},
+      </if>
+      <if test="accommodation != null" >
+        Accommodation = #{accommodation,jdbcType=VARCHAR},
+      </if>
+      <if test="applicationTime != null" >
+        application_time = #{applicationTime,jdbcType=TIMESTAMP},
+      </if>
+    </set>
+    where customer_id = #{customerId,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.mz3co.sysadmin.model.SysCustomer" >
+    update sys_customer
+    set company_id = #{companyId,jdbcType=INTEGER},
+      company_name = #{companyName,jdbcType=VARCHAR},
+      customer_name = #{customerName,jdbcType=VARCHAR},
+      sex = #{sex,jdbcType=VARCHAR},
+      identifier = #{identifier,jdbcType=VARCHAR},
+      duties = #{duties,jdbcType=VARCHAR},
+      interested_products = #{interestedProducts,jdbcType=VARCHAR},
+      target = #{target,jdbcType=VARCHAR},
+      cell_phone = #{cellPhone,jdbcType=VARCHAR},
+      office_phone = #{officePhone,jdbcType=VARCHAR},
+      QQ = #{qq,jdbcType=VARCHAR},
+      email = #{email,jdbcType=VARCHAR},
+      fax = #{fax,jdbcType=VARCHAR},
+      type = #{type,jdbcType=VARCHAR},
+      status = #{status,jdbcType=VARCHAR},
+      creator_id = #{creatorId,jdbcType=INTEGER},
+      access_group = #{accessGroup,jdbcType=VARCHAR},
+      create_time = #{createTime,jdbcType=TIMESTAMP},
+      comment = #{comment,jdbcType=VARCHAR},
+      counter_man = #{counterMan,jdbcType=INTEGER},
+      winxin_openid = #{winxinOpenid,jdbcType=VARCHAR},
+      ArrivalTime = #{arrivaltime,jdbcType=TIMESTAMP},
+      DepartureTime = #{departuretime,jdbcType=TIMESTAMP},
+      is_reception = #{isReception,jdbcType=VARCHAR},
+      is_Accommodation = #{isAccommodation,jdbcType=VARCHAR},
+      accommodation_requirement = #{accommodationRequirement,jdbcType=VARCHAR},
+      Accommodation = #{accommodation,jdbcType=VARCHAR},
+      application_time = #{applicationTime,jdbcType=TIMESTAMP}
+    where customer_id = #{customerId,jdbcType=INTEGER}
+  </update>
+  
+  <insert id="insertSelectiveAndGetId" parameterType="com.mz3co.sysadmin.model.SysCustomer" useGeneratedKeys="true" keyProperty="customerId" >
+    insert into sys_customer
+     <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="customerId != null" >
+        customer_id,
+      </if>
+      <if test="companyId != null" >
+        company_id,
+      </if>
+      <if test="companyName != null" >
+        company_name,
+      </if>
+      <if test="customerName != null" >
+        customer_name,
+      </if>
+      <if test="sex != null" >
+        sex,
+      </if>
+      <if test="identifier != null" >
+        identifier,
+      </if>
+      <if test="duties != null" >
+        duties,
+      </if>
+      <if test="interestedProducts != null" >
+        interested_products,
+      </if>
+      <if test="target != null" >
+        target,
+      </if>
+      <if test="cellPhone != null" >
+        cell_phone,
+      </if>
+      <if test="officePhone != null" >
+        office_phone,
+      </if>
+      <if test="qq != null" >
+        QQ,
+      </if>
+      <if test="email != null" >
+        email,
+      </if>
+      <if test="fax != null" >
+        fax,
+      </if>
+      <if test="type != null" >
+        type,
+      </if>
+      <if test="status != null" >
+        status,
+      </if>
+      <if test="creatorId != null" >
+        creator_id,
+      </if>
+      <if test="accessGroup != null" >
+        access_group,
+      </if>
+      <if test="createTime != null" >
+        create_time,
+      </if>
+      <if test="comment != null" >
+        comment,
+      </if>
+      <if test="counterMan != null" >
+        counter_man,
+      </if>
+      <if test="winxinOpenid != null" >
+        winxin_openid,
+      </if>
+      <if test="arrivaltime != null" >
+        ArrivalTime,
+      </if>
+      <if test="departuretime != null" >
+        DepartureTime,
+      </if>
+      <if test="isReception != null" >
+        is_reception,
+      </if>
+      <if test="isAccommodation != null" >
+        is_Accommodation,
+      </if>
+      <if test="accommodationRequirement != null" >
+        accommodation_requirement,
+      </if>
+      <if test="accommodation != null" >
+        Accommodation,
+      </if>
+      <if test="applicationTime != null" >
+        application_time,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="customerId != null" >
+        #{customerId,jdbcType=INTEGER},
+      </if>
+      <if test="companyId != null" >
+        #{companyId,jdbcType=INTEGER},
+      </if>
+      <if test="companyName != null" >
+        #{companyName,jdbcType=VARCHAR},
+      </if>
+      <if test="customerName != null" >
+        #{customerName,jdbcType=VARCHAR},
+      </if>
+      <if test="sex != null" >
+        #{sex,jdbcType=VARCHAR},
+      </if>
+      <if test="identifier != null" >
+        #{identifier,jdbcType=VARCHAR},
+      </if>
+      <if test="duties != null" >
+        #{duties,jdbcType=VARCHAR},
+      </if>
+      <if test="interestedProducts != null" >
+        #{interestedProducts,jdbcType=VARCHAR},
+      </if>
+      <if test="target != null" >
+        #{target,jdbcType=VARCHAR},
+      </if>
+      <if test="cellPhone != null" >
+        #{cellPhone,jdbcType=VARCHAR},
+      </if>
+      <if test="officePhone != null" >
+        #{officePhone,jdbcType=VARCHAR},
+      </if>
+      <if test="qq != null" >
+        #{qq,jdbcType=VARCHAR},
+      </if>
+      <if test="email != null" >
+        #{email,jdbcType=VARCHAR},
+      </if>
+      <if test="fax != null" >
+        #{fax,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null" >
+        #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="status != null" >
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="creatorId != null" >
+        #{creatorId,jdbcType=INTEGER},
+      </if>
+      <if test="accessGroup != null" >
+        #{accessGroup,jdbcType=VARCHAR},
+      </if>
+      <if test="createTime != null" >
+        #{createTime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="comment != null" >
+        #{comment,jdbcType=VARCHAR},
+      </if>
+      <if test="counterMan != null" >
+        #{counterMan,jdbcType=INTEGER},
+      </if>
+      <if test="winxinOpenid != null" >
+        #{winxinOpenid,jdbcType=VARCHAR},
+      </if>
+      <if test="arrivaltime != null" >
+        #{arrivaltime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="departuretime != null" >
+        #{departuretime,jdbcType=TIMESTAMP},
+      </if>
+      <if test="isReception != null" >
+        #{isReception,jdbcType=VARCHAR},
+      </if>
+      <if test="isAccommodation != null" >
+        #{isAccommodation,jdbcType=VARCHAR},
+      </if>
+      <if test="accommodationRequirement != null" >
+        #{accommodationRequirement,jdbcType=VARCHAR},
+      </if>
+      <if test="accommodation != null" >
+        #{accommodation,jdbcType=VARCHAR},
+      </if>
+      <if test="applicationTime != null" >
+        #{applicationTime,jdbcType=TIMESTAMP},
+      </if>
+    </trim>
+  </insert>
+</mapper>

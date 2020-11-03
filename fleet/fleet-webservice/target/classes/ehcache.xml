@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ehcache xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="http://ehcache.org/ehcache.xsd"
+	updateCheck="false" monitoring="autodetect">
+
+	<!--This cache contains a maximum in memory of 10000 elements, and will 
+		expire an element if it lives for 10 minutes. If there are more than 10000 
+		elements it will overflow to the disk cache, which in this configuration 
+		will go to wherever java.io.tmp is defined on your system. On a standard 
+		Linux system this will be /tmp" -->
+	<diskStore path="java.io.tmpdir" />
+	<cache name="authCache" maxEntriesLocalHeap="10000"
+		maxEntriesLocalDisk="10000"  eternal="false" diskSpoolBufferSizeMB="20"
+		timeToIdleSeconds="1200" timeToLiveSeconds="1800"
+		memoryStoreEvictionPolicy="LFU">
+		<persistence strategy="localTempSwap" />
+	</cache>
+</ehcache>

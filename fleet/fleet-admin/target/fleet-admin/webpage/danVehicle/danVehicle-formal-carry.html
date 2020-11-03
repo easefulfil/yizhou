@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>危化车带货运单</title>
+        <script type="text/javascript" src="../../bootstrap.js"></script>
+        <script type="text/javascript" src="../../js/jquery.jdirk.js"></script>
+        <script type="text/javascript" src="../../js/jquery.cookie.js"></script>
+
+        <script type="text/javascript" src="../../js/webpage/danVehicle-formal-common.js" charset="utf-8"></script>
+        <script type="text/javascript" src="../../js/webpage/danVehicleCarry-formal-util.js" charset="utf-8"></script>
+        <script type="text/javascript" src="../../js/webpage/danVehicleCarry-formal-datagrid.js"></script>
+        <script type="text/javascript" src="../../js/business-util.js"></script>
+        <script type="text/javascript" src="../../js/tagshowUtils.js"></script>
+    </head>
+
+    <body>
+
+        <div class="easyui-layout" data-options="fit:true,border:false">
+            <div data-options="region:'north',border:false,title:'查询',iconCls:'icon-search'" style="height:92px;overflow:hidden;">
+                <form id="danVehicleSearchForm2">
+                    <input type="hidden" id="queryOption2" name="queryOption" />
+                    <input type="hidden" id="timeQueryOption2" name="timeQueryOption" />
+                    <table class="datagrid-toolbar" style="width:100%;height:100%;">
+                        <tr>
+						<th style="width:4%">时间选择</th> <td style="width:15%">发运时间：<input id="carryTime" name="startTime" editable="false" /></td>
+						 <td style="width:30%"><span style="letter-spacing:3px">时间段：</span><input id="timeStart2" name="timeStart" class="easyui-datebox"
+							editable="false" /> -- <input id="timeEnd2" name="timeEnd"
+							class="easyui-datebox" editable="false" /></td>
+							<td style="width:15%"><a href="javascript:void(0);" class="easyui-linkbutton"
+							iconCls="icon-search" plain="false"
+							onclick="goQuery2();"><span style="letter-spacing:7px;">查 询</span></a></td>
+							
+					</tr>
+					<tr>
+						<th style="width:4%">明细查询</th>
+						<td style="width:15%"><span style="letter-spacing:3px">车牌号：</span><select id="vehicleNoCombo2" class="easyui-combobox" style="width:150px;" data-options="valueField:'id',
+							textField:'vehicleNo',
+							url:'/fleet-admin/vehicle/list.do?business=danvehicle',
+							loadFilter:function(data){return data.rows},
+							filter:filterPinYin,
+							onSelect:function(record){
+								$('#queryText2').val(record.vehicleNo);
+								if(document.getElementById('vehicleNoRadio2').checked===false)
+									$($('#vehicleNoRadio2').eq(0)).prop('checked',true);
+								goQuery2('vehicleNo');
+								$(this).combobox('setValue','');
+							}"></select></td>
+							<td style="width:30%">其他查询： <input type="text" id="queryText2" name="queryText"
+							size="20" maxlength="30" class="flatbutton"
+							placeholder="输入后选择相应按钮查询" />&nbsp; 
+							<label><input type="radio" name="queryRadio2"
+								value="fleetName" onclick="goQuery2('fleetName')" />车队</label>
+							<label><input type="radio" name="queryRadio2"
+								value="clientName" onclick="goQuery2('clientName')" />客户</label>
+							<label><input id="vehicleNoRadio2" type="radio" name="queryRadio2"
+								value="vehicleNo" onclick="goQuery2('vehicleNo')" />车牌号</label>
+<!-- 							<label><input type="radio" name="queryRadio2"
+								value="selfCode" onclick="goQuery2('selfCode')" />自编号</label> -->
+							<label><input type="radio" name="queryRadio2"
+								value="endAddr" onclick="goQuery2('endAddr')" />目的地</label>
+							</td>
+							<td style="width:15%"><a
+							href="javascript:void(0);" class="easyui-linkbutton"
+							iconCls="icon-undo" plain="false" onclick="goClear2();">取消查询</a></td>
+					</tr>
+                    </table>
+                </form>
+            </div>
+            <div data-options="region:'center',border:false" title="">
+                <table id="danVehicleCarry_dg"></table>
+            </div>
+        </div>
+        <div id="danVehicleCarry_tb">
+            <div>
+                <a id="RESOURCE_965020030" href="#" class="easyui-linkbutton" iconCls="icon-undo" plain="true" onclick="removesWithoutCheck(danVehicleCarry_dg)">驳回</a> 
+                <!-- <a id="RESOURCE_965020060" href="#" class="easyui-linkbutton" iconCls="icon-drivego" plain="true" onclick="imports()">导入</a>                
+                <a id="RESOURCE_965020090" href="#" class="easyui-linkbutton" iconCls="icon-add" plain="true" onclick="insert(danVehicleCarry_dg,'danVehicleCarry')">录入</a>
+                <a id="RESOURCE_965020120" href="#" class="easyui-linkbutton" iconCls="icon-remove" plain="true" onclick="removes(danVehicleCarry_dg)">删除</a> --> 
+                <a id="RESOURCE_965020150" href="#" class="easyui-linkbutton" iconCls="icon-edit" plain="true" onclick="edit(danVehicleCarry_dg);">修改</a>
+                <a id="RESOURCE_965020180" href="#" class="easyui-linkbutton" iconCls="icon-save" plain="true" onclick="save(danVehicleCarry_dg)">保存</a>
+                <a id="RESOURCE_965020210" href="#" class="easyui-linkbutton" iconCls="icon-redo" plain="true" onclick="redo(danVehicleCarry_dg)">取消编辑</a>
+                <a id="RESOURCE_965020240" href="#" class="easyui-menubutton" data-options="menu:'#mm1' ,iconCls:'icon-excel'">导出Excel</a> 
+                <a id="RESOURCE_965020270" href="#" class="easyui-menubutton" data-options="menu:'#mm2' ,iconCls:'icon-mail'">发送邮件</a> 
+                <a id="RESOURCE_965020300" href="#" class="easyui-menubutton" data-options="menu:'#mm3' ,iconCls:'icon-weixin'">收发短信</a>
+                <a id="RESOURCE_965020330" href="#" class="easyui-linkbutton" plain="true" onclick="danVehicleLog('danVehicleCarry-formal')">单证追踪</a>
+                <a id="RESOURCE_965020150" href="#" class="easyui-linkbutton" iconCls="icon-sum" plain="true" onclick="autoOperate();">自动计算</a>
+            </div>
+            <div id="mm1" style="width:100px;">
+                <div id="costExcel">费用Excel</div>
+                <div id="docExcel">出车信息Excel</div>
+            </div>
+            <div id="mm2" style="width:100px;">
+                <div id="costEmail">费用邮件</div>
+                <div id="docEmail">出车信息邮件</div>
+                <div id="otherEmail">其他邮件</div>
+            </div>
+            <div id="mm3" style="width:150px;">
+                <div id="sendWeixin" data-options="iconCls:'icon-weixin'">发送司机微信</div>
+                <div id="docSms" data-options="iconCls:'icon-sms'">发送司机短息</div>
+                <div id="sendWeixinSms" data-options="iconCls:'icon-weixin'">发客户微信、短信</div>
+                <div id="viewSms">查看回复短信</div>
+                <div id="historySms">查询历史短信</div>
+            </div>
+        </div>
+
+        <div id="fleetDialog" title="车队信息" style="width:1000px;height:125px">
+            <form id="fleetForm" method="post">
+                <table class="TableForm" style="width:100%;align:center">
+                    <input name="id" type="hidden" />
+                    <input name="type" type="hidden" />
+                    <input id="fleetHidden" name="cname" type="hidden" />
+                    <tr>
+                        <th>车队名称</th>
+                        <td>
+                            <input id="fleetFront" class="easyui-combobox" data-options="missingMessage : '请填写车队名称',required : true, valueField:'cname',textField:'cname',url:'/fleet-admin/contact/getContactCombox.do?type=车队'" style="width:100px;" />
+                        </td>
+                        <th>所属地区</th>
+                        <td>
+                            <input name="areaName" style="width:100px;" class="easyui-textbox" />
+                        </td>
+                        <th>联系电话</th>
+                        <td>
+                            <input name="tel" style="width:100px;" data-options="required : {type : 'numberbox',options : {precision : 0}}" class="easyui-numberbox" />
+                        </td>
+                        <th>联系地址</th>
+                        <td>
+                            <input name="addr" class="easyui-validatebox" style="width:100px;" data-options="missingMessage : '请填写联系地址',required : true" />
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+
+        <div id="vehicleDialog" title="车辆信息" style="width:1000px;height:125px">
+            <form id="vehicleForm" method="post">
+                <table class="TableForm" style="width:100%;align:center">
+                    <input name="id" type="hidden" />
+                    <input type="hidden" name="iswhp" />
+                    <input name="isDhy" type="hidden" />
+                    <input id="vehicleHidden" name="vehicleNo" type="hidden" />
+                    <tr>
+                        <th>车牌号</th>
+                        <td>
+                            <input id="vehicleFront" class="easyui-combobox" data-options="missingMessage : '请填写车牌号',required : true,valueField:'vehicleNo',textField:'vehicleNo',url:'/fleet-admin/vehicle/getVehicleNoCombox.do?vehicleType=全部'" style="width:100px;" />
+                        </td>
+                        <th>中烟自编号</th>
+                        <td>
+                            <input name="selfCode" class="easyui-textbox" style="width:100px;" />
+                        </td>
+                        <th>主驾司机</th>
+                        <td>
+                            <input name="driver" style="width:100px;" class="easyui-textbox" />
+                        </td>
+                        <th>司机电话</th>
+                        <td>
+                            <input name="driverTel" style="width:100px;" class="easyui-numberbox" />
+                        </td>
+                        <th>所属车队</th>
+                        <td>
+                            <input id="ownCompanyComboBox" name="ownCompany" class="easyui-combobox" style="width:100px;" data-options="missingMessage : '请选择所属车队',required : true,valueField:'cname',editable: false, textField:'cname',url:'/fleet-admin/contact/getContactCombox.do?type=车队'"
+                            />
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+
+        <div id="clientDialog" title="客户信息" style="width:1000px;height:125px">
+            <form id="clientForm" method="post">
+                <table class="TableForm" style="width:100%;align:center">
+                    <input name="id" type="hidden" />
+                    <input id="clientHidden" name="cname" type="hidden" />
+                    <input name="type" type="hidden" />
+                    <tr>
+                        <th>客户名称</th>
+                        <td>
+                            <input id="clientFront" class="easyui-combobox" data-options="missingMessage : '请填写客户名称',required : true, valueField:'cname',textField:'cname',url:'/fleet-admin/contact/getContactCombox.do?type=客户'" style="width:100px;" />
+                        </td>
+                        <th>所属地区</th>
+                        <td>
+                            <input name="areaName" style="width:100px;" class="easyui-textbox" />
+                        </td>
+                        <th>联系电话</th>
+                        <td>
+                            <input name="tel" style="width:100px;" data-options="required : {type : 'numberbox',options : {precision : 0}}" class="easyui-numberbox" />
+                        </td>
+                        <th>联系地址</th>
+                        <td>
+                            <input name="addr" class="easyui-validatebox" style="width:100px;" data-options="missingMessage : '请填写联系地址',required : true" />
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+
+        <div id="popWindow"></div>
+        <div id="calender" class="easyui-window" title="审核检查" border="false" data-options="iconCls:'icon-tip',minimizable:false,maximizable:false,draggable:true,collapsible:false,closed:true,shadow:true" style="width:450px;height:310px;">
+            <div style="margin-left: 5px;margin-right: 5px;margin-top: 10px">
+                <span class="badge">提示</span>
+                <p>
+                    日期显示为<font color="#FF7373">红色</font>表示当日还有未审核的托单，您可以点击该日期进入<span class="label-info"><strong>审核</strong>
+                </span>！
+                </p>
+            </div>
+            <div id="cc" class="easyui-calendar" style="width:422px;height:180px;margin-left:auto; margin-right:auto;"></div>
+        </div>
+        <div id="emailDialog" style="width:500;display: none;overflow: hidden;">
+            <form id="emailForm" method="post">
+                <table>
+                    <input name="employeeName" type="hidden" />
+                    <tr>
+                        <th>发件邮箱:</th>
+                        <td>
+                            <input id="baseEmailAddr" name="from" type="text" /> <strong>密码：</strong>
+                            <input id="baseEmailPassword" name="password" type="password" />
+                            <td>
+                    </tr>
+                    <tr>
+                        <th>主题:</th>
+                        <td>
+                            <input name="subject" type="text" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>邮件内容:</th>
+                        <td>
+                            <textarea name="content" class="easyui-validatebox" required="true" style="width:700px;height:150px;" onkeydown="checkEnter(event)" onblur="this.value=ignoreSpaces(this.value);"></textarea>
+                            <br />
+                            <div>
+                                <span class="badge">提示</span>：当前共选择
+                                <input id="emailtips" name="emailtips" readonly="true" class="inputForm" style="width:20px" />条记录
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+        <div id="otherEmailDialog" style="width:500;display: none;overflow: hidden;">
+            <form id="otherEmailForm" method="post">
+                <table>
+                    <input name="employeeName" type="hidden" />
+                    <tr>
+                        <th>发件邮箱:</th>
+                        <td>
+                            <input id="otherEmailAddr" name="from" type="text" class="fuck" /> <strong>密码：</strong>
+                            <input id="otherEmailPassword" name="password" type="password" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>主题:</th>
+                        <td>
+                            <input name="subject" type="text" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>选择内容：</th>
+                        <td>
+                            <input class='checkFields' type="checkbox" value="fleetName" id="ckfleetName">
+                            <label for="ckfleetName">车队 </label>
+                            <input class='checkFields' type="checkbox" value="vehicleNo" id="ckvehicleNo">
+                            <label for="ckvehicleNo">车号 </label>
+                            <input class='checkFields' type="checkbox" value="driverTel" id="ckdriverTel">
+                            <label for="ckdriverTel">驾驶员电话 </label>
+                            <input class='checkFields' type="checkbox" value="billNo" id="ckbillNo">
+                            <label for="ckbillNo">提单号 </label>
+                            <input class='checkFields' type="checkbox" value="boxNo" id="ckboxNo">
+                            <label for="ckboxNo">箱号 </label>
+                            <input class='checkFields' type="checkbox" value="sealNo" id="cksealNo">
+                            <label for="cksealNo">封号 </label>
+                            <input class='checkFields' type="checkbox" value="startAddr" id="ckloadAddr">
+                            <label for="ckloadAddr">装柜地点 </label>
+                            <input class='checkFields' type="checkbox" value="startTime" id="ckstartTime">
+                            <label for="ckstartTime">装柜时间 </label>
+                            <input class='checkFields' type="checkbox" value="reachTime" id="ckreachTime">
+                            <label for="ckreachTime">到厂时间 </label>
+                            <input class='checkFields' type="checkbox" value="factoryTel" id="ckfactoryTel">
+                            <label for="ckfactoryTel">工厂联系电话 </label>
+                            <input class='checkFields' type="checkbox" value="whiteCon" id="ckdhFlag">
+                            <label for="ckdhFlag">白卡 </label>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>邮件内容:</th>
+                        <td>
+                            <textarea name="content" class="easyui-validatebox" required="true" style="width:700px;height:130px;" onkeydown="checkEnter(event)" onblur="this.value=ignoreSpaces(this.value);"></textarea>
+                            <br />
+                            <div>
+                                <span class="badge">提示</span>：当前共选择
+                                <input id="emailtips" name="emailtips" readonly="true" class="inputForm" style="width:20px" />条记录
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+
+        <div id="weixinDialog" style="width:500;display: none;overflow: hidden;">
+            <form id="weixinForm" name="weixinForm" method="post">
+                <table>
+                    <input name="employeeName" type="hidden" />
+                    <tr>
+                        <th>微信内容:</th>
+                        <td>
+                            <textarea name="content" id="wxContent" class="easyui-validatebox" required="true" style="width:700px;height:190px;" onkeydown="checkEnter(event)" onblur="this.value=ignoreSpaces(this.value);"></textarea>
+                            <br />
+                            <div>
+                                <span class="badge">提示</span>：当前共选择
+                                <input id="smstips" name="smstips" readonly="true" class="inputForm" style="width:20px" />条记录
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+
+        <div id="smsDialog" style="width:500;display: none;overflow: hidden;">
+            <form id="smsForm" name="smsForm" method="post" action="http://www.tosms.cn/Api/SendSms.ashx">
+                <table>
+                    <input name="employeeName" type="hidden" />
+                    <tr class="tr">
+                        <th>用户名:</th>
+                        <td>
+                            <input name="username" type="text" value="zy87302728" />
+                        </td>
+                    </tr>
+                    <tr class="tr">
+                        <th>密码:</th>
+                        <td>
+                            <input name="Password" type="text" value="1C1D28F7C44F322A142D1126A003A588" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>短信内容:</th>
+                        <td>
+                            <textarea name="Content" class="easyui-validatebox" required="true" style="width:700px;height:190px;" onkeydown="checkEnter(event)" onblur="this.value=ignoreSpaces(this.value);"></textarea>
+                            <br />
+                            <div>
+                                <span class="badge">提示</span>：当前共选择
+                                <input id="smstips" name="smstips" readonly="true" class="inputForm" style="width:20px" />条记录
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+
+        <!-- 短信、微信发送窗口 -->
+        <div id="commonMsgDialog" style="width:500;display: none;overflow: hidden;">
+            <form id="commonMsgForm" name="commonMsgForm" method="post">
+                <table>
+                    <tr>
+                        <th>信息预览:</th>
+                        <td>
+                            <textarea id="commentContent" name="Content" class="easyui-validatebox" required="true" style="width:700px;height:190px;" onkeydown="checkEnter(event)" onblur="this.value=ignoreSpaces(this.value);"></textarea>
+                            <br />
+                            <div>
+                                <span class="badge">提示</span>：当前共选择
+                                <input id="smstips" name="smstips" readonly="true" class="inputForm" style="width:20px" />条记录
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+        <div id="otherFleet_dialog" title="外部车辆登记" style="width:400px;height:200px">
+            <form id="otherFleet_form" method="post">
+                <table class="TableForm" style="width:100%;align:center">
+                    <!-- or style="margin:0px auto;" -->
+                    <input name="id" type="hidden" />
+                    <tr>
+                        <th>司机</th>
+                        <td>
+                            <input id="driverName" name="driverName" style="width:156px" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>车号</th>
+                        <td>
+                            <input id="vehicleNo" name="vehicleNo" data-options="validType:'carNo'" onkeyup="this.value=this.value.toUpperCase()" style="width:156px" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>驾驶员电话</th>
+                        <td>
+                            <input id="driverTel" name="driverTel" style="width:156px" />
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+        <div id="cf" class="easyui-window" title="带/回货费用登记" data-options="iconCls:'icon-money',border :false, draggable:true,minimizable:true,collapsible:false, closable:true,closed:true,modal:true,shadow:true," style="width:830px;height:280px;"></div>
+        <div id="uploadFile" class="easyui-window" title="导入" data-options="iconCls:'icon-table',draggable:true,minimizable:true,collapsible:false, closable:true,closed:true,shadow:true,modal:true" style="width:300px;height:150px;">
+            <form id="form1" method="post" action="/fleet-admin/commonImport/importExcel.do?type=DAN_VEHICLE_FORMAL" enctype="multipart/form-data" style="margin-left: 5px;margin-right: 5px;margin-top: 10px">
+                <fieldset>
+                    <input type="file" name="clientFile" style="width:160px" />
+                </fieldset>
+                <div style="padding:5px 10px;text-align:center">
+                    <input type="submit" value="导入" />
+                    <input type="button" onclick="rejectChooseExcel();" value="取消" />
+                </div>
+            </form>
+        </div>
+    </body>
+
+</html>

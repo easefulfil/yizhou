@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>中烟任务</title>
+    <script type="text/javascript" src="../../bootstrap.js"></script>
+    <script type="text/javascript" src="../../js/jquery.jdirk.js"></script>
+    <script type="text/javascript" src="../../js/jquery.cookie.js"></script>
+</head>
+<body>
+<div class="easyui-layout" fit="true" border="false">
+    <div region="center" title="" border="false">
+        <table id="invItem_dg"></table>
+    </div>
+</div>
+<input id="cc" name="dept" value="aa">
+<script type="text/javascript">
+    var invItem_dg;
+    var invId = sy.getUrlParam("invId");
+    var tmsInvSid = sy.getUrlParam("tmsInvSid");
+    var editRow = undefined;// 行编辑标志
+    $(function () {
+        invItem_dg = $('#invItem_dg').datagrid({
+            queryParams: {
+                // queryOption: 'taskId',
+                taskId: 1,
+            },
+            url: "/fleet-admin/gwms/taskDetail/listUnFinishedTaskDetail.do",
+            // title: '中烟派车任务',
+            iconCls: 'icon-wrench',
+            // pagination: true,// 进度条
+            // pageSize: 10,// 每页显示10条
+            // pageList: [10, 20, 30, 40, 50],// 选择每页显示条数
+            fit: true,
+            fitColumns: false,// 设置false页面变窄时显示横向滚动条
+            nowrap: false,// 设置为false表格内容自动折行但是影响性能
+            border: false,
+            striped: false,
+            idField: 'taskDetailId',// 翻页选择标记（便于多页删除）
+            sortName: 'taskDetailId',
+            sortOrder: 'desc',
+            remoteSort: false,
+            rownumbers: true,
+            showFooter: true,
+            frozenColumns: [[{
+                field: 'taskDetailId',
+                checkbox: true
+            }]],
+            columns: [[{
+                title: '运输任务单号',
+                field: 'taskInvSid',
+                width: 100,
+                sortable: true
+            }, {
+                title: '发货单位标识',
+                field: 'fromCorpSid',
+                width: 100,
+                sortable: true,
+                hidden: true
+            }, {
+                title: '发货单位名称',
+                field: 'fromCorpName',
+                width: 80,
+                sortable: true
+            }, {
+                title: '收货单位标识',
+                field: 'toCorpSid',
+                width: 80,
+                sortable: true,
+                hidden: true
+            }, {
+                title: '收货单位名称',
+                field: 'toCorpName',
+                width: 80,
+                sortable: true
+                // },{
+                //     field: 'materialCode',
+                //     title: '物料编码',
+                //     width: 80,
+                //     halign: 'center',
+                //     sortable: true,
+
+            }, {
+                field: 'materialName',
+                title: '物料名称',
+                width: 60,
+                sortable: true,
+                halign: 'center'
+            }, {
+                field: 'materialBatch',
+                title: '物料批次',
+                width: 60,
+                sortable: true,
+                halign: 'center',
+                hidden:true
+            }, {
+                field: 'quantity',
+                title: '总数量',
+                width: 60,
+            }, {
+                field: 'quantityUnit',
+                title: '数量单位',
+                width: 60,
+                halign: 'center',
+            }, {
+                field: 'toInvQuantity',
+                title: '剩余数量',
+                width: 60,
+                editor: {
+                    type: 'text',
+                    options: {
+                        required: false
+                    },
+                }
+            }, {
+                field: 'invQuantity',
+                title: '已派车数量',
+                width: 60,
+            }, {
+                field: 'quantity2',
+                title: '总辅助数量',
+                width: 60,
+                sortable: true,
+                halign: 'center'
+            }, {
+                field: 'quantityUnit2',
+                title: '辅助数量单位',
+                width: 80,
+                halign: 'center',
+            }, {
+                field: 'toInvQuantity2',
+                title: '剩余辅助数量',
+                width: 80,
+                editor: {
+                    type: 'text',
+                    options: {
+                        required: false,
+                        editable: false
+                    }
+                }
+            }, {
+                field: 'invQuantity2',
+                title: '已派车辅助数量',
+                width: 60,
+            // }, {
+            //     field: 'fromStorSid',
+            //     title: '库区标识',
+            //     width: 80,
+            //     sortable: true,
+            //     halign: 'center',
+            }, {
+                field: 'fromStorName',
+                title: '库区名称',
+                width: 80,
+                sortable: true,
+                halign: 'center',
+            // }, {
+            //     field: 'fromBuildingSid',
+            //     title: '楼幢标识',
+            //     width: 80,
+            //     sortable: true,
+            //     halign: 'center'
+            }, {
+                field: 'fromBuildingName',
+                title: '楼幢名称',
+                width: 80,
+                sortable: true
+            }]],// 合并单元格
+            toolbar: [{
+                text: '整体配货',
+                iconCls: 'icon-add',
+                handler: function () {
+                    //add();
+                    distribute();
+                }
+
+                // }, '-', {
+                //     text: '删除',
+                //     iconCls: 'icon-remove',
+                //     handler: function () {
+                //         remove();
+                //     }
+            }, '-', {
+                text: '拆分配货',
+                iconCls: 'icon-edit',
+                handler: function () {
+                    edit();
+                }
+            }, '-', {
+                text: '拆分配货保存',
+                iconCls: 'icon-save',
+                handler: function () {
+                    endEdit();
+                    save();
+                }
+            }, {
+                text: '取消',
+                iconCls: 'icon-redo',
+                handler: function () {
+                    redoall();
+                }
+            },],
+            onAfterEdit: function () {
+                // endEdit();
+                save();
+                invItem_dg.datagrid("acceptChanges");
+                invItem_dg.datagrid("unselectRow", editRow);
+                editRow = undefined;
+            },
+            onDblClickRow: function (rowIndex, rowData) {// 双击编辑行
+                if (editRow != undefined) {
+                    invItem_dg.datagrid('endEdit', editRow);
+                }
+                if (editRow == undefined) {
+                    invItem_dg.datagrid('beginEdit', rowIndex);
+                    editRow = rowIndex;
+                    invItem_dg.datagrid('selectRow', editRow);// 选中编辑行
+                }
+
+                var ed = $(this).datagrid('getEditor', {
+                    index: rowIndex,
+                    field: 'toInvQuantity'
+                }).target;
+
+                var oldValue = $(ed).val();
+                var newValue = 0;
+
+                $(ed).bind("keyup", function () {
+                    newValue = $(this).val();
+
+                    changeQuantity(newValue, oldValue, rowIndex);
+
+                });
+                // .bind("change", function()
+                // {
+                //     return alert("bbb" + oldValue +"change:" + (newValue - oldValue));
+                // });
+
+            }
+        });
+
+
+        function changeQuantity(newValue, oldValue, rowIndex) {
+
+            if(!String.isNumeric(newValue) || !String.isNumeric(oldValue) ){
+
+                $.messager.show({
+                    title: '提示',
+                    msg: '请输入正确的数字！'
+                });
+                return;
+            }
+
+            if (String.toNumber(newValue) > String.toNumber(oldValue) || newValue < 0) {
+                $.messager.show({
+                    title: '提示',
+                    msg: '配货数量不能大于可配货数量！'
+                });
+                return;
+            }
+
+            var quantity = invItem_dg.datagrid('getRows')[rowIndex].quantity;
+            var quantity2 = invItem_dg.datagrid('getRows')[rowIndex].quantity2;
+
+
+            var newToInvQuantity2 = quantity2 / quantity * newValue;
+
+            var ed = invItem_dg.datagrid('getEditor', {
+                index: rowIndex,
+                field: 'toInvQuantity2'
+            }).target;
+
+            ed.val(newToInvQuantity2);
+
+        }
+
+        function distribute() {
+            var rows = invItem_dg.datagrid('getSelections');// 获得选中项
+            if (rows.length > 0) {
+                // $.messager.confirm('请确认', '您确定要删除当前选择的所有项吗？', function (b) {
+                //     if (b) {
+                var taskDetailIds = [];
+                for (var i = 0; i < rows.length; i++) {
+                    taskDetailIds.push(rows[i].taskDetailId);
+                }
+                console.info(taskDetailIds.join(','));
+                $.ajax({
+                    url: '/fleet-admin/gwms/inv/distributeInvItems.do',
+                    data: {
+                        taskDetailIds: taskDetailIds.join(','),
+                        invId: invId,
+                        tmsInvSid: tmsInvSid
+                    },
+                    dataType: 'json',
+                    success: function (r) {
+                        invItem_dg.datagrid('load');
+                        invItem_dg.datagrid('unselectAll');
+                        //页面刷新
+                        $("#taskInv_dg").datagrid("reload");
+                        $.messager.show({
+                            title: '提示',
+                            msg: '配货成功'
+                        });
+                    },
+                    error: function () {
+                        $.messager.alert('提示', '配货失败，请联系管理员！', 'error');
+                    }
+                });
+                //     }
+                // });
+            } else {
+                $.messager.alert('提示', '请选择要配货的记录', 'error');
+            }
+        }
+
+        function endEdit() {
+            var rows = invItem_dg.datagrid('getRows');
+            for (var i = 0; i < rows.length; i++) {
+                invItem_dg.datagrid('endEdit', i);
+            }
+        }
+
+        function add() {
+            var lastIndex;// 末尾增加行索引
+            invItem_dg.datagrid('endEdit', lastIndex);
+            invItem_dg.datagrid('appendRow', {
+                businessId: businessId,
+            });
+            lastIndex = invItem_dg.datagrid('getRows').length - 1;
+            invItem_dg.datagrid('selectRow', lastIndex);
+            invItem_dg.datagrid('beginEdit', lastIndex);
+        }
+
+        function remove() {
+            var rows = invItem_dg.datagrid('getSelections');// 获得选中项
+            if (rows.length > 0) {
+                $.messager.confirm('请确认', '您确定要删除当前选择的所有项吗？', function (b) {
+                    if (b) {
+                        var ids = [];
+                        for (var i = 0; i < rows.length; i++) {
+                            ids.push(rows[i].id);
+                        }
+                        console.info(ids.join(','));
+                        $.ajax({
+                            url: '/fleet-admin/vanTask/delete.do',
+                            data: {
+                                ids: ids.join(',')
+                            },
+                            dataType: 'json',
+                            success: function (r) {
+                                invItem_dg.datagrid('load');
+                                invItem_dg.datagrid('unselectAll');
+                                $.messager.show({
+                                    title: '提示',
+                                    msg: '删除成功'
+                                });
+                            },
+                            error: function () {
+                                $.messager.alert('提示', '删除失败，请联系管理员！', 'error');
+                            }
+                        });
+                    }
+                });
+            } else {
+                $.messager.alert('提示', '请选择要删除的记录', 'error');
+            }
+        }
+
+        function edit() {
+            var rows = invItem_dg.datagrid('getSelections');
+            if (rows.length != 1) {
+                $.messager.show({
+                    msg: '只能择一条任务明细进行拆分配货!',
+                    title: '提示'
+                });
+            }
+            if (rows.length == 1) {
+                if (editRow != undefined) {
+                    // invItem_dg.datagrid('endEdit', editRow);
+                    $.messager.show({
+                        msg: '请修改可派车数量值!',
+                        title: '提示'
+                    });
+                }
+                if (editRow == undefined) {
+                    var index = invItem_dg.datagrid('getRowIndex', rows[0]);
+                    invItem_dg.datagrid('beginEdit', index);
+                    editRow = index;
+                    invItem_dg.datagrid('selectRow', editRow);// 选中编辑行
+
+                    var ed = invItem_dg.datagrid('getEditor', {
+                        index: index,
+                        field: 'toInvQuantity'
+                    }).target;
+
+                    var oldValue = $(ed).val();
+                    var newValue = 0;
+
+                    $(ed).bind("keyup", function () {
+                        newValue = $(this).val();
+
+                        changeQuantity(newValue, oldValue, index);
+
+                    });
+
+
+                }
+            }
+        }
+
+        function save() {
+            var changeRows = invItem_dg.datagrid('getChanges');
+
+            for (var i = 0; i < changeRows.length; i++)
+                if (isEmptyObject(changeRows[i])) {
+                    $.messager.show({
+                        title: '警告',
+                        msg: '存在不合法输入'
+                    });
+                    return;
+                }
+            if (invItem_dg.datagrid('getChanges').length) {
+                var inserted = invItem_dg.datagrid('getChanges', "inserted");
+                var updated = invItem_dg.datagrid('getChanges', "updated");
+                var effectRow = {};
+                if (inserted.length) {
+                    effectRow["inserted"] = JSON.stringify(inserted);
+                }
+                if (updated.length) {
+                    effectRow["updated"] = JSON.stringify(updated);
+                }
+                effectRow["invId"] = invId;
+                effectRow["tmsInvSid"] = tmsInvSid;
+                // $.post("/fleet-admin/vanTask/save.do", effectRow, function (data) {
+                $.post("/fleet-admin/gwms/inv/distributeInvItem.do", effectRow, function (data) {
+                    if (data) {
+                        $.messager.show({
+                            title: '提示',
+                            msg: '保存成功'
+                        });
+                        invItem_dg.datagrid('reload');
+
+                        //页面刷新
+                        $("#taskInv_dg").datagrid("reload");
+                    }
+                }, "JSON").error(function () {
+                    $.messager.show({
+                        title: '提示',
+                        msg: '保存失败'
+                    });
+                    invItem_dg.datagrid('reload');
+                });
+            }
+        }
+
+        function redoall() {
+            editRow = undefined;
+            invItem_dg.datagrid('rejectChanges');
+            invItem_dg.datagrid('reload', {});
+            invItem_dg.datagrid('unselectAll');
+        }
+
+        function redo() {
+            var rows = invItem_dg.datagrid("getSelections"); // 获取你选择的所有行
+            if (rows) {
+                $.messager.confirm('请确认', '您确定要取消当前编辑的项吗？', function (b) {
+                    if (b) {
+                        for (var i = 0; i < rows.length; i++) {
+                            var index = invItem_dg.datagrid('getRowIndex', rows[i]);// 获取某行的行号
+                            invItem_dg.datagrid('deleteRow', index);
+                        }
+                    }
+                });
+            }
+            if (!rows) {
+                editRow = undefined;
+                invItem_dg.datagrid('rejectChanges');
+                invItem_dg.datagrid('unselectAll');
+            }
+        }
+    });
+</script>
+</body>
+</html>

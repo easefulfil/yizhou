@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>车辆管理</title>
+<script type="text/javascript" src="../../bootstrap.js"></script>
+<script type="text/javascript"
+	src="../../Exteasyui/My97DatePicker/WdatePicker.js"></script>
+</head>
+<body>
+	<div class="easyui-layout" fit="true" border="false">
+		<div region="north" id="north-test"
+			data-options="border:false,title:'查询',iconCls:'icon-search'"
+			style="height:132%;width:1000px;overflow:hidden;">
+			<form id="vehicleSearchForm">
+				<input type="hidden" id="queryOption" name="queryOption" /> <input
+					type="hidden" id="statusQueryOption" name="statusQueryOption" />
+				<table class="tableForm datagrid-toolbar" style="width:100%;height:100%;">
+					<tr>
+						<th style="width:3%"><span style="letter-spacing:4px">自编号:</span></th>
+						<td style="width:10%"><input id="selfCode" class="easyui-validatebox"
+							name="selfCode" style="width:150px;" /></td>
+						<th style="width:3%"><span style="letter-spacing:4px">车牌号:</span></th>
+						<td style="width:10%"><input id="vehicleNo" class="easyui-validatebox"
+							name="vehicleNo" style="width:150px;" /></td>						
+						<th style="width:3%">车辆状态:</th>
+						<td style="width:10%"><select
+								id="status" class="easyui-combobox" name="status"
+								style="margin-left: 100px;width:150px;"
+								data-options="onSelect:changePickerFmt">
+									<option value="">--请选择--</option>
+									<option value="空车">空车</option>
+									<option value="装货中">装货中</option>
+									<option value="运输中">运输中</option>
+									<option value="卸货中">卸货中</option>
+									<option value="返程">返程</option>
+							</select></td>
+					</tr>
+					<tr>
+						<th>所属公司:</th>
+						<td><input id="type6" name="own_company"
+							class="easyui-validatebox" style="width:150px;" /></td>
+						<th>自有车辆:</th>
+						<td><select name="isDhy" class="easyui-combobox" style="width:150px;">
+								<option value="请选择">--请选择--</option>
+								<option value="是">是</option>
+								<option value="否">否</option>
+						</select></td>
+						<th>车辆归属:</th>
+						<td><select name="vehicleBelong" class="easyui-combobox" style="width:150px" data-options="
+						valueField:'text',textField:'text',url:'/fleet-admin/codeLibrary/getCodeLibraryCombox.do?pId=652'"></select></td>
+					</tr>
+					<tr>
+						<th>车辆类型:</th>
+						<td>
+							<!-- <input id="cartype1" name="cartype1"   type="checkbox"  onclick="clearSearchVehicle();"/>全部  &nbsp&nbsp -->
+							<input id="vehicleType1" name="vehicleType" type="checkbox"
+							value="重型半挂车" onclick="searchVehicle();" /><label for="vehicleType1">重型半挂车</label>
+							<input id="vehicleType2" name="vehicleType" type="checkbox"
+							value="重型牵引车" onclick="searchVehicle();" /><label for="vehicleType2">重型牵引车</label>
+							<input id="vehicleType3" name="vehicleType" type="checkbox"
+							value="重型厢式车" onclick="searchVehicle();" /><label for="vehicleType3">重型厢式车</label>
+						</td>
+						<th>业务类型:</th>
+						<td>
+							<!-- <input id="cartype1" name="cartype1"   type="checkbox"  onclick="clearSearchVehicle();"/>全部  &nbsp&nbsp -->
+							<input id="type1" name="business" type="checkbox"
+							value="container" onclick="searchVehicle();" /><label
+							for="type1">集卡</label> <input id="type2"
+							name="business" type="checkbox" value="van"
+							onclick="searchVehicle();" /><label for="type2">厢车</label>
+							<input id="type3" name="business" type="checkbox"
+							value="bulkvehicle" onclick="searchVehicle();" /><label
+							for="type3">散货</label> <input id="type4"
+							name="business" type="checkbox" value="frozenvehicle"
+							onclick="searchVehicle();" /><label for="type4">冷藏</label>
+							<input id="type5" name="business" type="checkbox"
+							value="danvehicle" onclick="searchVehicle();" /><label
+							for="type5">危化品车</label>
+						</td>
+					</tr>
+					<tr>
+						<th>检测计划:</th>
+						<td colspan="3"><select id="selectTime" class="easyui-combobox"
+							name="selectTime" style="width:80px;"
+							data-options="
+							    onSelect:changePickerFmt">
+								<option>--请选择--</option>
+								<!-- <option value="allplan">所有计划</option> -->
+								<option value="yearPlan">年检计划</option>
+								<option value="seasonPlan">季检计划</option>
+								<option value="oilRemind">机油更换</option>
+								<option value="hubRemind">轮毂保养</option>
+						</select> <input id="timeStart" name="timeStart" class="Wdate"
+							onclick="WdatePicker({dateFmt:'MM-dd'});" style="width:150px;" />——
+							<input id="timeEnd" name="timeEnd" class="Wdate"
+							onclick="WdatePicker({dateFmt:'MM-dd'});" style="width:150px;" /></td>
+							<th colspan="2"><a href="javascript:void(0);" class="easyui-linkbutton"
+							iconCls="icon-search" onclick="searchVehicle();">查询</a> <a
+							href="javascript:void(0);" class="easyui-linkbutton"
+							iconCls="icon-undo" onclick="clearSearchVehicle();">清空</a>
+							</th>
+					</tr>
+				</table>
+			</form>
+		</div>
+		<div region="center" title="" border="false">
+			<div id="toolbar" class="datagrid-toolbar"
+				style="height: auto;display: none;">
+				<div>
+					<a id="RESOURCE_891960" class="easyui-linkbutton"
+						iconCls="icon-add" onclick="append();" plain="true"
+						href="javascript:void(0);">增加</a><a id="RESOURCE_891990" href="#"
+						class="easyui-linkbutton" iconCls="icon-drivego" plain="true"
+						onclick="importExcel()">导入</a> <a id="RESOURCE_892020"
+						class="easyui-linkbutton" iconCls="icon-remove"
+						onclick="removes();" plain="true" href="javascript:void(0);">删除</a>
+					<a id="RESOURCE_892050" class="easyui-linkbutton"
+						iconCls="icon-edit" onclick="edit();" plain="true"
+						href="javascript:void(0);">编辑</a> <a id="RESOURCE_892080"
+						class="easyui-linkbutton" iconCls="icon-undo"
+						onclick="vehicle_dg.datagrid('unselectAll');" plain="true"
+						href="javascript:void(0);">取消</a> <a id="RESOURCE_892110"
+						class="easyui-linkbutton" iconCls="icon-hamburg-full-time"
+						onclick="yearplan();" plain="true" href="javascript:void(0);">年检计划提醒</a>
+					<a id="RESOURCE_892140" class="easyui-linkbutton"
+						iconCls="icon-hamburg-full-time" onclick="seasonplan();"
+						plain="true" href="javascript:void(0);">季检计划提醒</a> <a
+						id="RESOURCE_892170" class="easyui-linkbutton"
+						iconCls="icon-hamburg-future" onclick="insuranceRemind();"
+						plain="true" href="javascript:void(0);">保险提醒</a> <a
+						id="RESOURCE_892200" class="easyui-linkbutton"
+						iconCls="icon-hamburg-customers" onclick="driverallot();"
+						plain="true" href="javascript:void(0);">司机分配</a> <a id="#"
+						class="easyui-linkbutton" iconCls="icon-standard-style-edit"
+						onclick="editStatus();" plain="true" href="javascript:void(0);">状态修改</a>
+				</div>
+			</div>
+			<table id="vehicle_dg"></table>
+		</div>
+	</div>
+	<div id="menu" class="easyui-menu" style="width:120px;display: none;">
+		<div onclick="append();" iconCls="icon-add">增加</div>
+		<div onclick="removes();" iconCls="icon-remove">删除</div>
+		<div onclick="edit();" iconCls="icon-edit">编辑</div>
+		<div onclick="driverallot();" iconCls="icon-berlin-customers">分配司机</div>
+	</div>
+	<div id="vehicleDialog" title="车辆信息" style="width:1000px;height:400px">
+		<form id="vehicleForm" method="post">
+			<table class="TableForm" style="width:100%;align:center">
+				<!-- or style="margin:0px auto;" -->
+				<input name="id" type="hidden" />
+				<tr>
+					<th>车牌号</th>
+					<td><input name="vehicleNo" class="easyui-validatebox"
+						data-options="validType:'carNo'"
+						onkeyup="this.value=this.value.toUpperCase()" /></td>
+					<th>保险人</th>
+					<td><input name="insurer" class="easyui-validatebox" /></td>
+					<th>车型</th>
+					<td><select id="vehicleType" name="vehicleType"
+						class="easyui-combobox" panelHeight="auto" style="width:150px"
+						data-options="valueField:'text',textField:'text', url:'/fleet-admin/codeLibrary/getCodeLibraryCombox.do?pId=282'">
+					</select></td>
+					<th>所属公司</th>
+					<td><select id="ownCompany" name="ownCompany"
+						class="easyui-combobox" panelHeight="auto" style="width:150px"
+						data-options="valueField:'cname',textField:'cname', url:'/fleet-admin/contact/getContactCombox.do?type=车队'"></select>
+					</td>
+				</tr>
+				<tr>
+					<th>入户时间</th>
+					<td><input name="owenDate" class="easyui-datetimebox"
+						style="width: 156px;" /></td>
+					<th>发动机号</th>
+					<td><input name="engineNo" class="easyui-validatebox" /></td>
+					<th>营运证号</th>
+					<td><input name="serviceNo" class="easyui-validatebox" /></td>
+					<th>备注</th>
+					<td><input name="remark" class="easyui-validatebox" /></td>
+				</tr>
+				<tr>
+					<th>车辆吨数</th>
+					<td><input name="vehicleTon" class="easyui-validatebox" /></td>
+					<th>是否自有车辆</th>
+					<td><select name="isDhy" class="easyui-combobox"
+						style="width:150px"
+						data-options="valueField:'text',textField:'text',url:'/fleet-admin/codeLibrary/getCodeLibraryCombox.do?pId=272'">
+					</select></td>
+					<!-- 					<th>是否集卡</th>
+					<td><select name="isJk" class="easyui-combobox"
+						style="width:150px"
+						data-options="valueField:'text',textField:'text', url:'/fleet-admin/codeLibrary/getCodeLibraryCombox.do?pId=272'">
+					</select></td> -->
+					<th>最大托盘数</th>
+					<td><input name="trayNum" class="easyui-validatebox" /></td>
+				</tr>
+				<tr>
+					<th>GPS卡号</th>
+					<td><input name="gpsSim" class="easyui-validatebox" /></td>
+					<th>中烟自编号</th>
+					<td><input name="selfCode" class="easyui-validatebox" /></td>
+					<th>获保期限</th>
+					<td><input name="insuranceDateStart" class="easyui-datebox"
+						style="width: 156px;" /></td>
+					<th>最大香烟件数</th>
+					<td><input name="maxCigaretteNum" class="easyui-validatebox" />
+					</td>
+				</tr>
+				<tr>
+					<th>车辆档案号</th>
+					<td><input name="serviceFileNo" class="easyui-validatebox" />
+					</td>
+					<th>挂车号</th>
+					<td><input name="trailerNo" class="easyui-validatebox"
+						onkeyup="this.value=this.value.toUpperCase()" /></td>
+					<th>车架号</th>
+					<td><input name="frameNo" class="easyui-validatebox" /></td>
+					<th>购置证号</th>
+					<td><input name="purchaseNo" class="easyui-validatebox" /></td>
+				</tr>
+				<tr>
+					<th>挂车架号</th>
+					<td><input name="handFrameNo" class="easyui-validatebox" /></td>
+					<th>等级评定</th>
+					<td><input name="gradeEvaluation" class="easyui-validatebox" />
+					</td>
+					<th>营运证号（挂）</th>
+					<td><input name="licenseNumberHand" class="easyui-validatebox" />
+					</td>
+					<th>购买日期</th>
+					<td><input name="buyDate" class="easyui-datebox"
+						style="width: 156px;" /></td>
+				</tr>
+				<tr>
+					<th>罐体检测</th>
+					<td><input name="tankTest" class="easyui-validatebox" /></td>
+					<th>编号</th>
+					<td><input name="vehicleNumber" class="easyui-validatebox" />
+					</td>
+					<th>厂牌</th>
+					<td><input name="vehicleLable" class="easyui-validatebox" />
+					</td>
+					<th>箱体尺寸</th>
+					<td><input name="boxSize" class="easyui-validatebox" /></td>
+				</tr>
+				<tr>
+					<th>车头外廓尺寸</th>
+					<td><input name="profileDimensions" class="easyui-validatebox" />
+					</td>
+					<th>车挂外廓尺寸</th>
+					<td><input name="carDemensions" class="easyui-validatebox" />
+					</td>
+					<th>内廓尺寸（内）</th>
+					<td><input name="vehicleInSize" class="easyui-validatebox" />
+					</td>
+					<th>外廓尺寸（外）</th>
+					<td><input name="vehicleOutSize" class="easyui-validatebox" />
+					</td>
+				</tr>
+				<tr>
+					<th>换证日期</th>
+					<td><input name="renewalDate" class="easyui-datebox"
+						style="width: 156px;" /></td>
+					<th>轮毂保养</th>
+					<td><input name="hubRemind" class="easyui-datebox"
+						style="width: 156px;" /></td>
+					<th>机油保养</th>
+					<td><input name="oilRemind" class="easyui-datebox"
+						style="width: 156px;" /></td>
+					<th class="status">状态</th>
+					<td class="status"><select class="easyui-combobox"
+						name="status" style="width:150px;">
+							<option value="">--请选择--</option>
+							<option value="空车">空车</option>
+							<option value="装货中">装货中</option>
+							<option value="运输中">运输中</option>
+							<option value="卸货中">卸货中</option>
+							<option value="返程">返程</option>
+					</select></td>
+				</tr>
+				<tr>
+					<th>年检时间1</th>
+					<td><input name="serviceExamineDate1" class="Wdate"
+						onclick="WdatePicker({dateFmt:'MM'});" /></td>
+					<th>年检时间2</th>
+					<td><input name="serviceExamineDate2" class="Wdate"
+						onclick="WdatePicker({dateFmt:'MM'});" /></td>
+					<th>年检情况</th>
+					<td><input name="examineResult" class="easyui-validatebox" />
+					</td>
+				</tr>
+				<tr>
+					<th>季检时间1</th>
+					<td><input name="examineSeasonDate1" class="Wdate"
+						onclick="WdatePicker({dateFmt:'MM-dd'});" /></td>
+					<th>季检时间2</th>
+					<td><input name="examineSeasonDate2" class="Wdate"
+						onclick="WdatePicker({dateFmt:'MM-dd'});" /></td>
+					<th>季检时间3</th>
+					<td><input name="examineSeasonDate3" class="Wdate"
+						onclick="WdatePicker({dateFmt:'MM-dd'});" /></td>
+					<th>季检时间4</th>
+					<td><input name="examineSeasonDate4" class="Wdate"
+						onclick="WdatePicker({dateFmt:'MM-dd'});" /></td>
+				</tr>
+				<tr>
+					<th colspan="2">业务类型</th>
+					<td colspan="4">集卡 <select name="isjk" class="easyui-combobox"
+						style="width:50px"
+						data-options="valueField:'text',textField:'text',url:'/fleet-admin/codeLibrary/getCodeLibraryCombox.do?pId=272'">
+					</select> 厢车 <select name="isxc" class="easyui-combobox" style="width:50px"
+						data-options="valueField:'text',textField:'text',url:'/fleet-admin/codeLibrary/getCodeLibraryCombox.do?pId=272'">
+					</select> 散货 <select name="issh" class="easyui-combobox" style="width:50px"
+						data-options="valueField:'text',textField:'text',url:'/fleet-admin/codeLibrary/getCodeLibraryCombox.do?pId=272'">
+					</select> 冷藏 <select name="islc" class="easyui-combobox" style="width:50px"
+						data-options="valueField:'text',textField:'text',url:'/fleet-admin/codeLibrary/getCodeLibraryCombox.do?pId=272'">
+					</select> 危化品 <select name="iswhp" class="easyui-combobox"
+						style="width:50px"
+						data-options="valueField:'text',textField:'text',url:'/fleet-admin/codeLibrary/getCodeLibraryCombox.do?pId=272'">
+					</select></td>
+					<th>车辆归属</th>
+					<td><select name="vehicleBelong" class="easyui-combobox" style="width:150px" data-options="valueField:'text',textField:'text',url:'/fleet-admin/codeLibrary/getCodeLibraryCombox.do?pId=652'"></select></td>
+
+				</tr>
+				<tr>
+					<th colspan="2">强制保险</th>
+					<th>保额</th>
+					<td><input name="compulsoryInsurance"
+						class="easyui-validatebox" /></td>
+					<th>保险时间</th>
+					<td><input name="compulsoryInsuranceTime"
+						class="easyui-datebox" style="width: 156px;" /></td>
+					<th>保险公司</th>
+					<td><input name="compulsoryInsuranceCom"
+						class="easyui-validatebox" /></td>
+				</tr>
+
+				<tr>
+					<th colspan="2">商业保险</th>
+					<th>保额</th>
+					<td><input name="businessInsurance" class="easyui-validatebox" />
+					</td>
+					<th>保险时间</th>
+					<td><input name="businessInsuranceTime" class="easyui-datebox"
+						style="width: 156px;" /></td>
+					<th>保险公司</th>
+					<td><input name="businessInsuranceCom"
+						class="easyui-validatebox" /></td>
+				</tr>
+				<tr>
+					<th colspan="2">货运保险（承运人保险）</th>
+					<th>保额</th>
+					<td><input name="carrierInsurance" class="easyui-validatebox" />
+					</td>
+					<th>保险时间</th>
+					<td><input name="carrierInsuranceTime" class="easyui-datebox"
+						style="width: 156px;" /></td>
+					<th>保险公司</th>
+					<td><input name="carrierInsuranceCom"
+						class="easyui-validatebox" /></td>
+				</tr>
+
+			</table>
+		</form>
+	</div>
+	<div id="uploadFile" class="easyui-window" title="导入"
+		data-options="iconCls:'icon-table',draggable:true,minimizable:true,collapsible:false, closable:true,closed:true,shadow:true,modal:true"
+		style="width:300px;height:150px;">
+		<form id="form1" method="post"
+			action="/fleet-admin/commonImport/importExcel.do?type=VEHICLE"
+			enctype="multipart/form-data"
+			style="margin-left: 5px;margin-right: 5px;margin-top: 10px">
+			<fieldset>
+				<input type="file" name="clientFile" style="width:160px" />
+			</fieldset>
+			<div style="padding:5px 10px;text-align:center">
+				<input type="submit" value="导入" /> <input type="button"
+					onclick="rejectChooseExcel();" value="取消" />
+			</div>
+		</form>
+	</div>
+	<div id="driverDialog" title="司机分配" style="width:400px;height:250px">
+		<form id="driverForm" method="post">
+			<table class="TableForm" style="width:100%;align:center">
+				<input name="id" type="hidden" />
+				<input id="driverHidden" name="driver" type="hidden" />
+				<tr>
+					<th>车牌号</th>
+					<td><input name="vehicleNo" readonly="readonly" /></td>
+				</tr>
+				<tr>
+					<th>主驾司机</th>
+					<td><input id="driverFront" class="easyui-combobox"
+						style="width:156px"
+						data-options="valueField:'eCname',textField:'eCname',url:'/fleet-admin/driver/getDriverCombox.do',
+					    onSelect: function(rec){
+                            $('#driverTel1').val(rec.tel);    
+                    }" />
+						电话 <input id="driverTel1" name="driverTel"
+						class="easyui-validatebox" style="width:100px;" /></td>
+				</tr>
+				<tr>
+					<th>副驾司机</th>
+					<td><input name="deputyDriver" class="easyui-combobox"
+						style="width:156px"
+						data-options="valueField:'eCname',textField:'eCname',url:'/fleet-admin/driver/getDriverCombox.do',
+						onSelect: function(rec){
+                            $('#driverTel2').val(rec.tel);    
+                    }" />
+						电话 <input id="driverTel2" name="deputyDriverTel"
+						class="easyui-validatebox" style="width:100px;" /></td>
+				</tr>
+				<tr>
+					<th>代驾司机</th>
+					<td><input name="replaceDriver" class="easyui-combobox"
+						style="width:156px"
+						data-options="valueField:'eCname',textField:'eCname',url:'/fleet-admin/driver/getDriverCombox.do',
+						onSelect: function(rec){
+                            $('#driverTel3').val(rec.tel);    
+                    }" />
+						电话 <input id="driverTel3" name="replaceDriverTel"
+						class="easyui-validatebox" style="width:100px;" /></td>
+				</tr>
+				<tr>
+					<th>押运员</th>
+					<td><input name="supercargo" class="easyui-combobox"
+						style="width:156px"
+						data-options="valueField:'eCname',textField:'eCname',url:'/fleet-admin/driver/getDriverCombox.do'" />
+					</td>
+				</tr>
+			</table>
+		</form>
+	</div>
+	<div id="statusDialog" title="状态修改" style="width:400px;height:250px">
+		<form id="statusForm" method="post">
+			<table class="TableForm" style="width:100%;align:center">
+				<input name="id" type="hidden" />
+				<tr>
+					<th>车牌号</th>
+					<td><input name="vehicleNo" readonly="readonly" /></td>
+				</tr>
+				<tr>
+					<th>状态</th>
+					<td><select class="easyui-combobox" name="status"
+						style="width:150px;">
+							<option value="">--请选择--</option>
+							<option value="空车">空车</option>
+							<option value="装货中">装货中</option>
+							<option value="运输中">运输中</option>
+							<option value="卸货中">卸货中</option>
+							<option value="返程">返程</option>
+					</select></td>
+				</tr>
+			</table>
+		</form>
+	</div>
+
+	<div id="checkWindow"></div>
+
+	<script type="text/javascript" src="../../js/jquery.cookie.js"></script>
+	<script type="text/javascript"
+		src="../../js/webpage/vehicle-datagrid.js"></script>
+	<script type="text/javascript"
+		src="../../js/webpage/vehicle-operatePlan.js"></script>
+</body>
+</html>

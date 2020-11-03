@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>司机驾照年检</title>
+<script type="text/javascript" src="../../bootstrap.js"></script>
+</head>
+<body>
+	<script type="text/javascript" charset="utf-8">
+	var driverRemind_dg;
+	var editRow = undefined;//行编辑标志
+	$(function() {
+		driverRemind_dg = $('#driverRemind_dg').datagrid({
+		 queryParams:{
+                  	queryOption:'licenseExaminationDate',
+            }, 
+			url : '/fleet-admin/contact/listremain.do?type=司机',
+			title : '',
+			iconCls : '',
+			pagination : true,//进度条
+			pageSize : 20,//每页显示10条
+			pageList : [ 10, 20, 30, 40, 50 ],//选择每页显示条数
+			fit : true,
+			fitColumns : true,//设置false页面变窄时显示横向滚动条
+			striped:true,
+			nowrap : false,//表格内容自动折行
+			border : false,
+			idField : 'id',//翻页选择标记（便于多页删除）
+			sortName : 'id',
+			sortOrder : 'desc',//按递减排序
+			remoteSort: false,
+			toolbar : '#licenseExam_tb',
+			onLoadSuccess : operateDrlsReady(),
+			frozenColumns:[[{
+				title : '主键id',
+				field : 'id',
+				width : 100,
+				sortable:true,
+				checkbox:true,
+				//hidden:true,
+			}, {
+				title : '中文姓名',
+				field : 'cname',
+				width : 60,
+				sortable : true,
+			},  {
+				title : '司机类型',
+				field : 'drvierType',
+				width : 60,
+			},]],
+			columns : [ [  {
+				title : '档案号',
+				field : 'licenseNo',
+				width : 80,
+			}, {
+				title : '手机',
+				field : 'tel',
+				width : 100,
+			},{
+				title : '司机驾照年检时间',
+				field : 'licenseExaminationDate',
+				width : 100,
+				editor : {
+					type : 'datebox',
+				}
+			} ] ],
+
+		onAfterEdit : function() {
+					saveRemind();
+					driverRemind_dg.datagrid("acceptChanges");
+					driverRemind_dg.datagrid("unselectRow", editRow);
+					editRow = undefined;
+				},
+		onDblClickRow : function(rowIndex, rowData) {//双击编辑行
+					if (editRow != undefined) {
+						driverRemind_dg.datagrid('endEdit', editRow);
+					}
+					if (editRow == undefined) {
+					    editRow = rowIndex;
+						driverRemind_dg.datagrid('unselectAll');
+						driverRemind_dg.datagrid('selectRow',editRow);	
+						driverRemind_dg.datagrid('beginEdit', rowIndex);
+					}
+				}
+			});
+		});
+	</script>
+	<div id="licenseExam_tb">
+		<div>
+			<a id="export" href="#" class="easyui-linkbutton"
+				data-options="plain:true,iconCls:'icon-excel'">导出Excel</a> <a
+				href="#" class="easyui-menubutton"
+				data-options="menu:'#mm3' ,iconCls:'icon-weixin'">发送提醒</a> <a
+				href="#" class="easyui-linkbutton" onclick="editRemind();"
+				data-options="plain:true,iconCls:'icon-edit'">修改时间</a> <a href="#"
+				class="easyui-linkbutton" onclick="saveRemind();"
+				data-options="plain:true,iconCls:'icon-save'">保存</a> <a href="#"
+				class="easyui-linkbutton" onclick="rejectEdit();"
+				data-options="plain:true,iconCls:'icon-redo'">取消</a>
+		</div>
+		<div id="mm3" style="width:100px;">
+			<div id="sendLicenseExamWeixin" data-options="iconCls:'icon-weixin'">发送微信</div>
+			<div id="sendLicenseExamSms" data-options="iconCls:'icon-sms'">发送短息</div>
+		</div>
+	</div>
+	<div class="easyui-layout" fit="true" border="false")>
+		<div region="center" border="false">
+			<table id="driverRemind_dg"></table>
+		</div>
+	</div>
+	<!-- 微信发送窗口 -->
+	<div id="weixinDialog"
+		style="width:500;display: none;overflow: hidden;">
+		<form id="weixinForm" name="weixinForm" method="post">
+			<table>
+				<input name="employeeName" type="hidden" />
+				<tr>
+					<th>微信内容:</th>
+					<td><textarea name="content" id="wxContent"
+							class="easyui-validatebox" required="true"
+							style="width:700px;height:190px;" onkeydown="checkEnter(event)"
+							onblur="this.value=ignoreSpaces(this.value);"></textarea> <br />
+					<div>
+							<span class="badge">提示</span>：当前共选择<input id="smstips"
+								name="smstips" readonly="true" class="inputForm"
+								style="width:20px" />条记录
+						</div>
+					</td>
+				</tr>
+			</table>
+		</form>
+	</div>
+	<!-- 短信发送窗口 -->
+	<div id="smsDialog" style="width:500;display: none;overflow: hidden;">
+		<form id="smsForm" name="smsForm" method="post">
+			<table>
+				<input name="employeeName" type="hidden" />
+				<tr class="tr">
+					<th>用户名:</th>
+					<td><input name="username" type="text" value="zy87302728" />
+					</td>
+				</tr>
+				<tr class="tr">
+					<th>密码:</th>
+					<td><input name="Password" type="text"
+						value="1C1D28F7C44F322A142D1126A003A588" /></td>
+				</tr>
+				<tr>
+					<th>短信内容:</th>
+					<td><textarea name="Content" class="easyui-validatebox"
+							required="true" style="width:700px;height:190px;"
+							onkeydown="checkEnter(event)"
+							onblur="this.value=ignoreSpaces(this.value);"></textarea> <br />
+					<div>
+							<span class="badge">提示</span>：当前共选择<input id="smstips"
+								name="smstips" readonly="true" class="inputForm"
+								style="width:20px" />条记录
+						</div>
+					</td>
+				</tr>
+			</table>
+		</form>
+	</div>
+</body>
+</html>

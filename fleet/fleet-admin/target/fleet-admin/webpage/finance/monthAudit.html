@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>月账单审核</title>
+<script type="text/javascript" src="../../bootstrap.js"></script>
+</head>
+<body id="layoutDiv" class="easyui-layout" fit="true">
+<div id="westRegion" data-options="region:'west',title:'选择车辆/客户',iconCls:'icon-lorry',split:false,border:false,collapsible:true,
+onBeforeCollapse:onBeforeCollapseFun,
+onExpand:onExpandFun"
+style="width: 195px;">
+    <div id="leftpanel" class="easyui-panel" data-options="fit:true,border:false,">
+        <div style="margin:2px 8px;">
+                <input class="easyui-searchbox" data-options="prompt:'输入往来户查询',searcher:doSearch"
+                style="width:170px" />
+        </div>
+        <div style="margin:2px 8px;">
+            <div id="loading_progressbar" class="easyui-progressbar" data-options="value:50,text:'加载中（已完成{value}%）' "
+            style="width:170px;">
+            </div>
+        </div>
+        <table id="vehicleTree">
+        </table>
+    </div>
+</div>
+<div id="centerRegion" data-options="region:'center',border:true">
+    <div id="auditingPanel" class="easyui-panel" data-options="border:false" >
+        <table id="auditing_dg">
+        </table>
+    </div>
+    
+    <div id="accountPanel" class="easyui-panel" data-options="border:false">
+    </div>
+    
+    <div id="auditedPanel" class="easyui-panel" data-options="border:false" >
+        <table id="audited_dg">
+        </table>
+    </div>
+    </div>
+<div id="subitemWin" class="easyui-window" title="分项账单" 
+data-options="iconCls:'icon-money',closed:true,collapsible:false" style="width:800px;height:300px" >
+    <table id="subitem_dg">
+	</table>
+</div>
+<script type="text/javascript" src="../../js/webpage/monthAudit.js"></script>
+</body>
+</html>

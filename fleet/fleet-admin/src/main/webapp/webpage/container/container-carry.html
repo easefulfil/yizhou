@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>带/回货信息</title>
+<script type="text/javascript" src="../../bootstrap.js"></script>
+	<script type="text/javascript" src="../../js/jquery.jdirk.js"></script>
+	<script type="text/javascript" src="../../js/jquery.cookie.js"></script>
+</head>
+<body>
+	<script type="text/javascript" src="../../js/webpage/containerCarry-util.js" charset="utf-8"></script>
+	<script type="text/javascript" src="../../js/webpage/containerCarry-datagrid.js"></script>
+	<script type="text/javascript" src="../../js/webpage/container-common.js" charset="utf-8"></script>
+	<script type="text/javascript" src="../../js/business-util.js"></script>
+	<script type="text/javascript" src="../../js/tagshowUtils.js"></script>
+	
+	<div class="easyui-layout" data-options="fit:true,border:false">
+		<div data-options="region:'north',border:false,title:'查询',iconCls:'icon-search'"
+			style="height:92px;overflow:hidden;">
+			<form id="containerSearchForm2">
+				<input type="hidden" id="queryOption2" name="queryOption" />
+				<input type="hidden" id="timeQueryOption2" name="timeQueryOption" />
+				<table class="datagrid-toolbar" style="width:100%;height:100%;">
+<!-- 					<tr>
+						<th>查询内容： <input type="text" id="queryText2" name="queryText"
+							size="56" maxlength="30" placeholder="输入车队名称/客户名称,选择相应按钮查询" />&nbsp;
+							<a name="queryByFleetName" href="javascript:void(0);"
+							class="easyui-linkbutton" onclick="goQuery2('fleetName')">按车队查询</a>
+							<a name="queryByClerkName" href="javascript:void(0);"
+							class="easyui-linkbutton" onclick="goQuery2('clientName')">按客户查询</a>
+							<a name="queryByVehicleNo" href="javascript:void(0);"
+							class="easyui-linkbutton" onclick="goQuery2('vehicleNo')">按车牌号查询</a>
+							<a name="queryByEndAddr" href="javascript:void(0);"
+							class="easyui-linkbutton" onclick="goQuery2('endAddr')">按目的地查询</a>
+							<a
+							name="queryBySelfCode" href="javascript:void(0);"
+							class="easyui-linkbutton" onclick="goQuery2('selfCode')">按自编号查询</a>
+							车牌号：<select id="vehicleNoCombo2" class="easyui-combobox" style="width:100px;" data-options="valueField:'id',
+							textField:'vehicleNo',
+							url:'/fleet-admin/vehicle/list.do?business=container',
+							loadFilter:function(data){return data.rows},
+							onSelect:function(record){
+								$('#queryText2').val(record.vehicleNo);
+								goQuery2('vehicleNo');
+							}"></select>
+						</th>
+					</tr> -->
+<!-- 					<tr>
+						<th>发运时间： <input id="carryTime" name="startTime"
+							editable="false" /> 默认当天时间，选中其他日期以后直接触发筛选 时间段： <input
+							id="timeStart2" name="timeStart" class="easyui-datebox"
+							editable="false" /> -- <input id="timeEnd2" name="timeEnd"
+							class="easyui-datebox" editable="false" /> <a
+							href="javascript:void(0);" class="easyui-linkbutton"
+							iconCls="icon-search" plain="false"
+							onclick="goSelectTime2(queryOption);">查询</a> <a
+							href="javascript:void(0);" class="easyui-linkbutton"
+							iconCls="icon-undo" plain="false" onclick="goClear2();">取消查询</a>
+						</th>
+					</tr> -->
+					
+					<tr>
+						<th style="width:4%">时间选择</th> <td style="width:15%">发运时间：<input id="carryTime" name="startTime" editable="false" /></td>
+						 <td style="width:30%"><span style="letter-spacing:3px">时间段：</span><input id="timeStart2" name="timeStart" class="easyui-datebox"
+							editable="false" /> -- <input id="timeEnd2" name="timeEnd"
+							class="easyui-datebox" editable="false" /></td>
+							<td style="width:15%"><a href="javascript:void(0);" class="easyui-linkbutton"
+							iconCls="icon-search" plain="false"
+							onclick="goQuery2(queryOption);"><span style="letter-spacing:7px;">查 询</span></a></td>
+							
+					</tr>
+					<tr>
+						<th style="width:4%">明细查询</th>
+						<td style="width:15%"><span style="letter-spacing:3px">车牌号：</span><select id="vehicleNoCombo2" class="easyui-combobox" style="width:150px;" data-options="valueField:'id',
+							textField:'vehicleNo',
+							url:'/fleet-admin/vehicle/list.do?business=container',
+							loadFilter:function(data){return data.rows},
+							filter:filterPinYin,
+							onSelect:function(record){
+								$('#queryText2').val(record.vehicleNo);
+								if(document.getElementById('vehicleNoRadio2').checked===false)
+									$($('#vehicleNoRadio2').eq(0)).prop('checked',true);
+								goQuery2('vehicleNo');
+								$(this).combobox('setValue','');
+							}"></select></td>
+							<td style="width:30%">其他查询： <input type="text" id="queryText2" name="queryText"
+							size="20" maxlength="30" class="flatbutton"
+							placeholder="输入后选择相应按钮查询" />&nbsp; 
+							<label><input type="radio" name="queryRadio2"
+								value="fleetName" onclick="goQuery2('fleetName')" />车队</label>
+							<label><input type="radio" name="queryRadio2"
+								value="clientName" onclick="goQuery2('clientName')" />客户</label>
+							<label><input id="vehicleNoRadio2" type="radio" name="queryRadio2"
+								value="vehicleNo" onclick="goQuery2('vehicleNo')" />车牌号</label>
+							<label><input type="radio" name="queryRadio2"
+								value="selfCode" onclick="goQuery2('selfCode')" />自编号</label>
+							<label><input type="radio" name="queryRadio2"
+								value="endAddr" onclick="goQuery2('endAddr')" />目的地</label>
+							</td>
+							<td style="width:15%"><a
+							href="javascript:void(0);" class="easyui-linkbutton"
+							iconCls="icon-undo" plain="false" onclick="goClear2();">取消查询</a></td>
+					</tr>
+				</table>
+			</form>
+		</div>
+		<div data-options="region:'center',border:false" title="">
+			<table id="containerCarry_dg"></table>
+		</div>
+	</div>
+	<div id="containerCarry_tb">
+		<div>
+			<a id="RESOURCE_931020030" href="#" class="easyui-linkbutton"
+				iconCls="icon-add" plain="true"
+				onclick="insert(containerCarry_dg,'containerCarry')">录入</a> <a
+				id="RESOURCE_931020060" href="#" class="easyui-linkbutton"
+				iconCls="icon-drivego" plain="true" onclick="imports(containerCarry_dg)">导入</a> <a
+				id="RESOURCE_931020090" href="#" class="easyui-linkbutton"
+				iconCls="icon-remove" plain="true"
+				onclick="removes(containerCarry_dg)">删除</a> <a
+				id="RESOURCE_931020120" href="#" class="easyui-linkbutton"
+				iconCls="icon-edit" plain="true" onclick="edit(containerCarry_dg);">修改</a>
+			<a id="RESOURCE_931020150" href="#" class="easyui-linkbutton"
+				iconCls="icon-save" plain="true" onclick="save(containerCarry_dg)">保存</a>
+			<a id="RESOURCE_931020180" href="#" class="easyui-linkbutton"
+				iconCls="icon-ok" plain="true"
+				onclick="checkBill(containerCarry_dg)">审核</a> <a
+				id="RESOURCE_931020210" href="#" class="easyui-linkbutton"
+				iconCls="icon-redo" plain="true" onclick="redo(containerCarry_dg)">取消编辑</a>
+			<a id="RESOURCE_931020240" href="#" class="easyui-menubutton"
+				data-options="menu:'#mm1' ,iconCls:'icon-excel'">导出Excel</a> <a
+				id="RESOURCE_931020270" href="#" class="easyui-menubutton"
+				data-options="menu:'#mm2' ,iconCls:'icon-mail'">发送邮件</a> <a
+				id="RESOURCE_931020300" href="#" class="easyui-menubutton"
+				data-options="menu:'#mm3' ,iconCls:'icon-weixin'">收发短信</a>
+			<!-- <a class="easyui-linkbutton"  plain="true">运单状态</a> -->
+			<a id="RESOURCE_931020330" href="#" class="easyui-linkbutton"
+				plain="true" onclick="popcalender('containerCarry');">审核检查</a> <a
+				id="RESOURCE_931020360" href="#" class="easyui-linkbutton"
+				plain="true" onclick="containerLog('containerCarry')">单证追踪</a>
+			<a id="RESOURCE_931020390" href="#" class="easyui-linkbutton" iconCls="icon-sum" 
+				plain="true" onclick="autoOperate();">自动计算</a>
+		</div>
+		<div id="mm1" style="width:100px;">
+			<div id="costExcel">费用Excel</div>
+			<div id="docExcel">出车信息Excel</div>
+		</div>
+		<div id="mm2" style="width:100px;">
+			<div id="costEmail">费用邮件</div>
+			<div id="docEmail">出车信息邮件</div>
+			<div id="otherEmail">其他邮件</div>
+		</div>
+		<div id="mm3" style="width:150px;">
+			<div id="sendWeixin" data-options="iconCls:'icon-weixin'">发送司机微信</div>
+			<div id="docSms" data-options="iconCls:'icon-sms'">发送司机短息</div>
+			<div id="sendWeixinSms" data-options="iconCls:'icon-weixin'">发客户微信、短信</div>
+			<div id="viewSms">查看回复短信</div>
+			<div id="historySms">查询历史短信</div>
+		</div>
+	</div>
+	<div id="cf" class="easyui-window" title="带/回货费用登记"
+		data-options="iconCls:'icon-money',border :false, draggable:true,minimizable:true,collapsible:false, closable:true,closed:true,modal:true,shadow:true,"
+		style="width:830px;height:280px;"></div>
+
+	<div id="loading"
+		style="position: absolute; z-index: 20; top: 0px; left: 0px; width: 100%; height: 100%; background: #fff; text-align: center; padding-top: 20%;"></div>
+	<script>
+		function show() {
+			$("#loading").fadeOut("normal", function() {
+				$(this).remove();
+			});
+		}
+		var delayTime;
+		$.parser.onComplete = function() {
+			if (delayTime)
+				clearTimeout(delayTime);
+			delayTime = setTimeout(show, 250);
+		};
+	</script>
+</body>
+</html>

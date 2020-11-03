@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
+    PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-config.dtd">
+
+<configuration>
+
+	<environments default="development">
+		<environment id="development">
+			<transactionManager type="JDBC" />
+			<dataSource type="POOLED">
+				<property name="driver" value="oracle.jdbc.driver.OracleDriver" />
+				<property name="url" value="jdbc:oracle:thin:@101.227.242.229:1521:fleet" />
+				<property name="username" value="cd" />
+				<property name="password" value="cd" />
+			</dataSource>
+		</environment>
+	</environments>
+
+	<mappers>
+<!-- 		<mapper resource="com/mz3co/sysadmin/dao/SysAuthenticationInfoMapper.xml" />
+		<mapper resource="com/mz3co/sysadmin/dao/SysOrganizationStructureMapper.xml" />
+		<mapper resource="com/mz3co/sysadmin/dao/SysResourcesMapper.xml" />
+		<mapper resource="com/mz3co/sysadmin/dao/SysRolesMapper.xml" />
+		<mapper resource="com/mz3co/sysadmin/dao/SysRolesResourcesMapper.xml" />
+		<mapper resource="com/mz3co/sysadmin/dao/SysUsersExMapper.xml" />
+		<mapper resource="com/mz3co/sysadmin/dao/SysUsersMapper.xml" />
+		<mapper resource="com/mz3co/sysadmin/dao/SysUsersRolesMapper.xml" /> -->
+		
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/EmployeeMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/DepartmentMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/SmenuMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/CdresourcesMapper.xml" />
+		<mapper
+			resource="com/mz3co/fleet/dataaccess/mapping/CdroleCdresourcesMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/CdroleMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/CodeLibraryMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/ClientMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/CdempCdroleMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/LogsMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/ContainerMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/CostsMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/ContainerFormalMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/CostsFormalMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/DriverMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/VehicleMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/ContainerCarryMapper.xml" />
+		<!-- <mapper resource="com/mz3co/fleet/dataaccess/mapping/TrackingMapper.xml"/> -->
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/SmsSendMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/SmsReceiveMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/TrackingLogMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/VendorRepfactoryMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/StockMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/AccessoryMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/AccessoryOtherMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/RepairAccessoryMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/RepairMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/VanMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/VanCostsMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/VanTaskMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/MileageMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/MileagePriceMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/ExcelTemplateMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/MonthAccountMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/ContactMapper.xml" />
+        <mapper resource="com/mz3co/fleet/dataaccess/mapping/VanFormalMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/DanVehicleMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/DanVehicleFormalMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/BulkVehicleMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/BulkVehicleFormalMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/FrozenVehicleMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/FrozenVehicleFormalMapper.xml" />
+		<!-- for mapper ex -->
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/EmployeeMapperEx.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/MonthAccountMapperEx.xml" />
+		<!-- for weixin -->
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/CustomContainerMapper.xml" />
+		<mapper resource="com/mz3co/fleet/dataaccess/mapping/WinxinAccountMapper.xml" />
+	</mappers>
+
+</configuration>

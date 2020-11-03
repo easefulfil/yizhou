@@ -1,0 +1,382 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.fleet.dataaccess.dao.MonthAccountMapper" >
+  <resultMap id="BaseResultMap" type="com.mz3co.fleet.dataaccess.model.MonthAccount" >
+    <id column="ID" property="id" jdbcType="DECIMAL" />
+    <result column="INVOICE_NO" property="invoiceNo" jdbcType="VARCHAR" />
+    <result column="CONTACT_ID" property="contactId" jdbcType="DECIMAL" />
+    <result column="CONTACT_NAME" property="contactName" jdbcType="VARCHAR" />
+    <result column="CONTACT_TYPE" property="contactType" jdbcType="VARCHAR" />
+    <result column="IN_TOTAL" property="inTotal" jdbcType="DECIMAL" />
+    <result column="OUT_TOTAL" property="outTotal" jdbcType="DECIMAL" />
+    <result column="CHECK_FLAG" property="checkFlag" jdbcType="DECIMAL" />
+    <result column="BUSINESS_TYPE" property="businessType" jdbcType="VARCHAR" />
+    <result column="REMARK" property="remark" jdbcType="VARCHAR" />
+    <result column="CHARGE_PERSON" property="chargePerson" jdbcType="VARCHAR" />
+    <result column="CHECK_DATE" property="checkDate" jdbcType="VARCHAR" />
+    <result column="CREATE_DATE" property="createDate" jdbcType="VARCHAR" />
+    <result column="UPDATE_DATE" property="updateDate" jdbcType="VARCHAR" />
+    <result column="DEL_STATUS" property="delStatus" jdbcType="DECIMAL" />
+  </resultMap>
+  <sql id="Example_Where_Clause" >
+    <where >
+      <foreach collection="oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause" >
+    <where >
+      <foreach collection="example.oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List" >
+    ID, INVOICE_NO, CONTACT_ID, CONTACT_NAME, CONTACT_TYPE, IN_TOTAL, OUT_TOTAL, CHECK_FLAG, 
+    BUSINESS_TYPE, REMARK, CHARGE_PERSON, CHECK_DATE, CREATE_DATE, UPDATE_DATE, DEL_STATUS
+  </sql>
+  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.mz3co.fleet.dataaccess.model.MonthAccountExample" >
+    <include refid="OracleDialectPrefix" />
+    select
+    <if test="distinct" >
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from MONTH_ACCOUNT
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null" >
+      order by ${orderByClause}
+    </if>
+    <include refid="OracleDialectSuffix" />
+  </select>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Long" >
+    select 
+    <include refid="Base_Column_List" />
+    from MONTH_ACCOUNT
+    where ID = #{id,jdbcType=DECIMAL}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long" >
+    delete from MONTH_ACCOUNT
+    where ID = #{id,jdbcType=DECIMAL}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.mz3co.fleet.dataaccess.model.MonthAccountExample" >
+    delete from MONTH_ACCOUNT
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.mz3co.fleet.dataaccess.model.MonthAccount" >
+    insert into MONTH_ACCOUNT (ID, INVOICE_NO, CONTACT_ID, 
+      CONTACT_NAME, CONTACT_TYPE, IN_TOTAL, 
+      OUT_TOTAL, CHECK_FLAG, BUSINESS_TYPE, 
+      REMARK, CHARGE_PERSON, CHECK_DATE, 
+      CREATE_DATE, UPDATE_DATE, DEL_STATUS
+      )
+    values (#{id,jdbcType=DECIMAL}, #{invoiceNo,jdbcType=VARCHAR}, #{contactId,jdbcType=DECIMAL}, 
+      #{contactName,jdbcType=VARCHAR}, #{contactType,jdbcType=VARCHAR}, #{inTotal,jdbcType=DECIMAL}, 
+      #{outTotal,jdbcType=DECIMAL}, #{checkFlag,jdbcType=DECIMAL}, #{businessType,jdbcType=VARCHAR}, 
+      #{remark,jdbcType=VARCHAR}, #{chargePerson,jdbcType=VARCHAR}, #{checkDate,jdbcType=VARCHAR}, 
+      #{createDate,jdbcType=VARCHAR}, #{updateDate,jdbcType=VARCHAR}, #{delStatus,jdbcType=DECIMAL}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.mz3co.fleet.dataaccess.model.MonthAccount" >
+    insert into MONTH_ACCOUNT
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        ID,
+      </if>
+      <if test="invoiceNo != null" >
+        INVOICE_NO,
+      </if>
+      <if test="contactId != null" >
+        CONTACT_ID,
+      </if>
+      <if test="contactName != null" >
+        CONTACT_NAME,
+      </if>
+      <if test="contactType != null" >
+        CONTACT_TYPE,
+      </if>
+      <if test="inTotal != null" >
+        IN_TOTAL,
+      </if>
+      <if test="outTotal != null" >
+        OUT_TOTAL,
+      </if>
+      <if test="checkFlag != null" >
+        CHECK_FLAG,
+      </if>
+      <if test="businessType != null" >
+        BUSINESS_TYPE,
+      </if>
+      <if test="remark != null" >
+        REMARK,
+      </if>
+      <if test="chargePerson != null" >
+        CHARGE_PERSON,
+      </if>
+      <if test="checkDate != null" >
+        CHECK_DATE,
+      </if>
+      <if test="createDate != null" >
+        CREATE_DATE,
+      </if>
+      <if test="updateDate != null" >
+        UPDATE_DATE,
+      </if>
+      <if test="delStatus != null" >
+        DEL_STATUS,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        #{id,jdbcType=DECIMAL},
+      </if>
+      <if test="invoiceNo != null" >
+        #{invoiceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="contactId != null" >
+        #{contactId,jdbcType=DECIMAL},
+      </if>
+      <if test="contactName != null" >
+        #{contactName,jdbcType=VARCHAR},
+      </if>
+      <if test="contactType != null" >
+        #{contactType,jdbcType=VARCHAR},
+      </if>
+      <if test="inTotal != null" >
+        #{inTotal,jdbcType=DECIMAL},
+      </if>
+      <if test="outTotal != null" >
+        #{outTotal,jdbcType=DECIMAL},
+      </if>
+      <if test="checkFlag != null" >
+        #{checkFlag,jdbcType=DECIMAL},
+      </if>
+      <if test="businessType != null" >
+        #{businessType,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null" >
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="chargePerson != null" >
+        #{chargePerson,jdbcType=VARCHAR},
+      </if>
+      <if test="checkDate != null" >
+        #{checkDate,jdbcType=VARCHAR},
+      </if>
+      <if test="createDate != null" >
+        #{createDate,jdbcType=VARCHAR},
+      </if>
+      <if test="updateDate != null" >
+        #{updateDate,jdbcType=VARCHAR},
+      </if>
+      <if test="delStatus != null" >
+        #{delStatus,jdbcType=DECIMAL},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.mz3co.fleet.dataaccess.model.MonthAccountExample" resultType="java.lang.Integer" >
+    select count(*) from MONTH_ACCOUNT
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map" >
+    update MONTH_ACCOUNT
+    <set >
+      <if test="record.id != null" >
+        ID = #{record.id,jdbcType=DECIMAL},
+      </if>
+      <if test="record.invoiceNo != null" >
+        INVOICE_NO = #{record.invoiceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="record.contactId != null" >
+        CONTACT_ID = #{record.contactId,jdbcType=DECIMAL},
+      </if>
+      <if test="record.contactName != null" >
+        CONTACT_NAME = #{record.contactName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.contactType != null" >
+        CONTACT_TYPE = #{record.contactType,jdbcType=VARCHAR},
+      </if>
+      <if test="record.inTotal != null" >
+        IN_TOTAL = #{record.inTotal,jdbcType=DECIMAL},
+      </if>
+      <if test="record.outTotal != null" >
+        OUT_TOTAL = #{record.outTotal,jdbcType=DECIMAL},
+      </if>
+      <if test="record.checkFlag != null" >
+        CHECK_FLAG = #{record.checkFlag,jdbcType=DECIMAL},
+      </if>
+      <if test="record.businessType != null" >
+        BUSINESS_TYPE = #{record.businessType,jdbcType=VARCHAR},
+      </if>
+      <if test="record.remark != null" >
+        REMARK = #{record.remark,jdbcType=VARCHAR},
+      </if>
+      <if test="record.chargePerson != null" >
+        CHARGE_PERSON = #{record.chargePerson,jdbcType=VARCHAR},
+      </if>
+      <if test="record.checkDate != null" >
+        CHECK_DATE = #{record.checkDate,jdbcType=VARCHAR},
+      </if>
+      <if test="record.createDate != null" >
+        CREATE_DATE = #{record.createDate,jdbcType=VARCHAR},
+      </if>
+      <if test="record.updateDate != null" >
+        UPDATE_DATE = #{record.updateDate,jdbcType=VARCHAR},
+      </if>
+      <if test="record.delStatus != null" >
+        DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL},
+      </if>
+    </set>
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map" >
+    update MONTH_ACCOUNT
+    set ID = #{record.id,jdbcType=DECIMAL},
+      INVOICE_NO = #{record.invoiceNo,jdbcType=VARCHAR},
+      CONTACT_ID = #{record.contactId,jdbcType=DECIMAL},
+      CONTACT_NAME = #{record.contactName,jdbcType=VARCHAR},
+      CONTACT_TYPE = #{record.contactType,jdbcType=VARCHAR},
+      IN_TOTAL = #{record.inTotal,jdbcType=DECIMAL},
+      OUT_TOTAL = #{record.outTotal,jdbcType=DECIMAL},
+      CHECK_FLAG = #{record.checkFlag,jdbcType=DECIMAL},
+      BUSINESS_TYPE = #{record.businessType,jdbcType=VARCHAR},
+      REMARK = #{record.remark,jdbcType=VARCHAR},
+      CHARGE_PERSON = #{record.chargePerson,jdbcType=VARCHAR},
+      CHECK_DATE = #{record.checkDate,jdbcType=VARCHAR},
+      CREATE_DATE = #{record.createDate,jdbcType=VARCHAR},
+      UPDATE_DATE = #{record.updateDate,jdbcType=VARCHAR},
+      DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL}
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.mz3co.fleet.dataaccess.model.MonthAccount" >
+    update MONTH_ACCOUNT
+    <set >
+      <if test="invoiceNo != null" >
+        INVOICE_NO = #{invoiceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="contactId != null" >
+        CONTACT_ID = #{contactId,jdbcType=DECIMAL},
+      </if>
+      <if test="contactName != null" >
+        CONTACT_NAME = #{contactName,jdbcType=VARCHAR},
+      </if>
+      <if test="contactType != null" >
+        CONTACT_TYPE = #{contactType,jdbcType=VARCHAR},
+      </if>
+      <if test="inTotal != null" >
+        IN_TOTAL = #{inTotal,jdbcType=DECIMAL},
+      </if>
+      <if test="outTotal != null" >
+        OUT_TOTAL = #{outTotal,jdbcType=DECIMAL},
+      </if>
+      <if test="checkFlag != null" >
+        CHECK_FLAG = #{checkFlag,jdbcType=DECIMAL},
+      </if>
+      <if test="businessType != null" >
+        BUSINESS_TYPE = #{businessType,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null" >
+        REMARK = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="chargePerson != null" >
+        CHARGE_PERSON = #{chargePerson,jdbcType=VARCHAR},
+      </if>
+      <if test="checkDate != null" >
+        CHECK_DATE = #{checkDate,jdbcType=VARCHAR},
+      </if>
+      <if test="createDate != null" >
+        CREATE_DATE = #{createDate,jdbcType=VARCHAR},
+      </if>
+      <if test="updateDate != null" >
+        UPDATE_DATE = #{updateDate,jdbcType=VARCHAR},
+      </if>
+      <if test="delStatus != null" >
+        DEL_STATUS = #{delStatus,jdbcType=DECIMAL},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=DECIMAL}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.mz3co.fleet.dataaccess.model.MonthAccount" >
+    update MONTH_ACCOUNT
+    set INVOICE_NO = #{invoiceNo,jdbcType=VARCHAR},
+      CONTACT_ID = #{contactId,jdbcType=DECIMAL},
+      CONTACT_NAME = #{contactName,jdbcType=VARCHAR},
+      CONTACT_TYPE = #{contactType,jdbcType=VARCHAR},
+      IN_TOTAL = #{inTotal,jdbcType=DECIMAL},
+      OUT_TOTAL = #{outTotal,jdbcType=DECIMAL},
+      CHECK_FLAG = #{checkFlag,jdbcType=DECIMAL},
+      BUSINESS_TYPE = #{businessType,jdbcType=VARCHAR},
+      REMARK = #{remark,jdbcType=VARCHAR},
+      CHARGE_PERSON = #{chargePerson,jdbcType=VARCHAR},
+      CHECK_DATE = #{checkDate,jdbcType=VARCHAR},
+      CREATE_DATE = #{createDate,jdbcType=VARCHAR},
+      UPDATE_DATE = #{updateDate,jdbcType=VARCHAR},
+      DEL_STATUS = #{delStatus,jdbcType=DECIMAL}
+    where ID = #{id,jdbcType=DECIMAL}
+  </update>
+  <sql id="OracleDialectPrefix" >
+    <if test="page != null" >
+      select * from ( select row_.*, rownum rownum_ from ( 
+    </if>
+  </sql>
+  <sql id="OracleDialectSuffix" >
+    <if test="page != null" >
+      <![CDATA[ ) row_  where rownum <= #{page.end} ) where rownum_ > #{page.begin}  ]]>
+    </if>
+  </sql>
+</mapper>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-module
+  type="WEB"
+  name="fleet-admin"
+  id="myeclipse.1405079480698"
+  context-root="/fleet-admin"
+  j2ee-spec="6.0"
+  archive="fleet-admin.war">
+  <attributes>
+    <attribute name="webrootdir" value="src/main/webapp" />
+  </attributes>
+</project-module>
+

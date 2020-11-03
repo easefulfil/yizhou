@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>查看最近回复短信</title>
+<script type="text/javascript" src="../../bootstrap.js"></script>
+</head>
+<body>
+	<script type="text/javascript">
+    var incomingNum = sy.getUrlParam("incomingNum");
+    var historySms_dg;
+    $(function () {
+        historySms_dg = $("#historySms_dg").datagrid({
+            title: '',
+            width: 1200,
+            height: 400,
+            fit:true,
+            border:false,
+            fitColumns : true,
+            nowrap: false,
+            method: "get",
+            //url: "/fleet-webservice/v1/Message/listTimeMessage.do",
+            url: "/fleet-webservice/v1/Message/listTimeMessage.do?phone="+incomingNum,
+            idField: 'id',
+            remoteSort: false,
+            multiSort: true,
+            pagination: true,
+            rownumbers:true,
+            sortName : 'id',
+			sortOrder : 'desc',
+			singleSelect:true,
+            columns: [[
+                { field: 'id', hidden:true},
+                { field: 'receiveDay', title: '接收日期', width: 60, sortable: true},
+                { field: 'receiveTime', title: '接收时间', width: 60, sortable: true},
+                { field: 'incomingNum', title: '手机号', width: 60, sortable: true},
+                { field: 'receiveContent', title: '短信内容', width: 200, sortable: true},
+            ]],
+        });   
+    });
+</script>
+	<div class="easyui-layout" fit="true" border="false">
+		<div region="center" title="" border="false">
+			<table id="historySms_dg"></table>
+		</div>
+	</div>
+</body>
+</html>

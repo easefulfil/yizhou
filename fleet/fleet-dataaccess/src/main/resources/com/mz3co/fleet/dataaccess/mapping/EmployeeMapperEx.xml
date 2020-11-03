@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.fleet.dataaccess.dao.EmployeeMapperEx">
+	<resultMap id="BaseResultMap" type="com.mz3co.fleet.dataaccess.model.Employee">
+		<id column="E_ID" property="eId" jdbcType="DECIMAL" />
+		<result column="E_CODE" property="eCode" jdbcType="VARCHAR" />
+		<result column="E_ENAME" property="eEname" jdbcType="VARCHAR" />
+		<result column="E_CNAME" property="eCname" jdbcType="VARCHAR" />
+		<result column="DPT_CODE" property="dptCode" jdbcType="VARCHAR" />
+		<result column="IDCARD" property="idcard" jdbcType="VARCHAR" />
+		<result column="TEL" property="tel" jdbcType="VARCHAR" />
+		<result column="EMAIL" property="email" jdbcType="VARCHAR" />
+		<result column="JOIN_DATE" property="joinDate" jdbcType="DATE" />
+		<result column="EMPLOYEE_TYPE" property="employeeType"
+			jdbcType="VARCHAR" />
+		<result column="LICENSE_NO" property="licenseNo" jdbcType="VARCHAR" />
+		<result column="LICENSE_TYPE" property="licenseType" jdbcType="VARCHAR" />
+		<result column="LICENSE_DATE" property="licenseDate" jdbcType="DATE" />
+		<result column="AREA_NAME" property="areaName" jdbcType="VARCHAR" />
+		<result column="USER_NAME" property="userName" jdbcType="VARCHAR" />
+		<result column="PASSWORD" property="password" jdbcType="VARCHAR" />
+		<result column="DEL_STATUS" property="delStatus" jdbcType="DECIMAL" />
+		<result column="EDIT_TIME" property="editTime" jdbcType="DATE" />
+		<result column="ROLE_ID" property="roleId" jdbcType="DECIMAL" />
+	</resultMap>
+	<insert id="insertSelectiveAndGetId" parameterType="com.mz3co.fleet.dataaccess.model.Employee">
+		insert into EMPLOYEE
+		<trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="eId != null">
+				E_ID,
+			</if>
+			<if test="eCode != null">
+				E_CODE,
+			</if>
+			<if test="eEname != null">
+				E_ENAME,
+			</if>
+			<if test="eCname != null">
+				E_CNAME,
+			</if>
+			<if test="dptCode != null">
+				DPT_CODE,
+			</if>
+			<if test="idcard != null">
+				IDCARD,
+			</if>
+			<if test="tel != null">
+				TEL,
+			</if>
+			<if test="email != null">
+				EMAIL,
+			</if>
+			<if test="joinDate != null">
+				JOIN_DATE,
+			</if>
+			<if test="employeeType != null">
+				EMPLOYEE_TYPE,
+			</if>
+			<if test="licenseNo != null">
+				LICENSE_NO,
+			</if>
+			<if test="licenseType != null">
+				LICENSE_TYPE,
+			</if>
+			<if test="licenseDate != null">
+				LICENSE_DATE,
+			</if>
+			<if test="areaName != null">
+				AREA_NAME,
+			</if>
+			<if test="userName != null">
+				USER_NAME,
+			</if>
+			<if test="password != null">
+				PASSWORD,
+			</if>
+			<if test="delStatus != null">
+				DEL_STATUS,
+			</if>
+			<if test="editTime != null">
+				EDIT_TIME,
+			</if>
+			<if test="roleId != null">
+				ROLE_ID,
+			</if>
+		</trim>
+		<trim prefix="values (" suffix=")" suffixOverrides=",">
+			<if test="eId != null">
+				#{eId,jdbcType=DECIMAL},
+			</if>
+			<if test="eCode != null">
+				#{eCode,jdbcType=VARCHAR},
+			</if>
+			<if test="eEname != null">
+				#{eEname,jdbcType=VARCHAR},
+			</if>
+			<if test="eCname != null">
+				#{eCname,jdbcType=VARCHAR},
+			</if>
+			<if test="dptCode != null">
+				#{dptCode,jdbcType=VARCHAR},
+			</if>
+			<if test="idcard != null">
+				#{idcard,jdbcType=VARCHAR},
+			</if>
+			<if test="tel != null">
+				#{tel,jdbcType=VARCHAR},
+			</if>
+			<if test="email != null">
+				#{email,jdbcType=VARCHAR},
+			</if>
+			<if test="joinDate != null">
+				#{joinDate,jdbcType=DATE},
+			</if>
+			<if test="employeeType != null">
+				#{employeeType,jdbcType=VARCHAR},
+			</if>
+			<if test="licenseNo != null">
+				#{licenseNo,jdbcType=VARCHAR},
+			</if>
+			<if test="licenseType != null">
+				#{licenseType,jdbcType=VARCHAR},
+			</if>
+			<if test="licenseDate != null">
+				#{licenseDate,jdbcType=DATE},
+			</if>
+			<if test="areaName != null">
+				#{areaName,jdbcType=VARCHAR},
+			</if>
+			<if test="userName != null">
+				#{userName,jdbcType=VARCHAR},
+			</if>
+			<if test="password != null">
+				#{password,jdbcType=VARCHAR},
+			</if>
+			<if test="delStatus != null">
+				#{delStatus,jdbcType=DECIMAL},
+			</if>
+			<if test="editTime != null">
+				#{editTime,jdbcType=DATE},
+			</if>
+			<if test="roleId != null">
+				#{roleId,jdbcType=DECIMAL},
+			</if>
+		</trim>
+		<selectKey resultType="Long" order="AFTER" keyProperty="eId">
+			SELECT seq_employee.currval from dual
+		</selectKey>
+	</insert>
+</mapper>

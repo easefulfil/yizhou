@@ -1,0 +1,243 @@
+[
+    {
+        "id": "manage",
+        "index": 0,
+        "title": "调度总单",
+        "iconCls": "icon-lorry",
+        "items": [
+            {
+                "text": "集卡总单",
+                "iconCls": "icon-lorry",
+                "url": "webpage/container/container-all.html"
+                
+            },
+            {
+                "text": "厢车总单",
+                "iconCls": "icon-lorry",
+                "url": "webpage/van/van.html"
+            },
+            {
+                "text": "危化品总单",
+                "iconCls": "icon-lorry",
+                "url": "webpage/manage/container.html"
+            },
+            {
+                "text": "散货总单",
+                "iconCls": "icon-lorry",
+                "url": "webpage/manage/container.html"
+            },
+            {
+                "text": "冷藏车总单",
+                "iconCls": "icon-lorry",
+                "url": "webpage/manage/container.html"
+            }
+        ]
+    },
+    {
+        "id": "manage_formal",
+        "index": 1,
+        "title": "运单管理",
+        "iconCls": "icon-lorrygo",
+        "items": [
+            {
+                "text": "集卡运单",
+                "iconCls": "icon-lorrygo",
+                "url": "webpage/container/container-formal.html"
+                
+            },
+            {
+                "text": "厢车运单",
+                "iconCls": "icon-lorrygo",
+                "url": "webpage/manage/container-formal.html"
+            },
+            {
+                "text": "危化品运单",
+                "iconCls": "icon-lorrygo",
+                "url": "webpage/manage/container-formal.html"
+            },
+            {
+                "text": "散货运单",
+                "iconCls": "icon-lorrygo",
+                "url": "webpage/manage/container-formal.html"
+            },
+            {
+                "text": "冷藏车运单",
+                "iconCls": "icon-lorrygo",
+                "url": "webpage/manage/container-formal.html"
+            }
+        ]
+    },
+    {
+        "id": "vehicle",
+        "index": 2,
+        "title": "车辆管理",
+        "iconCls": "icon-lorry",
+        "items": [
+            {
+                "text": "车辆信息",
+                "iconCls": "icon-lorryadd",
+                "url": "webpage/vehicle/vehicle.html"
+                
+            },
+            {
+                "text": "配件管理",
+                "iconCls": "icon-config",
+                "url": "webpage/vehicle/accessory.html"
+            },
+            {
+                "text": "车辆维修",
+                "iconCls": "icon-wrench",
+                "url": "webpage/vehicle/repair.html"
+            },
+            {
+                "text": "车辆状态",
+                "iconCls": "icon-lorrylink",
+                "url": "webpage/status/statusfollow.html"
+            },
+            {
+                "text": "运力分布",
+                "iconCls": "icon-map",
+                "url": "webpage/status/show.html"
+            }
+        ]
+    },
+    {
+        "id": "electrolic_table",
+        "index": 3,
+        "title": "电子单证",
+        "iconCls": "icon-table",
+        "items": [
+            {
+                "text": "Excel模板定义",
+                "iconCls": "icon-standard-page-excel",
+                "url": "webpage/files/excelModel.html"
+            }
+             
+        ]
+    },
+    {
+        "id": "cost_manage",
+        "index": 4,
+        "title": "财务管理",
+        "iconCls": "icon-sum",
+        "items": [
+            {
+                "text": "费用录入",
+                "iconCls": "icon-money",
+                "url": "webpage/finance/feeInput.html"
+                
+            },
+            {
+                "text": "分项审核",
+                "iconCls": "icon-ok",
+                "url": "webpage/finance/subitemAudit.html"
+            },
+            {
+                "text": "月账单审核",
+                "iconCls": "icon-sum",
+                "url": "webpage/finance/monthAudit.html"
+            },
+            {
+                "text": "工资管理",
+                "iconCls": "icon-money",
+                "url": "webpage/cost/salaryCount.html"
+            }
+        ]
+    },
+    {
+        "id": "report",
+        "index": 5,
+        "title": "统计报表",
+        "iconCls": "icon-chart",
+        "items": [
+            {
+                "text": "员工报表",
+                "iconCls": "icon-chart",
+                "url": "webpage/report/emp_report.html"
+                
+            }
+        ]
+    },
+    {
+        "id": "information",
+        "index": 6,
+        "title": "基础资料",
+        "iconCls": "icon-foldertable",
+        "items": [
+            {
+                "text": "部门管理",
+                "iconCls": "icon-group",
+                "url": "webpage/department/department.html"
+                
+            },
+            {
+                "text": "员工管理",
+                "iconCls": "icon-useredit",
+                "url": "webpage/employee/employee.html"
+                
+            },
+            {
+                "text": "司机管理",
+                "iconCls": "icon-car",
+                "url": "webpage/driver/driver.html"
+                
+            },
+            {
+                "text": "客户管理",
+                "iconCls": "icon-usercomment",
+                "url": "webpage/client/client.html"
+                
+            },
+            {
+                "text": "维修厂/供应商管理",
+                "iconCls": "icon-wrench",
+                "url": "webpage/factory/factory.html"
+                
+            },
+            {
+                "text": "基础信息",
+                "iconCls": "icon-tablemultiple",
+                "url": "webpage/information/information.html"
+                
+            },
+            {
+                "text": "运输里程表",
+                "iconCls": "icon-map",
+                "url": "webpage/information/mileage.html"
+                
+            }
+        ]
+    },
+    {
+        "id": "information",
+        "index": 7,
+        "title": "系统设置",
+        "iconCls": "icon-box",
+        "items": [
+            {
+                "text": "角色管理",
+                "iconCls": "icon-groupkey",
+                "url": "webpage/role/role.html"
+                
+            },
+            {
+                "text": "资源管理",
+                "iconCls": "icon-archives",
+                "url": "webpage/role/resources.html"
+                
+            },
+            {
+                "text": "系统设置",
+                "iconCls": "icon-serveredit",
+                "url": "webpage/systemset/systemset.html"
+                
+            },
+            {
+                "text": "操作日志",
+                "iconCls": "icon-log",
+                "url": "webpage/log/log.html"
+                
+            }
+        ]
+    }
+]

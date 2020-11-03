@@ -1,0 +1,572 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.fleet.dataaccess.dao.DriverMapper" >
+  <resultMap id="BaseResultMap" type="com.mz3co.fleet.dataaccess.model.Driver" >
+    <id column="E_ID" property="eId" jdbcType="DECIMAL" />
+    <result column="E_CODE" property="eCode" jdbcType="VARCHAR" />
+    <result column="E_ENAME" property="eEname" jdbcType="VARCHAR" />
+    <result column="E_CNAME" property="eCname" jdbcType="VARCHAR" />
+    <result column="IDCARD" property="idcard" jdbcType="VARCHAR" />
+    <result column="TEL" property="tel" jdbcType="VARCHAR" />
+    <result column="EMAIL" property="email" jdbcType="VARCHAR" />
+    <result column="JOIN_DATE" property="joinDate" jdbcType="DATE" />
+    <result column="LICENSE_NO" property="licenseNo" jdbcType="VARCHAR" />
+    <result column="LICENSE_TYPE" property="licenseType" jdbcType="VARCHAR" />
+    <result column="LICENSE_DATE" property="licenseDate" jdbcType="VARCHAR" />
+    <result column="AREA_NAME" property="areaName" jdbcType="VARCHAR" />
+    <result column="USER_NAME" property="userName" jdbcType="VARCHAR" />
+    <result column="PASSWORD" property="password" jdbcType="VARCHAR" />
+    <result column="DEL_STATUS" property="delStatus" jdbcType="DECIMAL" />
+    <result column="EDIT_TIME" property="editTime" jdbcType="DATE" />
+    <result column="ROLE_ID" property="roleId" jdbcType="DECIMAL" />
+    <result column="WEIXIN_ID" property="weixinId" jdbcType="VARCHAR" />
+    <result column="BANDING_TIME" property="bandingTime" jdbcType="VARCHAR" />
+    <result column="TEL1" property="tel1" jdbcType="VARCHAR" />
+    <result column="DRIVER_ADDR" property="driverAddr" jdbcType="VARCHAR" />
+    <result column="LICENSE_NUM" property="licenseNum" jdbcType="VARCHAR" />
+    <result column="LICENSE_REG" property="licenseReg" jdbcType="VARCHAR" />
+    <result column="AREA_CODE" property="areaCode" jdbcType="VARCHAR" />
+    <result column="DRVIER_TYPE" property="drvierType" jdbcType="VARCHAR" />
+    <result column="LICENSE_EXAMINATION_DATE" property="licenseExaminationDate" jdbcType="DATE" />
+    <result column="QUALIFICATION_EXAMINATION_DATE" property="qualificationExaminationDate" jdbcType="DATE" />
+  </resultMap>
+  <sql id="Example_Where_Clause" >
+    <where >
+      <foreach collection="oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause" >
+    <where >
+      <foreach collection="example.oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List" >
+    E_ID, E_CODE, E_ENAME, E_CNAME, IDCARD, TEL, EMAIL, JOIN_DATE, LICENSE_NO, LICENSE_TYPE, 
+    LICENSE_DATE, AREA_NAME, USER_NAME, PASSWORD, DEL_STATUS, EDIT_TIME, ROLE_ID, WEIXIN_ID, 
+    BANDING_TIME, TEL1, DRIVER_ADDR, LICENSE_NUM, LICENSE_REG, AREA_CODE, DRVIER_TYPE, 
+    LICENSE_EXAMINATION_DATE, QUALIFICATION_EXAMINATION_DATE
+  </sql>
+  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.mz3co.fleet.dataaccess.model.DriverExample" >
+    <include refid="OracleDialectPrefix" />
+    select
+    <if test="distinct" >
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from DRIVER
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null" >
+      order by ${orderByClause}
+    </if>
+    <include refid="OracleDialectSuffix" />
+  </select>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Long" >
+    select 
+    <include refid="Base_Column_List" />
+    from DRIVER
+    where E_ID = #{eId,jdbcType=DECIMAL}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long" >
+    delete from DRIVER
+    where E_ID = #{eId,jdbcType=DECIMAL}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.mz3co.fleet.dataaccess.model.DriverExample" >
+    delete from DRIVER
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.mz3co.fleet.dataaccess.model.Driver" >
+    insert into DRIVER (E_ID, E_CODE, E_ENAME, 
+      E_CNAME, IDCARD, TEL, 
+      EMAIL, JOIN_DATE, LICENSE_NO, 
+      LICENSE_TYPE, LICENSE_DATE, AREA_NAME, 
+      USER_NAME, PASSWORD, DEL_STATUS, 
+      EDIT_TIME, ROLE_ID, WEIXIN_ID, 
+      BANDING_TIME, TEL1, DRIVER_ADDR, 
+      LICENSE_NUM, LICENSE_REG, AREA_CODE, 
+      DRVIER_TYPE, LICENSE_EXAMINATION_DATE, QUALIFICATION_EXAMINATION_DATE
+      )
+    values (#{eId,jdbcType=DECIMAL}, #{eCode,jdbcType=VARCHAR}, #{eEname,jdbcType=VARCHAR}, 
+      #{eCname,jdbcType=VARCHAR}, #{idcard,jdbcType=VARCHAR}, #{tel,jdbcType=VARCHAR}, 
+      #{email,jdbcType=VARCHAR}, #{joinDate,jdbcType=DATE}, #{licenseNo,jdbcType=VARCHAR}, 
+      #{licenseType,jdbcType=VARCHAR}, #{licenseDate,jdbcType=VARCHAR}, #{areaName,jdbcType=VARCHAR}, 
+      #{userName,jdbcType=VARCHAR}, #{password,jdbcType=VARCHAR}, #{delStatus,jdbcType=DECIMAL}, 
+      #{editTime,jdbcType=DATE}, #{roleId,jdbcType=DECIMAL}, #{weixinId,jdbcType=VARCHAR}, 
+      #{bandingTime,jdbcType=VARCHAR}, #{tel1,jdbcType=VARCHAR}, #{driverAddr,jdbcType=VARCHAR}, 
+      #{licenseNum,jdbcType=VARCHAR}, #{licenseReg,jdbcType=VARCHAR}, #{areaCode,jdbcType=VARCHAR}, 
+      #{drvierType,jdbcType=VARCHAR}, #{licenseExaminationDate,jdbcType=DATE}, #{qualificationExaminationDate,jdbcType=DATE}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.mz3co.fleet.dataaccess.model.Driver" >
+    insert into DRIVER
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="eId != null" >
+        E_ID,
+      </if>
+      <if test="eCode != null" >
+        E_CODE,
+      </if>
+      <if test="eEname != null" >
+        E_ENAME,
+      </if>
+      <if test="eCname != null" >
+        E_CNAME,
+      </if>
+      <if test="idcard != null" >
+        IDCARD,
+      </if>
+      <if test="tel != null" >
+        TEL,
+      </if>
+      <if test="email != null" >
+        EMAIL,
+      </if>
+      <if test="joinDate != null" >
+        JOIN_DATE,
+      </if>
+      <if test="licenseNo != null" >
+        LICENSE_NO,
+      </if>
+      <if test="licenseType != null" >
+        LICENSE_TYPE,
+      </if>
+      <if test="licenseDate != null" >
+        LICENSE_DATE,
+      </if>
+      <if test="areaName != null" >
+        AREA_NAME,
+      </if>
+      <if test="userName != null" >
+        USER_NAME,
+      </if>
+      <if test="password != null" >
+        PASSWORD,
+      </if>
+      <if test="delStatus != null" >
+        DEL_STATUS,
+      </if>
+      <if test="editTime != null" >
+        EDIT_TIME,
+      </if>
+      <if test="roleId != null" >
+        ROLE_ID,
+      </if>
+      <if test="weixinId != null" >
+        WEIXIN_ID,
+      </if>
+      <if test="bandingTime != null" >
+        BANDING_TIME,
+      </if>
+      <if test="tel1 != null" >
+        TEL1,
+      </if>
+      <if test="driverAddr != null" >
+        DRIVER_ADDR,
+      </if>
+      <if test="licenseNum != null" >
+        LICENSE_NUM,
+      </if>
+      <if test="licenseReg != null" >
+        LICENSE_REG,
+      </if>
+      <if test="areaCode != null" >
+        AREA_CODE,
+      </if>
+      <if test="drvierType != null" >
+        DRVIER_TYPE,
+      </if>
+      <if test="licenseExaminationDate != null" >
+        LICENSE_EXAMINATION_DATE,
+      </if>
+      <if test="qualificationExaminationDate != null" >
+        QUALIFICATION_EXAMINATION_DATE,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="eId != null" >
+        #{eId,jdbcType=DECIMAL},
+      </if>
+      <if test="eCode != null" >
+        #{eCode,jdbcType=VARCHAR},
+      </if>
+      <if test="eEname != null" >
+        #{eEname,jdbcType=VARCHAR},
+      </if>
+      <if test="eCname != null" >
+        #{eCname,jdbcType=VARCHAR},
+      </if>
+      <if test="idcard != null" >
+        #{idcard,jdbcType=VARCHAR},
+      </if>
+      <if test="tel != null" >
+        #{tel,jdbcType=VARCHAR},
+      </if>
+      <if test="email != null" >
+        #{email,jdbcType=VARCHAR},
+      </if>
+      <if test="joinDate != null" >
+        #{joinDate,jdbcType=DATE},
+      </if>
+      <if test="licenseNo != null" >
+        #{licenseNo,jdbcType=VARCHAR},
+      </if>
+      <if test="licenseType != null" >
+        #{licenseType,jdbcType=VARCHAR},
+      </if>
+      <if test="licenseDate != null" >
+        #{licenseDate,jdbcType=VARCHAR},
+      </if>
+      <if test="areaName != null" >
+        #{areaName,jdbcType=VARCHAR},
+      </if>
+      <if test="userName != null" >
+        #{userName,jdbcType=VARCHAR},
+      </if>
+      <if test="password != null" >
+        #{password,jdbcType=VARCHAR},
+      </if>
+      <if test="delStatus != null" >
+        #{delStatus,jdbcType=DECIMAL},
+      </if>
+      <if test="editTime != null" >
+        #{editTime,jdbcType=DATE},
+      </if>
+      <if test="roleId != null" >
+        #{roleId,jdbcType=DECIMAL},
+      </if>
+      <if test="weixinId != null" >
+        #{weixinId,jdbcType=VARCHAR},
+      </if>
+      <if test="bandingTime != null" >
+        #{bandingTime,jdbcType=VARCHAR},
+      </if>
+      <if test="tel1 != null" >
+        #{tel1,jdbcType=VARCHAR},
+      </if>
+      <if test="driverAddr != null" >
+        #{driverAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="licenseNum != null" >
+        #{licenseNum,jdbcType=VARCHAR},
+      </if>
+      <if test="licenseReg != null" >
+        #{licenseReg,jdbcType=VARCHAR},
+      </if>
+      <if test="areaCode != null" >
+        #{areaCode,jdbcType=VARCHAR},
+      </if>
+      <if test="drvierType != null" >
+        #{drvierType,jdbcType=VARCHAR},
+      </if>
+      <if test="licenseExaminationDate != null" >
+        #{licenseExaminationDate,jdbcType=DATE},
+      </if>
+      <if test="qualificationExaminationDate != null" >
+        #{qualificationExaminationDate,jdbcType=DATE},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.mz3co.fleet.dataaccess.model.DriverExample" resultType="java.lang.Integer" >
+    select count(*) from DRIVER
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map" >
+    update DRIVER
+    <set >
+      <if test="record.eId != null" >
+        E_ID = #{record.eId,jdbcType=DECIMAL},
+      </if>
+      <if test="record.eCode != null" >
+        E_CODE = #{record.eCode,jdbcType=VARCHAR},
+      </if>
+      <if test="record.eEname != null" >
+        E_ENAME = #{record.eEname,jdbcType=VARCHAR},
+      </if>
+      <if test="record.eCname != null" >
+        E_CNAME = #{record.eCname,jdbcType=VARCHAR},
+      </if>
+      <if test="record.idcard != null" >
+        IDCARD = #{record.idcard,jdbcType=VARCHAR},
+      </if>
+      <if test="record.tel != null" >
+        TEL = #{record.tel,jdbcType=VARCHAR},
+      </if>
+      <if test="record.email != null" >
+        EMAIL = #{record.email,jdbcType=VARCHAR},
+      </if>
+      <if test="record.joinDate != null" >
+        JOIN_DATE = #{record.joinDate,jdbcType=DATE},
+      </if>
+      <if test="record.licenseNo != null" >
+        LICENSE_NO = #{record.licenseNo,jdbcType=VARCHAR},
+      </if>
+      <if test="record.licenseType != null" >
+        LICENSE_TYPE = #{record.licenseType,jdbcType=VARCHAR},
+      </if>
+      <if test="record.licenseDate != null" >
+        LICENSE_DATE = #{record.licenseDate,jdbcType=VARCHAR},
+      </if>
+      <if test="record.areaName != null" >
+        AREA_NAME = #{record.areaName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.userName != null" >
+        USER_NAME = #{record.userName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.password != null" >
+        PASSWORD = #{record.password,jdbcType=VARCHAR},
+      </if>
+      <if test="record.delStatus != null" >
+        DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL},
+      </if>
+      <if test="record.editTime != null" >
+        EDIT_TIME = #{record.editTime,jdbcType=DATE},
+      </if>
+      <if test="record.roleId != null" >
+        ROLE_ID = #{record.roleId,jdbcType=DECIMAL},
+      </if>
+      <if test="record.weixinId != null" >
+        WEIXIN_ID = #{record.weixinId,jdbcType=VARCHAR},
+      </if>
+      <if test="record.bandingTime != null" >
+        BANDING_TIME = #{record.bandingTime,jdbcType=VARCHAR},
+      </if>
+      <if test="record.tel1 != null" >
+        TEL1 = #{record.tel1,jdbcType=VARCHAR},
+      </if>
+      <if test="record.driverAddr != null" >
+        DRIVER_ADDR = #{record.driverAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="record.licenseNum != null" >
+        LICENSE_NUM = #{record.licenseNum,jdbcType=VARCHAR},
+      </if>
+      <if test="record.licenseReg != null" >
+        LICENSE_REG = #{record.licenseReg,jdbcType=VARCHAR},
+      </if>
+      <if test="record.areaCode != null" >
+        AREA_CODE = #{record.areaCode,jdbcType=VARCHAR},
+      </if>
+      <if test="record.drvierType != null" >
+        DRVIER_TYPE = #{record.drvierType,jdbcType=VARCHAR},
+      </if>
+      <if test="record.licenseExaminationDate != null" >
+        LICENSE_EXAMINATION_DATE = #{record.licenseExaminationDate,jdbcType=DATE},
+      </if>
+      <if test="record.qualificationExaminationDate != null" >
+        QUALIFICATION_EXAMINATION_DATE = #{record.qualificationExaminationDate,jdbcType=DATE},
+      </if>
+    </set>
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map" >
+    update DRIVER
+    set E_ID = #{record.eId,jdbcType=DECIMAL},
+      E_CODE = #{record.eCode,jdbcType=VARCHAR},
+      E_ENAME = #{record.eEname,jdbcType=VARCHAR},
+      E_CNAME = #{record.eCname,jdbcType=VARCHAR},
+      IDCARD = #{record.idcard,jdbcType=VARCHAR},
+      TEL = #{record.tel,jdbcType=VARCHAR},
+      EMAIL = #{record.email,jdbcType=VARCHAR},
+      JOIN_DATE = #{record.joinDate,jdbcType=DATE},
+      LICENSE_NO = #{record.licenseNo,jdbcType=VARCHAR},
+      LICENSE_TYPE = #{record.licenseType,jdbcType=VARCHAR},
+      LICENSE_DATE = #{record.licenseDate,jdbcType=VARCHAR},
+      AREA_NAME = #{record.areaName,jdbcType=VARCHAR},
+      USER_NAME = #{record.userName,jdbcType=VARCHAR},
+      PASSWORD = #{record.password,jdbcType=VARCHAR},
+      DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL},
+      EDIT_TIME = #{record.editTime,jdbcType=DATE},
+      ROLE_ID = #{record.roleId,jdbcType=DECIMAL},
+      WEIXIN_ID = #{record.weixinId,jdbcType=VARCHAR},
+      BANDING_TIME = #{record.bandingTime,jdbcType=VARCHAR},
+      TEL1 = #{record.tel1,jdbcType=VARCHAR},
+      DRIVER_ADDR = #{record.driverAddr,jdbcType=VARCHAR},
+      LICENSE_NUM = #{record.licenseNum,jdbcType=VARCHAR},
+      LICENSE_REG = #{record.licenseReg,jdbcType=VARCHAR},
+      AREA_CODE = #{record.areaCode,jdbcType=VARCHAR},
+      DRVIER_TYPE = #{record.drvierType,jdbcType=VARCHAR},
+      LICENSE_EXAMINATION_DATE = #{record.licenseExaminationDate,jdbcType=DATE},
+      QUALIFICATION_EXAMINATION_DATE = #{record.qualificationExaminationDate,jdbcType=DATE}
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.mz3co.fleet.dataaccess.model.Driver" >
+    update DRIVER
+    <set >
+      <if test="eCode != null" >
+        E_CODE = #{eCode,jdbcType=VARCHAR},
+      </if>
+      <if test="eEname != null" >
+        E_ENAME = #{eEname,jdbcType=VARCHAR},
+      </if>
+      <if test="eCname != null" >
+        E_CNAME = #{eCname,jdbcType=VARCHAR},
+      </if>
+      <if test="idcard != null" >
+        IDCARD = #{idcard,jdbcType=VARCHAR},
+      </if>
+      <if test="tel != null" >
+        TEL = #{tel,jdbcType=VARCHAR},
+      </if>
+      <if test="email != null" >
+        EMAIL = #{email,jdbcType=VARCHAR},
+      </if>
+      <if test="joinDate != null" >
+        JOIN_DATE = #{joinDate,jdbcType=DATE},
+      </if>
+      <if test="licenseNo != null" >
+        LICENSE_NO = #{licenseNo,jdbcType=VARCHAR},
+      </if>
+      <if test="licenseType != null" >
+        LICENSE_TYPE = #{licenseType,jdbcType=VARCHAR},
+      </if>
+      <if test="licenseDate != null" >
+        LICENSE_DATE = #{licenseDate,jdbcType=VARCHAR},
+      </if>
+      <if test="areaName != null" >
+        AREA_NAME = #{areaName,jdbcType=VARCHAR},
+      </if>
+      <if test="userName != null" >
+        USER_NAME = #{userName,jdbcType=VARCHAR},
+      </if>
+      <if test="password != null" >
+        PASSWORD = #{password,jdbcType=VARCHAR},
+      </if>
+      <if test="delStatus != null" >
+        DEL_STATUS = #{delStatus,jdbcType=DECIMAL},
+      </if>
+      <if test="editTime != null" >
+        EDIT_TIME = #{editTime,jdbcType=DATE},
+      </if>
+      <if test="roleId != null" >
+        ROLE_ID = #{roleId,jdbcType=DECIMAL},
+      </if>
+      <if test="weixinId != null" >
+        WEIXIN_ID = #{weixinId,jdbcType=VARCHAR},
+      </if>
+      <if test="bandingTime != null" >
+        BANDING_TIME = #{bandingTime,jdbcType=VARCHAR},
+      </if>
+      <if test="tel1 != null" >
+        TEL1 = #{tel1,jdbcType=VARCHAR},
+      </if>
+      <if test="driverAddr != null" >
+        DRIVER_ADDR = #{driverAddr,jdbcType=VARCHAR},
+      </if>
+      <if test="licenseNum != null" >
+        LICENSE_NUM = #{licenseNum,jdbcType=VARCHAR},
+      </if>
+      <if test="licenseReg != null" >
+        LICENSE_REG = #{licenseReg,jdbcType=VARCHAR},
+      </if>
+      <if test="areaCode != null" >
+        AREA_CODE = #{areaCode,jdbcType=VARCHAR},
+      </if>
+      <if test="drvierType != null" >
+        DRVIER_TYPE = #{drvierType,jdbcType=VARCHAR},
+      </if>
+      <if test="licenseExaminationDate != null" >
+        LICENSE_EXAMINATION_DATE = #{licenseExaminationDate,jdbcType=DATE},
+      </if>
+      <if test="qualificationExaminationDate != null" >
+        QUALIFICATION_EXAMINATION_DATE = #{qualificationExaminationDate,jdbcType=DATE},
+      </if>
+    </set>
+    where E_ID = #{eId,jdbcType=DECIMAL}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.mz3co.fleet.dataaccess.model.Driver" >
+    update DRIVER
+    set E_CODE = #{eCode,jdbcType=VARCHAR},
+      E_ENAME = #{eEname,jdbcType=VARCHAR},
+      E_CNAME = #{eCname,jdbcType=VARCHAR},
+      IDCARD = #{idcard,jdbcType=VARCHAR},
+      TEL = #{tel,jdbcType=VARCHAR},
+      EMAIL = #{email,jdbcType=VARCHAR},
+      JOIN_DATE = #{joinDate,jdbcType=DATE},
+      LICENSE_NO = #{licenseNo,jdbcType=VARCHAR},
+      LICENSE_TYPE = #{licenseType,jdbcType=VARCHAR},
+      LICENSE_DATE = #{licenseDate,jdbcType=VARCHAR},
+      AREA_NAME = #{areaName,jdbcType=VARCHAR},
+      USER_NAME = #{userName,jdbcType=VARCHAR},
+      PASSWORD = #{password,jdbcType=VARCHAR},
+      DEL_STATUS = #{delStatus,jdbcType=DECIMAL},
+      EDIT_TIME = #{editTime,jdbcType=DATE},
+      ROLE_ID = #{roleId,jdbcType=DECIMAL},
+      WEIXIN_ID = #{weixinId,jdbcType=VARCHAR},
+      BANDING_TIME = #{bandingTime,jdbcType=VARCHAR},
+      TEL1 = #{tel1,jdbcType=VARCHAR},
+      DRIVER_ADDR = #{driverAddr,jdbcType=VARCHAR},
+      LICENSE_NUM = #{licenseNum,jdbcType=VARCHAR},
+      LICENSE_REG = #{licenseReg,jdbcType=VARCHAR},
+      AREA_CODE = #{areaCode,jdbcType=VARCHAR},
+      DRVIER_TYPE = #{drvierType,jdbcType=VARCHAR},
+      LICENSE_EXAMINATION_DATE = #{licenseExaminationDate,jdbcType=DATE},
+      QUALIFICATION_EXAMINATION_DATE = #{qualificationExaminationDate,jdbcType=DATE}
+    where E_ID = #{eId,jdbcType=DECIMAL}
+  </update>
+  <sql id="OracleDialectPrefix" >
+    <if test="page != null" >
+      select * from ( select row_.*, rownum rownum_ from ( 
+    </if>
+  </sql>
+  <sql id="OracleDialectSuffix" >
+    <if test="page != null" >
+      <![CDATA[ ) row_  where rownum <= #{page.end} ) where rownum_ > #{page.begin}  ]]>
+    </if>
+  </sql>
+</mapper>

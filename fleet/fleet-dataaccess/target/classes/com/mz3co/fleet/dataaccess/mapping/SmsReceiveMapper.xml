@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.fleet.dataaccess.dao.SmsReceiveMapper">
+	<resultMap id="BaseResultMap" type="com.mz3co.fleet.dataaccess.model.SmsReceive">
+		<result column="ID" property="id" jdbcType="DECIMAL" />
+		<result column="EVENT_NAME" property="eventName" jdbcType="VARCHAR" />
+		<result column="RECEIVE_DAY" property="receiveDay" jdbcType="VARCHAR" />
+		<result column="RECEIVE_TIME" property="receiveTime" jdbcType="VARCHAR" />
+		<result column="INCOMING_NUM" property="incomingNum" jdbcType="VARCHAR" />
+		<result column="RECEIVE_CONTENT" property="receiveContent"
+			jdbcType="VARCHAR" />
+		<result column="CHECK_STATUS" property="checkStatus" jdbcType="DECIMAL" />
+	</resultMap>
+	<sql id="Example_Where_Clause">
+		<where>
+			<foreach collection="oredCriteria" item="criteria" separator="or">
+				<if test="criteria.valid">
+					<trim prefix="(" suffix=")" prefixOverrides="and">
+						<foreach collection="criteria.criteria" item="criterion">
+							<choose>
+								<when test="criterion.noValue">
+									and ${criterion.condition}
+								</when>
+								<when test="criterion.singleValue">
+									and ${criterion.condition} #{criterion.value}
+								</when>
+								<when test="criterion.betweenValue">
+									and ${criterion.condition} #{criterion.value} and
+									#{criterion.secondValue}
+								</when>
+								<when test="criterion.listValue">
+									and ${criterion.condition}
+									<foreach collection="criterion.value" item="listItem"
+										open="(" close=")" separator=",">
+										#{listItem}
+									</foreach>
+								</when>
+							</choose>
+						</foreach>
+					</trim>
+				</if>
+			</foreach>
+		</where>
+	</sql>
+	<sql id="Update_By_Example_Where_Clause">
+		<where>
+			<foreach collection="example.oredCriteria" item="criteria"
+				separator="or">
+				<if test="criteria.valid">
+					<trim prefix="(" suffix=")" prefixOverrides="and">
+						<foreach collection="criteria.criteria" item="criterion">
+							<choose>
+								<when test="criterion.noValue">
+									and ${criterion.condition}
+								</when>
+								<when test="criterion.singleValue">
+									and ${criterion.condition} #{criterion.value}
+								</when>
+								<when test="criterion.betweenValue">
+									and ${criterion.condition} #{criterion.value} and
+									#{criterion.secondValue}
+								</when>
+								<when test="criterion.listValue">
+									and ${criterion.condition}
+									<foreach collection="criterion.value" item="listItem"
+										open="(" close=")" separator=",">
+										#{listItem}
+									</foreach>
+								</when>
+							</choose>
+						</foreach>
+					</trim>
+				</if>
+			</foreach>
+		</where>
+	</sql>
+	<sql id="Base_Column_List">
+		ID, EVENT_NAME, RECEIVE_DAY, RECEIVE_TIME, INCOMING_NUM, RECEIVE_CONTENT,
+		CHECK_STATUS
+	</sql>
+	<select id="selectByExample" resultMap="BaseResultMap"
+		parameterType="com.mz3co.fleet.dataaccess.model.SmsReceiveExample">
+		<include refid="OracleDialectPrefix" />
+		select
+		<if test="distinct">
+			distinct
+		</if>
+		<include refid="Base_Column_List" />
+		from SMS_RECEIVE
+		<if test="_parameter != null">
+			<include refid="Example_Where_Clause" />
+		</if>
+		<if test="orderByClause != null">
+			order by ${orderByClause}
+		</if>
+		<include refid="OracleDialectSuffix" />
+	</select>
+	<delete id="deleteByExample" parameterType="com.mz3co.fleet.dataaccess.model.SmsReceiveExample">
+		delete from SMS_RECEIVE
+		<if test="_parameter != null">
+			<include refid="Example_Where_Clause" />
+		</if>
+	</delete>
+	<insert id="insert" parameterType="com.mz3co.fleet.dataaccess.model.SmsReceive">
+		insert into SMS_RECEIVE (ID, EVENT_NAME, RECEIVE_DAY,
+		RECEIVE_TIME, INCOMING_NUM, RECEIVE_CONTENT,
+		CHECK_STATUS)
+		values (#{id,jdbcType=DECIMAL}, #{eventName,jdbcType=VARCHAR},
+		#{receiveDay,jdbcType=VARCHAR},
+		#{receiveTime,jdbcType=VARCHAR}, #{incomingNum,jdbcType=VARCHAR}, #{receiveContent,jdbcType=VARCHAR},
+		#{checkStatus,jdbcType=DECIMAL})
+	</insert>
+	<insert id="insertSelective" parameterType="com.mz3co.fleet.dataaccess.model.SmsReceive">
+		insert into SMS_RECEIVE
+		<trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">
+				ID,
+			</if>
+			<if test="eventName != null">
+				EVENT_NAME,
+			</if>
+			<if test="receiveDay != null">
+				RECEIVE_DAY,
+			</if>
+			<if test="receiveTime != null">
+				RECEIVE_TIME,
+			</if>
+			<if test="incomingNum != null">
+				INCOMING_NUM,
+			</if>
+			<if test="receiveContent != null">
+				RECEIVE_CONTENT,
+			</if>
+			<if test="checkStatus != null">
+				CHECK_STATUS,
+			</if>
+		</trim>
+		<trim prefix="values (" suffix=")" suffixOverrides=",">
+			<if test="id != null">
+				#{id,jdbcType=DECIMAL},
+			</if>
+			<if test="eventName != null">
+				#{eventName,jdbcType=VARCHAR},
+			</if>
+			<if test="receiveDay != null">
+				#{receiveDay,jdbcType=VARCHAR},
+			</if>
+			<if test="receiveTime != null">
+				#{receiveTime,jdbcType=VARCHAR},
+			</if>
+			<if test="incomingNum != null">
+				#{incomingNum,jdbcType=VARCHAR},
+			</if>
+			<if test="receiveContent != null">
+				#{receiveContent,jdbcType=VARCHAR},
+			</if>
+			<if test="checkStatus != null">
+				#{checkStatus,jdbcType=DECIMAL},
+			</if>
+		</trim>
+	</insert>
+	<select id="countByExample" parameterType="com.mz3co.fleet.dataaccess.model.SmsReceiveExample"
+		resultType="java.lang.Integer">
+		select count(*) from SMS_RECEIVE
+		<if test="_parameter != null">
+			<include refid="Example_Where_Clause" />
+		</if>
+	</select>
+	<update id="updateByExampleSelective" parameterType="map">
+		update SMS_RECEIVE
+		<set>
+			<if test="record.id != null">
+				ID = #{record.id,jdbcType=DECIMAL},
+			</if>
+			<if test="record.eventName != null">
+				EVENT_NAME = #{record.eventName,jdbcType=VARCHAR},
+			</if>
+			<if test="record.receiveDay != null">
+				RECEIVE_DAY = #{record.receiveDay,jdbcType=VARCHAR},
+			</if>
+			<if test="record.receiveTime != null">
+				RECEIVE_TIME = #{record.receiveTime,jdbcType=VARCHAR},
+			</if>
+			<if test="record.incomingNum != null">
+				INCOMING_NUM = #{record.incomingNum,jdbcType=VARCHAR},
+			</if>
+			<if test="record.receiveContent != null">
+				RECEIVE_CONTENT = #{record.receiveContent,jdbcType=VARCHAR},
+			</if>
+			<if test="record.checkStatus != null">
+				CHECK_STATUS = #{record.checkStatus,jdbcType=DECIMAL},
+			</if>
+		</set>
+		<if test="_parameter != null">
+			<include refid="Update_By_Example_Where_Clause" />
+		</if>
+	</update>
+	<update id="updateByExample" parameterType="map">
+		update SMS_RECEIVE
+		set ID = #{record.id,jdbcType=DECIMAL},
+		EVENT_NAME = #{record.eventName,jdbcType=VARCHAR},
+		RECEIVE_DAY = #{record.receiveDay,jdbcType=VARCHAR},
+		RECEIVE_TIME = #{record.receiveTime,jdbcType=VARCHAR},
+		INCOMING_NUM = #{record.incomingNum,jdbcType=VARCHAR},
+		RECEIVE_CONTENT = #{record.receiveContent,jdbcType=VARCHAR},
+		CHECK_STATUS = #{record.checkStatus,jdbcType=DECIMAL}
+		<if test="_parameter != null">
+			<include refid="Update_By_Example_Where_Clause" />
+		</if>
+	</update>
+	<sql id="OracleDialectPrefix">
+		<if test="page != null">
+			select * from ( select row_.*, rownum rownum_ from (
+		</if>
+	</sql>
+	<sql id="OracleDialectSuffix">
+		<if test="page != null">
+      <![CDATA[ ) row_  where rownum <= #{page.end} ) where rownum_ > #{page.begin}  ]]>
+		</if>
+	</sql>
+</mapper>

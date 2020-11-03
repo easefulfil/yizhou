@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<link rel="stylesheet" href="../../jquery-easyui-1.3.6/themes/default/easyui.css" type="text/css"></link>
+    <link rel="stylesheet" href="../../css/icons/icon.css" type="text/css"></link>
+	<link rel="stylesheet" type="text/css" href="../demo.css"></link>
+	<script type="text/javascript" src="../../jquery-easyui-1.3.6/jquery.min.js"></script>
+    <script type="text/javascript" src="../../jquery-easyui-1.3.6/jquery.easyui.min.js"></script>
+    <script type="text/javascript" src="../../jquery-easyui-1.3.6/locale/easyui-lang-zh_CN.js"charset="utf-8"></script>
+	<script type="text/javascript" src="../../Exteasyui/datetimebox.js"></script>
+	<script type="text/javascript" src="../../Exteasyui/onCollapse.js"></script>
+</head>
+<body>
+	<script type="text/javascript" charset="utf-8">
+	var datagrid;
+	var editRow = undefined;//行编辑标志
+	$(function() {
+		datagrid = $('#datagrid').datagrid({
+			url : 'vehicle.json',
+			title : '',
+			iconCls : 'icon-save',
+			pagination : true,//进度条
+			pageSize : 10,//每页显示10条
+			pageList : [ 10, 20, 30, 40, 50 ],//选择每页显示条数
+			fit : true,
+			fitColumns : true,//设置false页面变窄时显示横向滚动条
+			nowarp : false,//表格内容自动折行
+			border : false,
+			idField : 'id',//翻页选择标记（便于多页删除）
+			sortName : 'no',
+			sortOrder : 'desc',
+			remoteSort: false,
+			columns : [ [ {
+				title : '编号',
+				field : 'id',
+				width : 100,
+				sortable:true,
+				checkbox:true,
+				
+			}, {
+				title : '车牌号',
+				field : 'no',
+				width : 100,
+				sortable : true,
+				editor : {
+					type : 'validatebox',
+					options : {
+						required : true
+					}
+				}
+			}, {
+				title : '吨位',
+				field : 'vehicle_ton',
+				width : 100,
+				sortable : true,
+				editor : {
+					type : 'validatebox',
+					options : {
+						required : true
+					}
+				}
+			}, {
+				title : '保险截至',
+				field : 'insurance_date_end',
+				width : 100,
+				sortable : true,
+				editor : {
+					type : 'datebox',
+					options : {
+						required : true
+					}
+				}
+			}, {
+				title : '季检截至',
+				field : 'examine_season_date',
+				width : 100,
+				sortable : true,
+				editor : {
+					type : 'datebox',
+					options : {
+						required : true
+					}
+				}
+			}, {
+				title : '年检截至',
+				field : 'examine_year_date',
+				width : 100,
+				editor : {
+					type : 'datebox',
+					options : {
+						required : true
+					}
+				}
+			}, {
+				title : '车辆类型',
+				field : 'vehicle_type',
+				width : 100,
+				editor : {
+					type : 'combobox',
+					options : {
+						required : true
+					}
+				}
+			}, {
+				title : '车辆品牌',
+				field : 'brand',
+				width : 100,
+				sortable : true,
+				editor : {
+					type : 'combobox',
+					options : {
+						required : true
+					}
+				}
+			}, {
+				title : '编辑时间',
+				field : 'createdatetime',
+				width : 100,
+				sortable : true,
+				editor : {
+					type : 'datetimebox',
+					options : {
+						required : true
+					}
+				}
+			} ,{
+				title : '维修记录',
+				field : 'detail',
+				width : 100,
+				formatter: function(value,row,index){
+      	 return '<a href="javascript:void(0)" onclick="constructionManager(\'' + row.id+ '\')">查看维修情况</a>  '	
+     }  	
+							}] ],//合并单元格
+			toolbar : [ {
+				text : '增加',
+				iconCls : 'icon-add',
+				handler : function() {
+					if (editRow != undefined) {
+						datagrid.datagrid('endEdit', editRow);
+					}
+					//datagrid.datagrid('appendRow', {//末尾增加
+
+					//});
+					//if (editRow == undefined) {
+						datagrid.datagrid('insertRow', {//首行增加
+
+							index : 0,
+							row : {
+								
+
+							}
+
+						});
+						var rows = datagrid.datagrid('getRows');
+						//datagrid.datagrid('beginEdit', rows.length - 1);//开启行编辑模式，在末尾插入index索引从零开始，因此减1
+						datagrid.datagrid('beginEdit', 0);
+						editRow = 0;
+					//}
+				}
+
+			}, '-', {
+				text : '删除',
+				iconCls : 'icon-remove',
+				handler : function() {
+				var rows = datagrid.datagrid('getSelections');//获得选中项
+				if(rows.length>0){
+				$.messager.confirm('请确认','您确定要删除当前选择的所有项吗？',function(b){
+				if(b){
+				var ids=[];
+				for(i=0;i<rows.length;i++){
+				ids.push(rows[i].id);
+				}
+				$.ajax({
+                url : '${pageContext.request.contextPath}/userAction!remove.action',
+                data : {ids : ids.join(',')},
+                dataType : 'json',
+                success : function(r) {
+                    $('#datagrid').datagrid('load');
+                    $('#datagrid').datagrid('unselectAll');
+                        $.messager.show({
+                         title : '提示',
+                        msg : r.msg
+                        });
+                }
+                });
+				}
+				});
+				}else{
+				$.messager.alert('提示','请选择要删除的记录','error');
+				}
+				}
+			}, '-', {
+				text : '修改',
+				iconCls : 'icon-edit',
+				handler : function() {
+					var rows = datagrid.datagrid('getSelections');
+					if (rows.length == 1) {
+						if (editRow != undefined) {
+							datagrid.datagrid('endEdit', editRow);
+						}
+						if (editRow == undefined) {    
+							var index =datagrid.datagrid('getRowIndex', rows[0]);
+							datagrid.datagrid('beginEdit', index);
+							editRow = index;
+							datagrid.datagrid('unselectAll');
+						}
+					}
+				}
+			}, '-', {
+				text : '保存',
+				iconCls : 'icon-save',
+				handler : function() {
+				    endEdit();
+					if (datagrid.datagrid('getChanges').length) {
+                        var inserted = datagrid.datagrid('getChanges', "inserted");
+                        var deleted = datagrid.datagrid('getChanges', "deleted");
+                        var updated = datagrid.datagrid('getChanges', "updated");
+                        var effectRow = new Object();
+                            if (inserted.length) {
+                            effectRow["inserted"] = JSON.stringify(inserted);
+                            }
+                            if (deleted.length) {
+                            effectRow["deleted"] = JSON.stringify(deleted);
+                            }
+                            if (updated.length) {
+                            effectRow["updated"] = JSON.stringify(updated);
+                            }
+                         $.post("${pageContext.request.contextPath}/test/list/commit.do", effectRow, function(rsp) {
+                            if(rsp.status){
+                            $.messager.alert("提示", "提交成功！");
+                            datagrid.datagrid('acceptChanges');
+                            }
+                         }, "JSON").error(function() {
+                            $.messager.alert("提示", "提交错误了！");
+                         });
+				    }
+			    }
+				}, '-', {
+				text : '取消',
+				iconCls : 'icon-redo',
+				handler : function() {
+					editRow = undefined;
+					datagrid.datagrid('rejectChanges');
+					datagrid.datagrid('unselectAll');
+				}
+			}, '-' ],
+			onAfterEdit : function(rowIndex, rowData, changes) {
+				console.info(rowData);//向后台传递的数据
+				editRow = undefined;
+			},
+			onDblClickRow : function(rowIndex, rowData) {//双击编辑行
+				if (editRow != undefined) {
+					datagrid.datagrid('endEdit', editRow);
+				}
+				if (editRow == undefined) {
+
+					var rows = datagrid.datagrid('getRows');
+					datagrid.datagrid('beginEdit', rowIndex);
+					editRow = rowIndex;
+				}
+			}
+		});
+		      function endEdit(){
+                var rows = datagrid.datagrid('getRows');
+                for ( var i = 0; i < rows.length; i++) {
+                 datagrid.datagrid('endEdit', i);
+                }
+               }
+	});
+</script>
+<script type="text/javascript">
+ function constructionManager(){
+$('#w').window('open')}
+ </script>
+
+<div class="easyui-layout" fit="true" border="false">
+    <div region="north" data-options="border:false,title:'查询',iconCls:'icon-search'"
+		style="height:85px;overflow:hidden;">
+		<form id="no">
+			<table class="tableForm datagrid-toolbar"
+				style="width:100%;height:100%;">
+				<tr>
+					<th>车牌号</th>
+					<td><input name="name" style="width:100px;" /></td>
+				</tr>
+				<tr>
+					<th>车辆类型</th>
+					<td><select class="easyui-combobox" panelHeight="auto" style="width:110px">
+					       <option value="全部">全部</option>
+				           <option value="厢式">厢式</option>
+				           <option value="集卡">集卡</option>
+			        </select>
+					<a
+						href="javascript:void(0);" class="easyui-linkbutton" iconCls="icon-search"
+						onclick="cd.user.search();">查询</a> <a href="javascript:void(0);"
+						class="easyui-linkbutton" iconCls="icon-undo" onclick="cd.user.clear();">清空</a></td>
+				</tr>
+			</table>
+		</form>
+	</div>
+	<div region="center" title="车辆管理" border="false">
+		<table id="datagrid"></table>
+	</div>
+</div>
+	<div id="w" class="easyui-window" href="repair.html" title="车辆维修" border="false" data-options="iconCls:'icon-wrench',minimizable:false,closable:true,closed:true" style="width:500px;height:200px;" >
+	</div>
+</body>
+</html>

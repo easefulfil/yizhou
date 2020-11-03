@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<template>
+  <table>
+    <maintable name="CONTAINER" description="集卡总单表">
+      <column name="CLIENT_NAME" field="客户" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="BILL_NO" field="提单号" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="BOX_TYPE" field="箱型" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="START_TIME" field="装柜时间" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="START_ADDR" field="装柜地点" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="REMARK" field="备注" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="AMOUNT" field="件数" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="TON" field="吨位" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="CUBE" field="体积" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="VOY" field="船名航次" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="BUSINESS_TYPE" field="业务类型" jdbcType="VARCHAR2" notNull="true"/>
+    </maintable>
+  </table>
+</template>

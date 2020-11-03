@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.fleet.dataaccess.dao.GwmsTransportMsgMapper" >
+  <resultMap id="BaseResultMap" type="com.mz3co.fleet.dataaccess.model.GwmsTransportMsg" >
+    <id column="MSG_ID" property="msgId" jdbcType="DECIMAL" />
+    <result column="BB_TYPE" property="bbType" jdbcType="VARCHAR" />
+    <result column="GWMS_MSG_ID" property="gwmsMsgId" jdbcType="VARCHAR" />
+    <result column="SEND_TIME" property="sendTime" jdbcType="VARCHAR" />
+    <result column="SENDER_SYS" property="senderSys" jdbcType="VARCHAR" />
+    <result column="RECEIVER_SYS" property="receiverSys" jdbcType="VARCHAR" />
+    <result column="RECEIVER_TIME" property="receiverTime" jdbcType="DATE" />
+    <result column="IS_SUCCESS" property="isSuccess" jdbcType="VARCHAR" />
+    <result column="MESSAGE" property="message" jdbcType="VARCHAR" />
+  </resultMap>
+  <sql id="Example_Where_Clause" >
+    <where >
+      <foreach collection="oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause" >
+    <where >
+      <foreach collection="example.oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List" >
+    MSG_ID, BB_TYPE, GWMS_MSG_ID, SEND_TIME, SENDER_SYS, RECEIVER_SYS, RECEIVER_TIME, 
+    IS_SUCCESS, MESSAGE
+  </sql>
+  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportMsgExample" >
+    <include refid="OracleDialectPrefix" />
+    select
+    <if test="distinct" >
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from GWMS_TRANSPORT_MSG
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null" >
+      order by ${orderByClause}
+    </if>
+    <include refid="OracleDialectSuffix" />
+  </select>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.math.BigDecimal" >
+    select 
+    <include refid="Base_Column_List" />
+    from GWMS_TRANSPORT_MSG
+    where MSG_ID = #{msgId,jdbcType=DECIMAL}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.math.BigDecimal" >
+    delete from GWMS_TRANSPORT_MSG
+    where MSG_ID = #{msgId,jdbcType=DECIMAL}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportMsgExample" >
+    delete from GWMS_TRANSPORT_MSG
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportMsg" >
+    insert into GWMS_TRANSPORT_MSG (MSG_ID, BB_TYPE, GWMS_MSG_ID, 
+      SEND_TIME, SENDER_SYS, RECEIVER_SYS, 
+      RECEIVER_TIME, IS_SUCCESS, MESSAGE
+      )
+    values (#{msgId,jdbcType=DECIMAL}, #{bbType,jdbcType=VARCHAR}, #{gwmsMsgId,jdbcType=VARCHAR}, 
+      #{sendTime,jdbcType=VARCHAR}, #{senderSys,jdbcType=VARCHAR}, #{receiverSys,jdbcType=VARCHAR}, 
+      #{receiverTime,jdbcType=DATE}, #{isSuccess,jdbcType=VARCHAR}, #{message,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportMsg" >
+    insert into GWMS_TRANSPORT_MSG
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="msgId != null" >
+        MSG_ID,
+      </if>
+      <if test="bbType != null" >
+        BB_TYPE,
+      </if>
+      <if test="gwmsMsgId != null" >
+        GWMS_MSG_ID,
+      </if>
+      <if test="sendTime != null" >
+        SEND_TIME,
+      </if>
+      <if test="senderSys != null" >
+        SENDER_SYS,
+      </if>
+      <if test="receiverSys != null" >
+        RECEIVER_SYS,
+      </if>
+      <if test="receiverTime != null" >
+        RECEIVER_TIME,
+      </if>
+      <if test="isSuccess != null" >
+        IS_SUCCESS,
+      </if>
+      <if test="message != null" >
+        MESSAGE,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="msgId != null" >
+        #{msgId,jdbcType=DECIMAL},
+      </if>
+      <if test="bbType != null" >
+        #{bbType,jdbcType=VARCHAR},
+      </if>
+      <if test="gwmsMsgId != null" >
+        #{gwmsMsgId,jdbcType=VARCHAR},
+      </if>
+      <if test="sendTime != null" >
+        #{sendTime,jdbcType=VARCHAR},
+      </if>
+      <if test="senderSys != null" >
+        #{senderSys,jdbcType=VARCHAR},
+      </if>
+      <if test="receiverSys != null" >
+        #{receiverSys,jdbcType=VARCHAR},
+      </if>
+      <if test="receiverTime != null" >
+        #{receiverTime,jdbcType=DATE},
+      </if>
+      <if test="isSuccess != null" >
+        #{isSuccess,jdbcType=VARCHAR},
+      </if>
+      <if test="message != null" >
+        #{message,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportMsgExample" resultType="java.lang.Integer" >
+    select count(*) from GWMS_TRANSPORT_MSG
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map" >
+    update GWMS_TRANSPORT_MSG
+    <set >
+      <if test="record.msgId != null" >
+        MSG_ID = #{record.msgId,jdbcType=DECIMAL},
+      </if>
+      <if test="record.bbType != null" >
+        BB_TYPE = #{record.bbType,jdbcType=VARCHAR},
+      </if>
+      <if test="record.gwmsMsgId != null" >
+        GWMS_MSG_ID = #{record.gwmsMsgId,jdbcType=VARCHAR},
+      </if>
+      <if test="record.sendTime != null" >
+        SEND_TIME = #{record.sendTime,jdbcType=VARCHAR},
+      </if>
+      <if test="record.senderSys != null" >
+        SENDER_SYS = #{record.senderSys,jdbcType=VARCHAR},
+      </if>
+      <if test="record.receiverSys != null" >
+        RECEIVER_SYS = #{record.receiverSys,jdbcType=VARCHAR},
+      </if>
+      <if test="record.receiverTime != null" >
+        RECEIVER_TIME = #{record.receiverTime,jdbcType=DATE},
+      </if>
+      <if test="record.isSuccess != null" >
+        IS_SUCCESS = #{record.isSuccess,jdbcType=VARCHAR},
+      </if>
+      <if test="record.message != null" >
+        MESSAGE = #{record.message,jdbcType=VARCHAR},
+      </if>
+    </set>
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map" >
+    update GWMS_TRANSPORT_MSG
+    set MSG_ID = #{record.msgId,jdbcType=DECIMAL},
+      BB_TYPE = #{record.bbType,jdbcType=VARCHAR},
+      GWMS_MSG_ID = #{record.gwmsMsgId,jdbcType=VARCHAR},
+      SEND_TIME = #{record.sendTime,jdbcType=VARCHAR},
+      SENDER_SYS = #{record.senderSys,jdbcType=VARCHAR},
+      RECEIVER_SYS = #{record.receiverSys,jdbcType=VARCHAR},
+      RECEIVER_TIME = #{record.receiverTime,jdbcType=DATE},
+      IS_SUCCESS = #{record.isSuccess,jdbcType=VARCHAR},
+      MESSAGE = #{record.message,jdbcType=VARCHAR}
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportMsg" >
+    update GWMS_TRANSPORT_MSG
+    <set >
+      <if test="bbType != null" >
+        BB_TYPE = #{bbType,jdbcType=VARCHAR},
+      </if>
+      <if test="gwmsMsgId != null" >
+        GWMS_MSG_ID = #{gwmsMsgId,jdbcType=VARCHAR},
+      </if>
+      <if test="sendTime != null" >
+        SEND_TIME = #{sendTime,jdbcType=VARCHAR},
+      </if>
+      <if test="senderSys != null" >
+        SENDER_SYS = #{senderSys,jdbcType=VARCHAR},
+      </if>
+      <if test="receiverSys != null" >
+        RECEIVER_SYS = #{receiverSys,jdbcType=VARCHAR},
+      </if>
+      <if test="receiverTime != null" >
+        RECEIVER_TIME = #{receiverTime,jdbcType=DATE},
+      </if>
+      <if test="isSuccess != null" >
+        IS_SUCCESS = #{isSuccess,jdbcType=VARCHAR},
+      </if>
+      <if test="message != null" >
+        MESSAGE = #{message,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where MSG_ID = #{msgId,jdbcType=DECIMAL}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportMsg" >
+    update GWMS_TRANSPORT_MSG
+    set BB_TYPE = #{bbType,jdbcType=VARCHAR},
+      GWMS_MSG_ID = #{gwmsMsgId,jdbcType=VARCHAR},
+      SEND_TIME = #{sendTime,jdbcType=VARCHAR},
+      SENDER_SYS = #{senderSys,jdbcType=VARCHAR},
+      RECEIVER_SYS = #{receiverSys,jdbcType=VARCHAR},
+      RECEIVER_TIME = #{receiverTime,jdbcType=DATE},
+      IS_SUCCESS = #{isSuccess,jdbcType=VARCHAR},
+      MESSAGE = #{message,jdbcType=VARCHAR}
+    where MSG_ID = #{msgId,jdbcType=DECIMAL}
+  </update>
+  <sql id="OracleDialectPrefix" >
+    <if test="page != null" >
+      select * from ( select row_.*, rownum rownum_ from ( 
+    </if>
+  </sql>
+  <sql id="OracleDialectSuffix" >
+    <if test="page != null" >
+      <![CDATA[ ) row_  where rownum <= #{page.end} ) where rownum_ > #{page.begin}  ]]>
+    </if>
+  </sql>
+</mapper>

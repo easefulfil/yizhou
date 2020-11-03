@@ -1,0 +1,34 @@
+{"total":19,"rows":[
+	{"name":"托单号","value":"201404150001","group":"托单信息"},
+	{"name":"客户","value":"YZ|一洲车队","group":"托单信息","editor":"text"},
+	{"name":"箱型尺寸","value":"GP|80","group":"托单信息"},
+	{"name":"立方","value":"12","group":"托单信息","editor":"text"},
+	{"name":"吨位","value":"3","group":"托单信息","editor":"text"},
+	{"name":"领单时间","value":"2014-04-15","group":"托单信息","editor":"datebox"},
+	{"name":"领单地址","value":"江东区运输大队","group":"托单信息","editor":"text"},
+	{"name":"装货时间","value":"2014-04-15","group":"托单信息","editor":"datebox"},
+	{"name":"装货地址","value":"江东区运输大队","group":"托单信息","editor":"text"},
+	{"name":"收货地址","value":"鄞州区江南路1889号","group":"托单信息","editor":"text"},
+	{"name":"收货时间","value":"2014-04-16","group":"托单信息","editor":"datebox"},
+	{"name":"费用","value":"360","group":"托单信息"},
+	{"name":"拖卡","value":"未确认","group":"业务类型","editor":{
+		"type":"checkbox",
+		"options":{
+			"on":"已确认",
+			"off":"未确认"
+		}
+	}},
+	{"name":"销售人","value":"张三","group":"销售信息"},
+	{"name":"销售时间","value":"2014-4-15","group":"销售信息"},
+	{"name":"销售备注","value":"","group":"销售信息"},
+	{"name":"审核人","value":"","group":"审核信息","editor":"combobox"},
+	{"name":"审核时间","value":"","group":"审核信息","editor":"datebox"},
+	{"name":"审核备注","value":"","group":"审核信息","editor":"text"},
+	{"name":"审核确认","value":"未审核","group":"审核信息","editor":{
+		"type":"checkbox",
+		"options":{
+			"on":"已确认",
+			"off":"未审核"
+		}
+	}}
+]}

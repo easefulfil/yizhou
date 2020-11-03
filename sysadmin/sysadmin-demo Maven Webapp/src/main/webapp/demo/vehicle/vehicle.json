@@ -1,0 +1,5 @@
+[
+	{"id":1,"no":"浙A123568","vehicle_ton":"3.8","insurance_date_end":"2015-04-15","examine_season_date":"2014-09-15","examine_year_date":"2015-12-30","vehicle_type":"厢式","status":"可用车辆","createdatetime":"2014-04-15 08:30"},
+	{"id":2,"no":"浙B785691","vehicle_ton":"2.5","insurance_date_end":"2015-09-15","examine_season_date":"2014-09-15","examine_year_date":"2015-12-30","vehicle_type":"集卡","status":"可用车辆","createdatetime":"2014-04-15 08:30"},
+	{"id":3,"no":"浙A124587","vehicle_ton":"3.2","insurance_date_end":"2015-04-20","examine_season_date":"2014-09-15","examine_year_date":"2015-12-30","vehicle_type":"厢式","status":"可用车辆","createdatetime":"2014-04-15 08:30"}
+]

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<link rel="stylesheet" href="../../jquery-easyui-1.3.6/themes/default/easyui.css" type="text/css"></link>
+    <link rel="stylesheet" href="../../css/icons/icon.css" type="text/css"></link>
+	<link rel="stylesheet" type="text/css" href="../demo.css"></link>
+	<script type="text/javascript" src="../../jquery-easyui-1.3.6/jquery.min.js"></script>
+    <script type="text/javascript" src="../../jquery-easyui-1.3.6/jquery.easyui.min.js"></script>
+    <script type="text/javascript" src="../../jquery-easyui-1.3.6/locale/easyui-lang-zh_CN.js"charset="utf-8"></script>
+	<script type="text/javascript" src="../../Exteasyui/datetimebox.js"></script>
+    <script type="text/javascript" src="../../Exteasyui/datagrid-detailview.js"></script>
+	<script type="text/javascript" src="../../Exteasyui/onCollapse.js" charset="utf-8"></script>
+	<script type="text/javascript"> 
+    function qq(value,name){ 
+     alert(value+":"+name) 
+    } 
+    </script>
+</head>
+<body>
+<div class="easyui-layout" fit="true" border="false">
+	<div region="north" iconCls="icon-search" border="false" title="查询"
+		style="height:58px;overflow:hidden;">
+		<form id="name">
+			<table class="tableForm datagrid-toolbar"
+				style="width:100%;height:100%;">
+				<tr>
+				<th>查询条件</th>
+				<td><input id="ss" class="easyui-searchbox" style="width:321px" data-options="searcher:qq,prompt:'请选择或输入查询条件',menu:'#mm'"></input>
+				<div id="mm" style="width:150px"> 
+                <div data-options="name:'no',iconCls:'icon-ok'">车牌号</div> 
+                <div data-options="name:'出车时间'">出车时间</div>
+                <div data-options="name:'地区'">地区</div>
+                		
+                </div>
+				</td>
+				</tr>
+			</table>
+		</form>
+	</div>
+	<div data-options="region:'center',title:'车辆状态'" fit="true" border="false" style="overflow:hidden;">
+	<iframe scrolling="yes" frameborder="0"  src="follow.html" style="width:100%;height:100%;"></iframe>
+	</div>
+</div>
+    <script type="text/javascript">
+        $(function(){
+            $('#dg').datagrid({
+                pagination : true,//进度条
+			    pageSize : 10,//每页显示10条
+			    pageList : [ 10, 20, 30, 40, 50 ],//选择每页显示条数
+				fit:true,
+				border:false,
+                /*view: detailview,
+                detailFormatter:function(index,row){
+                    return '<div style="padding:2px"><table class="ddv"></table></div>';
+                },
+                onExpandRow: function(index,row){
+                    var ddv = $(this).datagrid('getRowDetail',index).find('table.ddv');
+                    ddv.datagrid({
+                        url:'status_collapse.json?itemid='+row.itemid,
+                        fitColumns:true,
+                        singleSelect:true,
+                        rownumbers:true,
+                        loadMsg:'',
+                        height:'auto',
+                        columns:[[
+                            {field:'time',title:'时间',width:100,
+                            editor : {
+					                 type : 'datetimebox',
+					                 options : {
+						             required : true
+					                 }
+				             }},
+                            {field:'now_status',title:'车辆状态',width:120},
+                            {field:'comment',title:'备注',width:120}
+                        ]],
+                        onResize:function(){
+                            $('#dg').datagrid('fixDetailRowHeight',index);
+                        },
+                        onLoadSuccess:function(){
+                            setTimeout(function(){
+                                $('#dg').datagrid('fixDetailRowHeight',index);
+                            },0);
+                        }
+                    });
+                    $('#dg').datagrid('fixDetailRowHeight',index);
+                }*/
+            });
+        });
+    </script>
+</body>
+</html>

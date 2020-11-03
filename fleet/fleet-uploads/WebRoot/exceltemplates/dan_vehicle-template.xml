@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<template>
+  <table>
+    <maintable name="DAN_VEHICLE" description="危化品车总单">
+    	<column name="FLEET_NAME" field="车队" jdbcType="VARCHAR2" notNull="true"/>
+     <column name="VEHICLE_NO" field="车号" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="EXTERNAL_VEHICLE" field="外部车号备份" jdbcType="VARCHAR2"/>
+       <column name="START_TIME" field="日期" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="START_ADDR" field="出发地" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="END_ADDR" field="目的地" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="REMARK" field="备注" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="PRODUCT" field="货物名称" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="TON" field="装（吨）" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="UNLOAD_TON" field="卸（卸）" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="PRICE_TYPE" field="记价方式" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="CARRY_RATE" field="价格（元/吨）" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="CLIENT_NAME" field="客户" jdbcType="VARCHAR2" notNull="true"/>
+    </maintable>
+  </table>
+</template>

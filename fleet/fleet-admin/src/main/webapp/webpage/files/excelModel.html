@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>导入Excel模板定义</title>
+<script type="text/javascript" src="../../bootstrap.js"></script>
+</head>
+<body>
+	<table id="model_dg" class="easyui-datagrid" title="模板列表"
+		data-options="
+		  iconCls:'icon-tablemultiple',
+		  fit:true,
+          border:false,
+    	  singleSelect:true,
+          rownumbers:true,
+          url:'/fleet-admin/excelTemplate/list.do',
+          method:'get',
+          fitColumns:true,
+          toolbar:'#model_dg_tb',
+          onClickCell:openModelDetail">
+          <!--onLoadSuccess:initData,  -->
+		<thead>
+			<tr>
+				<th data-options="field:'templateDetail',width:100,
+				formatter: function(value, rowData, rowIndex) {
+				return rowData.code;
+			    },">模板代码</th>
+				<th data-options="field:'name',width:100,formatter:nameFormatter">模板名称</th>
+				<!-- <th data-options="field:'table',width:100">数据库表</th> -->
+				<th data-options="field:'code',width:100,formatter:formatterModelDetail">模板明细</th>
+				<th data-options="field:'excelDetail',width:100,formatter:fileDetail">Excel文件</th>
+				<th data-options="field:'createTime',width:150,formatter:dateFormatter">创建时间</th>
+			</tr>
+		</thead>
+	</table>
+	<div id="model_dg_tb">
+		<div>
+			<a href="#" class="easyui-linkbutton"
+				data-options="iconCls:'icon-add',plain:true,"
+				onclick="openImportDialog()">增加模板</a> <a href="#"
+				class="easyui-linkbutton"
+				data-options="iconCls:'icon-remove',plain:true,"
+				onclick="deleteModel()">删除模板</a> <a href="#"
+				class="easyui-linkbutton"
+				data-options="iconCls:'icon-drivego',plain:true,"
+				onclick="commonImport()">自定义导入</a>
+		</div>
+	</div>
+
+	<!-- 导入Excel的dialog及js定义 -->
+	<div id="dlg">
+		<div class="easyui-layout" data-options="fit:true">
+			<div data-options="region:'west',split:true"
+				style="width:180px;padding:2px">
+				<div id="tb">
+					<div>
+						<a href="#" class="easyui-linkbutton easyui-tooltips"
+							title="选择Excel中的表头构造模板"
+							data-options="iconCls:'icon-add',plain:true"
+							onclick="kankan(this)">多选添加</a>
+					</div>
+				</div>
+				<table id="ExcelHead"></table>
+			</div>
+
+			<div data-options="region:'center'" style="padding:2px">
+				<div id="tt" class="easyui-tabs" data-options="fit:true,
+				onBeforeClose:endEdit" style="width:700px;height:250px"></div>
+			</div>
+		</div>
+	</div>
+	<!-- 导入Excel窗口 -->
+	<div id="chooseExcelWin" class="easyui-window" title="导入"
+		data-options="iconCls:'icon-table',draggable:true,minimizable:true,collapsible:false, closable:true,closed:true,shadow:true,modal:true"
+		style="width:300px;height:150px;">
+		<form id="form1" method="post"
+			action="/fleet-admin/commonImport/listExcelName.do"
+			enctype="multipart/form-data"
+			style="margin-left: 5px;margin-right: 5px;margin-top: 10px">
+			<fieldset>
+				<input type="file" name="clientFile" style="width:160px" />
+			</fieldset>
+			<div style="padding:5px 10px;text-align:center">
+				<input type="submit" value="添加" /> <input type="button"
+					onclick="rejectChooseExcel();" value="取消" />
+			</div>
+		</form>
+	</div>
+	<!--&lt;!&ndash; 自定义导入表 &ndash;&gt;-->
+	<!--<div id="uploadFile" class="easyui-window" title="导入"-->
+		<!--data-options="iconCls:'icon-table',draggable:true,minimizable:true,collapsible:false, closable:true,closed:true,shadow:true,modal:true"-->
+		<!--style="width:300px;height:150px;">-->
+		<!--<form id="form1" method="post"-->
+			<!--action="/fleet-admin/commonImport/importExcel.do?type=MILEAGE"-->
+			<!--enctype="multipart/form-data"-->
+			<!--style="margin-left: 5px;margin-right: 5px;margin-top: 10px">-->
+			<!--<fieldset>-->
+				<!--<input type="file" name="clientFile" style="width:160px" />-->
+			<!--</fieldset>-->
+			<!--<div style="padding:5px 10px;text-align:center">-->
+				<!--<input type="submit" value="导入" /> <input type="button"-->
+					<!--onclick="rejectChooseExcel();" value="取消" />-->
+			<!--</div>-->
+		<!--</form>-->
+	<!--</div>-->
+<script type="text/javascript" src="../../js/webpage/excelModel-importExcel.js"></script>
+<script type="text/javascript" src="../../js/webpage/excelModel-excelModel.js"></script>
+
+</body>
+</html>

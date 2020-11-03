@@ -1,0 +1,509 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mz3co.fleet.dataaccess.dao.CostsMapper">
+  <resultMap id="BaseResultMap" type="com.mz3co.fleet.dataaccess.model.Costs">
+    <id column="ID" jdbcType="DECIMAL" property="id" />
+    <result column="FLEET_NAME" jdbcType="VARCHAR" property="fleetName" />
+    <result column="CHARGE_NAME" jdbcType="VARCHAR" property="chargeName" />
+    <result column="IN_EXP" jdbcType="VARCHAR" property="inExp" />
+    <result column="COST_NAME" jdbcType="VARCHAR" property="costName" />
+    <result column="COST_MONEY" jdbcType="VARCHAR" property="costMoney" />
+    <result column="HAPPEN_DATE" jdbcType="DATE" property="happenDate" />
+    <result column="REMARK" jdbcType="VARCHAR" property="remark" />
+    <result column="CHECK_FLAG" jdbcType="VARCHAR" property="checkFlag" />
+    <result column="VERIFICAT" jdbcType="VARCHAR" property="verificat" />
+    <result column="DEL_STATUS" jdbcType="DECIMAL" property="delStatus" />
+    <result column="BUSINESS_ID" jdbcType="DECIMAL" property="businessId" />
+    <result column="IS_CARRY" jdbcType="DECIMAL" property="isCarry" />
+    <result column="CARRY_ID" jdbcType="DECIMAL" property="carryId" />
+    <result column="INVOICE_NO" jdbcType="VARCHAR" property="invoiceNo" />
+    <result column="CARRY_TYPE" jdbcType="VARCHAR" property="carryType" />
+    <result column="BUSINESS_TYPE" jdbcType="VARCHAR" property="businessType" />
+    <result column="MONTH_ACCOUNT_ID" jdbcType="VARCHAR" property="monthAccountId" />
+    <result column="VEHICLE_ID" jdbcType="DECIMAL" property="vehicleId" />
+    <result column="IS_FORMAL" jdbcType="DECIMAL" property="isFormal" />
+    <result column="FORMAL_ID" jdbcType="DECIMAL" property="formalId" />
+    <result column="CACULATE_COST_ID" jdbcType="DECIMAL" property="caculateCostId" />
+    <result column="FEE_RATE" jdbcType="VARCHAR" property="feeRate" />
+  </resultMap>
+  <sql id="Example_Where_Clause">
+    <where>
+      <foreach collection="oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause">
+    <where>
+      <foreach collection="example.oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List">
+    ID, FLEET_NAME, CHARGE_NAME, IN_EXP, COST_NAME, COST_MONEY, HAPPEN_DATE, REMARK, 
+    CHECK_FLAG, VERIFICAT, DEL_STATUS, BUSINESS_ID, IS_CARRY, CARRY_ID, INVOICE_NO, CARRY_TYPE, 
+    BUSINESS_TYPE, MONTH_ACCOUNT_ID, VEHICLE_ID, IS_FORMAL, FORMAL_ID, CACULATE_COST_ID, 
+    FEE_RATE
+  </sql>
+  <select id="selectByExample" parameterType="com.mz3co.fleet.dataaccess.model.CostsExample" resultMap="BaseResultMap">
+    <include refid="OracleDialectPrefix" />
+    select
+    <if test="distinct">
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from COSTS
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null">
+      order by ${orderByClause}
+    </if>
+    <include refid="OracleDialectSuffix" />
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.math.BigDecimal" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from COSTS
+    where ID = #{id,jdbcType=DECIMAL}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.math.BigDecimal">
+    delete from COSTS
+    where ID = #{id,jdbcType=DECIMAL}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.mz3co.fleet.dataaccess.model.CostsExample">
+    delete from COSTS
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.mz3co.fleet.dataaccess.model.Costs">
+    insert into COSTS (ID, FLEET_NAME, CHARGE_NAME, 
+      IN_EXP, COST_NAME, COST_MONEY, 
+      HAPPEN_DATE, REMARK, CHECK_FLAG, 
+      VERIFICAT, DEL_STATUS, BUSINESS_ID, 
+      IS_CARRY, CARRY_ID, INVOICE_NO, 
+      CARRY_TYPE, BUSINESS_TYPE, MONTH_ACCOUNT_ID, 
+      VEHICLE_ID, IS_FORMAL, FORMAL_ID, 
+      CACULATE_COST_ID, FEE_RATE)
+    values (#{id,jdbcType=DECIMAL}, #{fleetName,jdbcType=VARCHAR}, #{chargeName,jdbcType=VARCHAR}, 
+      #{inExp,jdbcType=VARCHAR}, #{costName,jdbcType=VARCHAR}, #{costMoney,jdbcType=VARCHAR}, 
+      #{happenDate,jdbcType=DATE}, #{remark,jdbcType=VARCHAR}, #{checkFlag,jdbcType=VARCHAR}, 
+      #{verificat,jdbcType=VARCHAR}, #{delStatus,jdbcType=DECIMAL}, #{businessId,jdbcType=DECIMAL}, 
+      #{isCarry,jdbcType=DECIMAL}, #{carryId,jdbcType=DECIMAL}, #{invoiceNo,jdbcType=VARCHAR}, 
+      #{carryType,jdbcType=VARCHAR}, #{businessType,jdbcType=VARCHAR}, #{monthAccountId,jdbcType=VARCHAR}, 
+      #{vehicleId,jdbcType=DECIMAL}, #{isFormal,jdbcType=DECIMAL}, #{formalId,jdbcType=DECIMAL}, 
+      #{caculateCostId,jdbcType=DECIMAL}, #{feeRate,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.mz3co.fleet.dataaccess.model.Costs">
+    insert into COSTS
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        ID,
+      </if>
+      <if test="fleetName != null">
+        FLEET_NAME,
+      </if>
+      <if test="chargeName != null">
+        CHARGE_NAME,
+      </if>
+      <if test="inExp != null">
+        IN_EXP,
+      </if>
+      <if test="costName != null">
+        COST_NAME,
+      </if>
+      <if test="costMoney != null">
+        COST_MONEY,
+      </if>
+      <if test="happenDate != null">
+        HAPPEN_DATE,
+      </if>
+      <if test="remark != null">
+        REMARK,
+      </if>
+      <if test="checkFlag != null">
+        CHECK_FLAG,
+      </if>
+      <if test="verificat != null">
+        VERIFICAT,
+      </if>
+      <if test="delStatus != null">
+        DEL_STATUS,
+      </if>
+      <if test="businessId != null">
+        BUSINESS_ID,
+      </if>
+      <if test="isCarry != null">
+        IS_CARRY,
+      </if>
+      <if test="carryId != null">
+        CARRY_ID,
+      </if>
+      <if test="invoiceNo != null">
+        INVOICE_NO,
+      </if>
+      <if test="carryType != null">
+        CARRY_TYPE,
+      </if>
+      <if test="businessType != null">
+        BUSINESS_TYPE,
+      </if>
+      <if test="monthAccountId != null">
+        MONTH_ACCOUNT_ID,
+      </if>
+      <if test="vehicleId != null">
+        VEHICLE_ID,
+      </if>
+      <if test="isFormal != null">
+        IS_FORMAL,
+      </if>
+      <if test="formalId != null">
+        FORMAL_ID,
+      </if>
+      <if test="caculateCostId != null">
+        CACULATE_COST_ID,
+      </if>
+      <if test="feeRate != null">
+        FEE_RATE,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="id != null">
+        #{id,jdbcType=DECIMAL},
+      </if>
+      <if test="fleetName != null">
+        #{fleetName,jdbcType=VARCHAR},
+      </if>
+      <if test="chargeName != null">
+        #{chargeName,jdbcType=VARCHAR},
+      </if>
+      <if test="inExp != null">
+        #{inExp,jdbcType=VARCHAR},
+      </if>
+      <if test="costName != null">
+        #{costName,jdbcType=VARCHAR},
+      </if>
+      <if test="costMoney != null">
+        #{costMoney,jdbcType=VARCHAR},
+      </if>
+      <if test="happenDate != null">
+        #{happenDate,jdbcType=DATE},
+      </if>
+      <if test="remark != null">
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="checkFlag != null">
+        #{checkFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="verificat != null">
+        #{verificat,jdbcType=VARCHAR},
+      </if>
+      <if test="delStatus != null">
+        #{delStatus,jdbcType=DECIMAL},
+      </if>
+      <if test="businessId != null">
+        #{businessId,jdbcType=DECIMAL},
+      </if>
+      <if test="isCarry != null">
+        #{isCarry,jdbcType=DECIMAL},
+      </if>
+      <if test="carryId != null">
+        #{carryId,jdbcType=DECIMAL},
+      </if>
+      <if test="invoiceNo != null">
+        #{invoiceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="carryType != null">
+        #{carryType,jdbcType=VARCHAR},
+      </if>
+      <if test="businessType != null">
+        #{businessType,jdbcType=VARCHAR},
+      </if>
+      <if test="monthAccountId != null">
+        #{monthAccountId,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleId != null">
+        #{vehicleId,jdbcType=DECIMAL},
+      </if>
+      <if test="isFormal != null">
+        #{isFormal,jdbcType=DECIMAL},
+      </if>
+      <if test="formalId != null">
+        #{formalId,jdbcType=DECIMAL},
+      </if>
+      <if test="caculateCostId != null">
+        #{caculateCostId,jdbcType=DECIMAL},
+      </if>
+      <if test="feeRate != null">
+        #{feeRate,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.mz3co.fleet.dataaccess.model.CostsExample" resultType="java.lang.Integer">
+    select count(*) from COSTS
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map">
+    update COSTS
+    <set>
+      <if test="record.id != null">
+        ID = #{record.id,jdbcType=DECIMAL},
+      </if>
+      <if test="record.fleetName != null">
+        FLEET_NAME = #{record.fleetName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.chargeName != null">
+        CHARGE_NAME = #{record.chargeName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.inExp != null">
+        IN_EXP = #{record.inExp,jdbcType=VARCHAR},
+      </if>
+      <if test="record.costName != null">
+        COST_NAME = #{record.costName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.costMoney != null">
+        COST_MONEY = #{record.costMoney,jdbcType=VARCHAR},
+      </if>
+      <if test="record.happenDate != null">
+        HAPPEN_DATE = #{record.happenDate,jdbcType=DATE},
+      </if>
+      <if test="record.remark != null">
+        REMARK = #{record.remark,jdbcType=VARCHAR},
+      </if>
+      <if test="record.checkFlag != null">
+        CHECK_FLAG = #{record.checkFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="record.verificat != null">
+        VERIFICAT = #{record.verificat,jdbcType=VARCHAR},
+      </if>
+      <if test="record.delStatus != null">
+        DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL},
+      </if>
+      <if test="record.businessId != null">
+        BUSINESS_ID = #{record.businessId,jdbcType=DECIMAL},
+      </if>
+      <if test="record.isCarry != null">
+        IS_CARRY = #{record.isCarry,jdbcType=DECIMAL},
+      </if>
+      <if test="record.carryId != null">
+        CARRY_ID = #{record.carryId,jdbcType=DECIMAL},
+      </if>
+      <if test="record.invoiceNo != null">
+        INVOICE_NO = #{record.invoiceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="record.carryType != null">
+        CARRY_TYPE = #{record.carryType,jdbcType=VARCHAR},
+      </if>
+      <if test="record.businessType != null">
+        BUSINESS_TYPE = #{record.businessType,jdbcType=VARCHAR},
+      </if>
+      <if test="record.monthAccountId != null">
+        MONTH_ACCOUNT_ID = #{record.monthAccountId,jdbcType=VARCHAR},
+      </if>
+      <if test="record.vehicleId != null">
+        VEHICLE_ID = #{record.vehicleId,jdbcType=DECIMAL},
+      </if>
+      <if test="record.isFormal != null">
+        IS_FORMAL = #{record.isFormal,jdbcType=DECIMAL},
+      </if>
+      <if test="record.formalId != null">
+        FORMAL_ID = #{record.formalId,jdbcType=DECIMAL},
+      </if>
+      <if test="record.caculateCostId != null">
+        CACULATE_COST_ID = #{record.caculateCostId,jdbcType=DECIMAL},
+      </if>
+      <if test="record.feeRate != null">
+        FEE_RATE = #{record.feeRate,jdbcType=VARCHAR},
+      </if>
+    </set>
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map">
+    update COSTS
+    set ID = #{record.id,jdbcType=DECIMAL},
+      FLEET_NAME = #{record.fleetName,jdbcType=VARCHAR},
+      CHARGE_NAME = #{record.chargeName,jdbcType=VARCHAR},
+      IN_EXP = #{record.inExp,jdbcType=VARCHAR},
+      COST_NAME = #{record.costName,jdbcType=VARCHAR},
+      COST_MONEY = #{record.costMoney,jdbcType=VARCHAR},
+      HAPPEN_DATE = #{record.happenDate,jdbcType=DATE},
+      REMARK = #{record.remark,jdbcType=VARCHAR},
+      CHECK_FLAG = #{record.checkFlag,jdbcType=VARCHAR},
+      VERIFICAT = #{record.verificat,jdbcType=VARCHAR},
+      DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL},
+      BUSINESS_ID = #{record.businessId,jdbcType=DECIMAL},
+      IS_CARRY = #{record.isCarry,jdbcType=DECIMAL},
+      CARRY_ID = #{record.carryId,jdbcType=DECIMAL},
+      INVOICE_NO = #{record.invoiceNo,jdbcType=VARCHAR},
+      CARRY_TYPE = #{record.carryType,jdbcType=VARCHAR},
+      BUSINESS_TYPE = #{record.businessType,jdbcType=VARCHAR},
+      MONTH_ACCOUNT_ID = #{record.monthAccountId,jdbcType=VARCHAR},
+      VEHICLE_ID = #{record.vehicleId,jdbcType=DECIMAL},
+      IS_FORMAL = #{record.isFormal,jdbcType=DECIMAL},
+      FORMAL_ID = #{record.formalId,jdbcType=DECIMAL},
+      CACULATE_COST_ID = #{record.caculateCostId,jdbcType=DECIMAL},
+      FEE_RATE = #{record.feeRate,jdbcType=VARCHAR}
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.mz3co.fleet.dataaccess.model.Costs">
+    update COSTS
+    <set>
+      <if test="fleetName != null">
+        FLEET_NAME = #{fleetName,jdbcType=VARCHAR},
+      </if>
+      <if test="chargeName != null">
+        CHARGE_NAME = #{chargeName,jdbcType=VARCHAR},
+      </if>
+      <if test="inExp != null">
+        IN_EXP = #{inExp,jdbcType=VARCHAR},
+      </if>
+      <if test="costName != null">
+        COST_NAME = #{costName,jdbcType=VARCHAR},
+      </if>
+      <if test="costMoney != null">
+        COST_MONEY = #{costMoney,jdbcType=VARCHAR},
+      </if>
+      <if test="happenDate != null">
+        HAPPEN_DATE = #{happenDate,jdbcType=DATE},
+      </if>
+      <if test="remark != null">
+        REMARK = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="checkFlag != null">
+        CHECK_FLAG = #{checkFlag,jdbcType=VARCHAR},
+      </if>
+      <if test="verificat != null">
+        VERIFICAT = #{verificat,jdbcType=VARCHAR},
+      </if>
+      <if test="delStatus != null">
+        DEL_STATUS = #{delStatus,jdbcType=DECIMAL},
+      </if>
+      <if test="businessId != null">
+        BUSINESS_ID = #{businessId,jdbcType=DECIMAL},
+      </if>
+      <if test="isCarry != null">
+        IS_CARRY = #{isCarry,jdbcType=DECIMAL},
+      </if>
+      <if test="carryId != null">
+        CARRY_ID = #{carryId,jdbcType=DECIMAL},
+      </if>
+      <if test="invoiceNo != null">
+        INVOICE_NO = #{invoiceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="carryType != null">
+        CARRY_TYPE = #{carryType,jdbcType=VARCHAR},
+      </if>
+      <if test="businessType != null">
+        BUSINESS_TYPE = #{businessType,jdbcType=VARCHAR},
+      </if>
+      <if test="monthAccountId != null">
+        MONTH_ACCOUNT_ID = #{monthAccountId,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleId != null">
+        VEHICLE_ID = #{vehicleId,jdbcType=DECIMAL},
+      </if>
+      <if test="isFormal != null">
+        IS_FORMAL = #{isFormal,jdbcType=DECIMAL},
+      </if>
+      <if test="formalId != null">
+        FORMAL_ID = #{formalId,jdbcType=DECIMAL},
+      </if>
+      <if test="caculateCostId != null">
+        CACULATE_COST_ID = #{caculateCostId,jdbcType=DECIMAL},
+      </if>
+      <if test="feeRate != null">
+        FEE_RATE = #{feeRate,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=DECIMAL}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.mz3co.fleet.dataaccess.model.Costs">
+    update COSTS
+    set FLEET_NAME = #{fleetName,jdbcType=VARCHAR},
+      CHARGE_NAME = #{chargeName,jdbcType=VARCHAR},
+      IN_EXP = #{inExp,jdbcType=VARCHAR},
+      COST_NAME = #{costName,jdbcType=VARCHAR},
+      COST_MONEY = #{costMoney,jdbcType=VARCHAR},
+      HAPPEN_DATE = #{happenDate,jdbcType=DATE},
+      REMARK = #{remark,jdbcType=VARCHAR},
+      CHECK_FLAG = #{checkFlag,jdbcType=VARCHAR},
+      VERIFICAT = #{verificat,jdbcType=VARCHAR},
+      DEL_STATUS = #{delStatus,jdbcType=DECIMAL},
+      BUSINESS_ID = #{businessId,jdbcType=DECIMAL},
+      IS_CARRY = #{isCarry,jdbcType=DECIMAL},
+      CARRY_ID = #{carryId,jdbcType=DECIMAL},
+      INVOICE_NO = #{invoiceNo,jdbcType=VARCHAR},
+      CARRY_TYPE = #{carryType,jdbcType=VARCHAR},
+      BUSINESS_TYPE = #{businessType,jdbcType=VARCHAR},
+      MONTH_ACCOUNT_ID = #{monthAccountId,jdbcType=VARCHAR},
+      VEHICLE_ID = #{vehicleId,jdbcType=DECIMAL},
+      IS_FORMAL = #{isFormal,jdbcType=DECIMAL},
+      FORMAL_ID = #{formalId,jdbcType=DECIMAL},
+      CACULATE_COST_ID = #{caculateCostId,jdbcType=DECIMAL},
+      FEE_RATE = #{feeRate,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=DECIMAL}
+  </update>
+  <sql id="OracleDialectPrefix">
+    <if test="page != null">
+      select * from ( select row_.*, rownum rownum_ from ( 
+    </if>
+  </sql>
+  <sql id="OracleDialectSuffix">
+    <if test="page != null">
+      <![CDATA[ ) row_  where rownum <= #{page.end} ) where rownum_ > #{page.begin}  ]]>
+    </if>
+  </sql>
+
+</mapper>

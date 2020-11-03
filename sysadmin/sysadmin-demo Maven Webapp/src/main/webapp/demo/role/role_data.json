@@ -1,0 +1,11 @@
+{"total":10,"rows":[
+	{"workgroup_code":"AA","workgroup_name":"Administrator","operatename":"业务管理","operate":"业务管理"},
+	{"workgroup_code":"AB","workgroup_name":"领导组","operatename":"","operate":""},
+	{"workgroup_code":"AC","workgroup_name":"主管组","operatename":"","operate":""},
+	{"workgroup_code":"BA","workgroup_name":"业务组","operatename":"","operate":""},
+	{"workgroup_code":"BB","workgroup_name":"销售组","operatename":"","operate":""},
+	{"workgroup_code":"BC","workgroup_name":"审核组","operatename":"","operate":""},
+	{"workgroup_code":"CA","workgroup_name":"调度组","operatename":"","operate":""},
+	{"workgroup_code":"DA","workgroup_name":"资料组","operatename":"","operate":""},
+	{"workgroup_code":"EA","workgroup_name":"财务组","operatename":"","operate":""}
+]}

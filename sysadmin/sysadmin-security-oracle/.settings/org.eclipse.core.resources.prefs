@@ -1,0 +1,8 @@
+eclipse.preferences.version=1
+encoding//src/main/java=UTF-8
+encoding//src/main/java/com/mz3co/sysadmin/security/MyAuthenticationFilter.java=UTF-8
+encoding//src/main/java/com/mz3co/sysadmin/security/MyAuthorizationFilter.java=UTF-8
+encoding//src/main/java/com/mz3co/sysadmin/security/MySimpleUrlAuthenticationSuccessHandler.java=UTF-8
+encoding//src/main/java/com/mz3co/sysadmin/security/MyUserDetailService.java=UTF-8
+encoding//src/test/java=UTF-8
+encoding/<project>=UTF-8

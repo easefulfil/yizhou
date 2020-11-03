@@ -1,0 +1,478 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.fleet.dataaccess.dao.GwmsTransportInvMapper" >
+  <resultMap id="BaseResultMap" type="com.mz3co.fleet.dataaccess.model.GwmsTransportInv" >
+    <id column="INV_ID" property="invId" jdbcType="DECIMAL" />
+    <result column="BULK_VEHICLE_ID" property="bulkVehicleId" jdbcType="DECIMAL" />
+    <result column="TMS_INV_SID" property="tmsInvSid" jdbcType="VARCHAR" />
+    <result column="DLV_CORP_SID" property="dlvCorpSid" jdbcType="VARCHAR" />
+    <result column="DIV_CORP_NAME" property="divCorpName" jdbcType="VARCHAR" />
+    <result column="VEHICLE_MARK" property="vehicleMark" jdbcType="VARCHAR" />
+    <result column="VEHICLE_TYPE" property="vehicleType" jdbcType="VARCHAR" />
+    <result column="DRIVER_NAME" property="driverName" jdbcType="VARCHAR" />
+    <result column="MOBILE_NO" property="mobileNo" jdbcType="VARCHAR" />
+    <result column="CREATE_DATE" property="createDate" jdbcType="DATE" />
+    <result column="DELIVER_DATE" property="deliverDate" jdbcType="DATE" />
+    <result column="CAL_ARRIVE_DATE" property="calArriveDate" jdbcType="DATE" />
+    <result column="TONNAGE" property="tonnage" jdbcType="FLOAT" />
+    <result column="CONFIRM_TYPE" property="confirmType" jdbcType="VARCHAR" />
+    <result column="CONFIRM_DATE" property="confirmDate" jdbcType="DATE" />
+    <result column="INV_PHOTO_DATA" property="invPhotoData" jdbcType="VARCHAR" />
+    <result column="INV_PHOTO_DATA_DATE" property="invPhotoDataDate" jdbcType="VARCHAR" />
+    <result column="REMARK1" property="remark1" jdbcType="VARCHAR" />
+    <result column="REMARK2" property="remark2" jdbcType="VARCHAR" />
+    <result column="REMARK3" property="remark3" jdbcType="VARCHAR" />
+    <result column="TONNAGE_REMARK" property="tonnageRemark" jdbcType="VARCHAR" />
+  </resultMap>
+  <sql id="Example_Where_Clause" >
+    <where >
+      <foreach collection="oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause" >
+    <where >
+      <foreach collection="example.oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List" >
+    INV_ID, BULK_VEHICLE_ID, TMS_INV_SID, DLV_CORP_SID, DIV_CORP_NAME, VEHICLE_MARK, 
+    VEHICLE_TYPE, DRIVER_NAME, MOBILE_NO, CREATE_DATE, DELIVER_DATE, CAL_ARRIVE_DATE, 
+    TONNAGE, CONFIRM_TYPE, CONFIRM_DATE, INV_PHOTO_DATA, INV_PHOTO_DATA_DATE, REMARK1, 
+    REMARK2, REMARK3, TONNAGE_REMARK
+  </sql>
+  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportInvExample" >
+    <include refid="OracleDialectPrefix" />
+    select
+    <if test="distinct" >
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from GWMS_TRANSPORT_INV
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null" >
+      order by ${orderByClause}
+    </if>
+    <include refid="OracleDialectSuffix" />
+  </select>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.math.BigDecimal" >
+    select 
+    <include refid="Base_Column_List" />
+    from GWMS_TRANSPORT_INV
+    where INV_ID = #{invId,jdbcType=DECIMAL}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.math.BigDecimal" >
+    delete from GWMS_TRANSPORT_INV
+    where INV_ID = #{invId,jdbcType=DECIMAL}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportInvExample" >
+    delete from GWMS_TRANSPORT_INV
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportInv" >
+    insert into GWMS_TRANSPORT_INV (INV_ID, BULK_VEHICLE_ID, TMS_INV_SID, 
+      DLV_CORP_SID, DIV_CORP_NAME, VEHICLE_MARK, 
+      VEHICLE_TYPE, DRIVER_NAME, MOBILE_NO, 
+      CREATE_DATE, DELIVER_DATE, CAL_ARRIVE_DATE, 
+      TONNAGE, CONFIRM_TYPE, CONFIRM_DATE, 
+      INV_PHOTO_DATA, INV_PHOTO_DATA_DATE, REMARK1, 
+      REMARK2, REMARK3, TONNAGE_REMARK
+      )
+    values (#{invId,jdbcType=DECIMAL}, #{bulkVehicleId,jdbcType=DECIMAL}, #{tmsInvSid,jdbcType=VARCHAR}, 
+      #{dlvCorpSid,jdbcType=VARCHAR}, #{divCorpName,jdbcType=VARCHAR}, #{vehicleMark,jdbcType=VARCHAR}, 
+      #{vehicleType,jdbcType=VARCHAR}, #{driverName,jdbcType=VARCHAR}, #{mobileNo,jdbcType=VARCHAR}, 
+      #{createDate,jdbcType=DATE}, #{deliverDate,jdbcType=DATE}, #{calArriveDate,jdbcType=DATE}, 
+      #{tonnage,jdbcType=FLOAT}, #{confirmType,jdbcType=VARCHAR}, #{confirmDate,jdbcType=DATE}, 
+      #{invPhotoData,jdbcType=VARCHAR}, #{invPhotoDataDate,jdbcType=VARCHAR}, #{remark1,jdbcType=VARCHAR}, 
+      #{remark2,jdbcType=VARCHAR}, #{remark3,jdbcType=VARCHAR}, #{tonnageRemark,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportInv" >
+    insert into GWMS_TRANSPORT_INV
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="invId != null" >
+        INV_ID,
+      </if>
+      <if test="bulkVehicleId != null" >
+        BULK_VEHICLE_ID,
+      </if>
+      <if test="tmsInvSid != null" >
+        TMS_INV_SID,
+      </if>
+      <if test="dlvCorpSid != null" >
+        DLV_CORP_SID,
+      </if>
+      <if test="divCorpName != null" >
+        DIV_CORP_NAME,
+      </if>
+      <if test="vehicleMark != null" >
+        VEHICLE_MARK,
+      </if>
+      <if test="vehicleType != null" >
+        VEHICLE_TYPE,
+      </if>
+      <if test="driverName != null" >
+        DRIVER_NAME,
+      </if>
+      <if test="mobileNo != null" >
+        MOBILE_NO,
+      </if>
+      <if test="createDate != null" >
+        CREATE_DATE,
+      </if>
+      <if test="deliverDate != null" >
+        DELIVER_DATE,
+      </if>
+      <if test="calArriveDate != null" >
+        CAL_ARRIVE_DATE,
+      </if>
+      <if test="tonnage != null" >
+        TONNAGE,
+      </if>
+      <if test="confirmType != null" >
+        CONFIRM_TYPE,
+      </if>
+      <if test="confirmDate != null" >
+        CONFIRM_DATE,
+      </if>
+      <if test="invPhotoData != null" >
+        INV_PHOTO_DATA,
+      </if>
+      <if test="invPhotoDataDate != null" >
+        INV_PHOTO_DATA_DATE,
+      </if>
+      <if test="remark1 != null" >
+        REMARK1,
+      </if>
+      <if test="remark2 != null" >
+        REMARK2,
+      </if>
+      <if test="remark3 != null" >
+        REMARK3,
+      </if>
+      <if test="tonnageRemark != null" >
+        TONNAGE_REMARK,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="invId != null" >
+        #{invId,jdbcType=DECIMAL},
+      </if>
+      <if test="bulkVehicleId != null" >
+        #{bulkVehicleId,jdbcType=DECIMAL},
+      </if>
+      <if test="tmsInvSid != null" >
+        #{tmsInvSid,jdbcType=VARCHAR},
+      </if>
+      <if test="dlvCorpSid != null" >
+        #{dlvCorpSid,jdbcType=VARCHAR},
+      </if>
+      <if test="divCorpName != null" >
+        #{divCorpName,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleMark != null" >
+        #{vehicleMark,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleType != null" >
+        #{vehicleType,jdbcType=VARCHAR},
+      </if>
+      <if test="driverName != null" >
+        #{driverName,jdbcType=VARCHAR},
+      </if>
+      <if test="mobileNo != null" >
+        #{mobileNo,jdbcType=VARCHAR},
+      </if>
+      <if test="createDate != null" >
+        #{createDate,jdbcType=DATE},
+      </if>
+      <if test="deliverDate != null" >
+        #{deliverDate,jdbcType=DATE},
+      </if>
+      <if test="calArriveDate != null" >
+        #{calArriveDate,jdbcType=DATE},
+      </if>
+      <if test="tonnage != null" >
+        #{tonnage,jdbcType=FLOAT},
+      </if>
+      <if test="confirmType != null" >
+        #{confirmType,jdbcType=VARCHAR},
+      </if>
+      <if test="confirmDate != null" >
+        #{confirmDate,jdbcType=DATE},
+      </if>
+      <if test="invPhotoData != null" >
+        #{invPhotoData,jdbcType=VARCHAR},
+      </if>
+      <if test="invPhotoDataDate != null" >
+        #{invPhotoDataDate,jdbcType=VARCHAR},
+      </if>
+      <if test="remark1 != null" >
+        #{remark1,jdbcType=VARCHAR},
+      </if>
+      <if test="remark2 != null" >
+        #{remark2,jdbcType=VARCHAR},
+      </if>
+      <if test="remark3 != null" >
+        #{remark3,jdbcType=VARCHAR},
+      </if>
+      <if test="tonnageRemark != null" >
+        #{tonnageRemark,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportInvExample" resultType="java.lang.Integer" >
+    select count(*) from GWMS_TRANSPORT_INV
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map" >
+    update GWMS_TRANSPORT_INV
+    <set >
+      <if test="record.invId != null" >
+        INV_ID = #{record.invId,jdbcType=DECIMAL},
+      </if>
+      <if test="record.bulkVehicleId != null" >
+        BULK_VEHICLE_ID = #{record.bulkVehicleId,jdbcType=DECIMAL},
+      </if>
+      <if test="record.tmsInvSid != null" >
+        TMS_INV_SID = #{record.tmsInvSid,jdbcType=VARCHAR},
+      </if>
+      <if test="record.dlvCorpSid != null" >
+        DLV_CORP_SID = #{record.dlvCorpSid,jdbcType=VARCHAR},
+      </if>
+      <if test="record.divCorpName != null" >
+        DIV_CORP_NAME = #{record.divCorpName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.vehicleMark != null" >
+        VEHICLE_MARK = #{record.vehicleMark,jdbcType=VARCHAR},
+      </if>
+      <if test="record.vehicleType != null" >
+        VEHICLE_TYPE = #{record.vehicleType,jdbcType=VARCHAR},
+      </if>
+      <if test="record.driverName != null" >
+        DRIVER_NAME = #{record.driverName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.mobileNo != null" >
+        MOBILE_NO = #{record.mobileNo,jdbcType=VARCHAR},
+      </if>
+      <if test="record.createDate != null" >
+        CREATE_DATE = #{record.createDate,jdbcType=DATE},
+      </if>
+      <if test="record.deliverDate != null" >
+        DELIVER_DATE = #{record.deliverDate,jdbcType=DATE},
+      </if>
+      <if test="record.calArriveDate != null" >
+        CAL_ARRIVE_DATE = #{record.calArriveDate,jdbcType=DATE},
+      </if>
+      <if test="record.tonnage != null" >
+        TONNAGE = #{record.tonnage,jdbcType=FLOAT},
+      </if>
+      <if test="record.confirmType != null" >
+        CONFIRM_TYPE = #{record.confirmType,jdbcType=VARCHAR},
+      </if>
+      <if test="record.confirmDate != null" >
+        CONFIRM_DATE = #{record.confirmDate,jdbcType=DATE},
+      </if>
+      <if test="record.invPhotoData != null" >
+        INV_PHOTO_DATA = #{record.invPhotoData,jdbcType=VARCHAR},
+      </if>
+      <if test="record.invPhotoDataDate != null" >
+        INV_PHOTO_DATA_DATE = #{record.invPhotoDataDate,jdbcType=VARCHAR},
+      </if>
+      <if test="record.remark1 != null" >
+        REMARK1 = #{record.remark1,jdbcType=VARCHAR},
+      </if>
+      <if test="record.remark2 != null" >
+        REMARK2 = #{record.remark2,jdbcType=VARCHAR},
+      </if>
+      <if test="record.remark3 != null" >
+        REMARK3 = #{record.remark3,jdbcType=VARCHAR},
+      </if>
+      <if test="record.tonnageRemark != null" >
+        TONNAGE_REMARK = #{record.tonnageRemark,jdbcType=VARCHAR},
+      </if>
+    </set>
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map" >
+    update GWMS_TRANSPORT_INV
+    set INV_ID = #{record.invId,jdbcType=DECIMAL},
+      BULK_VEHICLE_ID = #{record.bulkVehicleId,jdbcType=DECIMAL},
+      TMS_INV_SID = #{record.tmsInvSid,jdbcType=VARCHAR},
+      DLV_CORP_SID = #{record.dlvCorpSid,jdbcType=VARCHAR},
+      DIV_CORP_NAME = #{record.divCorpName,jdbcType=VARCHAR},
+      VEHICLE_MARK = #{record.vehicleMark,jdbcType=VARCHAR},
+      VEHICLE_TYPE = #{record.vehicleType,jdbcType=VARCHAR},
+      DRIVER_NAME = #{record.driverName,jdbcType=VARCHAR},
+      MOBILE_NO = #{record.mobileNo,jdbcType=VARCHAR},
+      CREATE_DATE = #{record.createDate,jdbcType=DATE},
+      DELIVER_DATE = #{record.deliverDate,jdbcType=DATE},
+      CAL_ARRIVE_DATE = #{record.calArriveDate,jdbcType=DATE},
+      TONNAGE = #{record.tonnage,jdbcType=FLOAT},
+      CONFIRM_TYPE = #{record.confirmType,jdbcType=VARCHAR},
+      CONFIRM_DATE = #{record.confirmDate,jdbcType=DATE},
+      INV_PHOTO_DATA = #{record.invPhotoData,jdbcType=VARCHAR},
+      INV_PHOTO_DATA_DATE = #{record.invPhotoDataDate,jdbcType=VARCHAR},
+      REMARK1 = #{record.remark1,jdbcType=VARCHAR},
+      REMARK2 = #{record.remark2,jdbcType=VARCHAR},
+      REMARK3 = #{record.remark3,jdbcType=VARCHAR},
+      TONNAGE_REMARK = #{record.tonnageRemark,jdbcType=VARCHAR}
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportInv" >
+    update GWMS_TRANSPORT_INV
+    <set >
+      <if test="bulkVehicleId != null" >
+        BULK_VEHICLE_ID = #{bulkVehicleId,jdbcType=DECIMAL},
+      </if>
+      <if test="tmsInvSid != null" >
+        TMS_INV_SID = #{tmsInvSid,jdbcType=VARCHAR},
+      </if>
+      <if test="dlvCorpSid != null" >
+        DLV_CORP_SID = #{dlvCorpSid,jdbcType=VARCHAR},
+      </if>
+      <if test="divCorpName != null" >
+        DIV_CORP_NAME = #{divCorpName,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleMark != null" >
+        VEHICLE_MARK = #{vehicleMark,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleType != null" >
+        VEHICLE_TYPE = #{vehicleType,jdbcType=VARCHAR},
+      </if>
+      <if test="driverName != null" >
+        DRIVER_NAME = #{driverName,jdbcType=VARCHAR},
+      </if>
+      <if test="mobileNo != null" >
+        MOBILE_NO = #{mobileNo,jdbcType=VARCHAR},
+      </if>
+      <if test="createDate != null" >
+        CREATE_DATE = #{createDate,jdbcType=DATE},
+      </if>
+      <if test="deliverDate != null" >
+        DELIVER_DATE = #{deliverDate,jdbcType=DATE},
+      </if>
+      <if test="calArriveDate != null" >
+        CAL_ARRIVE_DATE = #{calArriveDate,jdbcType=DATE},
+      </if>
+      <if test="tonnage != null" >
+        TONNAGE = #{tonnage,jdbcType=FLOAT},
+      </if>
+      <if test="confirmType != null" >
+        CONFIRM_TYPE = #{confirmType,jdbcType=VARCHAR},
+      </if>
+      <if test="confirmDate != null" >
+        CONFIRM_DATE = #{confirmDate,jdbcType=DATE},
+      </if>
+      <if test="invPhotoData != null" >
+        INV_PHOTO_DATA = #{invPhotoData,jdbcType=VARCHAR},
+      </if>
+      <if test="invPhotoDataDate != null" >
+        INV_PHOTO_DATA_DATE = #{invPhotoDataDate,jdbcType=VARCHAR},
+      </if>
+      <if test="remark1 != null" >
+        REMARK1 = #{remark1,jdbcType=VARCHAR},
+      </if>
+      <if test="remark2 != null" >
+        REMARK2 = #{remark2,jdbcType=VARCHAR},
+      </if>
+      <if test="remark3 != null" >
+        REMARK3 = #{remark3,jdbcType=VARCHAR},
+      </if>
+      <if test="tonnageRemark != null" >
+        TONNAGE_REMARK = #{tonnageRemark,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where INV_ID = #{invId,jdbcType=DECIMAL}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportInv" >
+    update GWMS_TRANSPORT_INV
+    set BULK_VEHICLE_ID = #{bulkVehicleId,jdbcType=DECIMAL},
+      TMS_INV_SID = #{tmsInvSid,jdbcType=VARCHAR},
+      DLV_CORP_SID = #{dlvCorpSid,jdbcType=VARCHAR},
+      DIV_CORP_NAME = #{divCorpName,jdbcType=VARCHAR},
+      VEHICLE_MARK = #{vehicleMark,jdbcType=VARCHAR},
+      VEHICLE_TYPE = #{vehicleType,jdbcType=VARCHAR},
+      DRIVER_NAME = #{driverName,jdbcType=VARCHAR},
+      MOBILE_NO = #{mobileNo,jdbcType=VARCHAR},
+      CREATE_DATE = #{createDate,jdbcType=DATE},
+      DELIVER_DATE = #{deliverDate,jdbcType=DATE},
+      CAL_ARRIVE_DATE = #{calArriveDate,jdbcType=DATE},
+      TONNAGE = #{tonnage,jdbcType=FLOAT},
+      CONFIRM_TYPE = #{confirmType,jdbcType=VARCHAR},
+      CONFIRM_DATE = #{confirmDate,jdbcType=DATE},
+      INV_PHOTO_DATA = #{invPhotoData,jdbcType=VARCHAR},
+      INV_PHOTO_DATA_DATE = #{invPhotoDataDate,jdbcType=VARCHAR},
+      REMARK1 = #{remark1,jdbcType=VARCHAR},
+      REMARK2 = #{remark2,jdbcType=VARCHAR},
+      REMARK3 = #{remark3,jdbcType=VARCHAR},
+      TONNAGE_REMARK = #{tonnageRemark,jdbcType=VARCHAR}
+    where INV_ID = #{invId,jdbcType=DECIMAL}
+  </update>
+  <sql id="OracleDialectPrefix" >
+    <if test="page != null" >
+      select * from ( select row_.*, rownum rownum_ from ( 
+    </if>
+  </sql>
+  <sql id="OracleDialectSuffix" >
+    <if test="page != null" >
+      <![CDATA[ ) row_  where rownum <= #{page.end} ) where rownum_ > #{page.begin}  ]]>
+    </if>
+  </sql>
+</mapper>

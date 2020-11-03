@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>财务报表</title>
+<script type="text/javascript" src="../../bootstrap.js"></script>
+<script type="text/javascript"
+	src="../../Exteasyui/My97DatePicker/WdatePicker.js"></script>
+<script type="text/javascript" src="../../js/jquery.cookie.js"></script>
+
+<script type="text/javascript" src="../../js/jquery.jdirk.js"></script>
+<script type="text/javascript" src="../../js/webpage/fianceReport.js"></script>
+<style type="text/css">
+.container>b {
+	margin-left: 10px;
+	margin-right: 10px;
+}
+</style>
+</head>
+<body>
+	<div class="easyui-layout" fit="true" border="false">
+		<div region="center"
+			data-options="border:false,title:'产值核算报表',iconCls:'icon-search'"
+			style="height:170px;overflow: hidden;">
+			<form id="SearchForm">
+				<table class="datagrid-toolbar" style="width:100%;height:100%;">
+
+					<tr>
+						<!--/fleet-admin/contact/getContactCombox.do?type=客户  -->
+						<td class="container"><b>起止时间：</b><input id="timeStart"
+							name="timeStart" class="Wdate"
+							onclick="WdatePicker({dateFmt:'yyyy-MM-dd'});"
+							style="width:120px;" />——<input id="timeEnd" name="timeEnd"
+							class="Wdate" style="width: 120px"
+							onclick="WdatePicker({dateFmt:'yyyy-MM-dd'});"
+							style="width:120px;" />
+						</td>
+						<td><b>车辆归属：</b>
+							<select name="vehicleBelong"  id="vehicleBelong"  class="easyui-combobox" style="width:150px" data-options="
+						valueField:'text',textField:'text',url:'/fleet-admin/codeLibrary/getCodeLibraryCombox.do?pId=652'"></select>
+						</td>
+						
+						
+						<td>
+						</td>
+						
+						</tr>
+						<tr>
+						
+					<td  class="container">
+						<b  class="container">业务类型：</b><input id="type1" name="business" type="checkbox"
+							value="container"  /><label
+							for="type1">集卡</label> <input id="type2"
+							name="business" type="checkbox" value="van"
+							 /><label for="type2">厢车</label>
+							<input id="type3" name="business" type="checkbox"
+							value="bulkvehicle"  /><label
+							for="type3">散货</label> <input id="type4"
+							name="business" type="checkbox" value="frozenvehicle"
+							 /><label for="type4">冷藏</label>
+							<input id="type5" name="business" type="checkbox"
+							value="danvehicle"  /><label
+							for="type5">危化品车</label>
+						</td>
+						<!-- <td class="container">
+							<b>客 &nbsp; &nbsp; &nbsp; &nbsp;户：</b><input id="clientId" class="easyui-combobox" name="clientId"
+							data-options="valueField:'id',textField:'cname',multiple:true,url:'/fleet-admin/contact/getContactCombox.do?type=客户 ',filter : filterPinYin">
+						</td> -->
+						 <td>
+						<b>分项审核：</b>
+							<input id="check" name="check" class="easyui-combobox"
+							style="width: 60px" value="已审核"
+							data-options="valueField: 'label',textField: 'value',data: [{label: '已审核',value: '已审核'},{label: '未审核',value: '未审核'},{label: '全部',value: '全部'}]" />
+						</td> 
+						<td>
+							<b>客户（往来户）：</b><input id="cc" class="easyui-combobox" name="clientId"
+							data-options="valueField:'id',textField:'cname',url:'/fleet-admin/contact/getContactCombox.do?type=客户 ',filter : filterPinYin">
+						</td>
+						<td>
+							<a href="javascript:void(0);" class="easyui-linkbutton"
+							iconCls="icon-redo" onclick="export4();"
+							>导出报表</a><a
+							href="javascript:void(0);" class="easyui-linkbutton"
+							data-options="iconCls:'icon-undo'" onclick="clear1();"
+							style="margin-left:10px">清空</a></td>
+					</tr>
+				</table>
+			</form>
+		</div>
+
+
+
+	</div>
+
+</body>
+</html>

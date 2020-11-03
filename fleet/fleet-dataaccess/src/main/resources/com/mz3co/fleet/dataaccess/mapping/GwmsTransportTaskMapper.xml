@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.fleet.dataaccess.dao.GwmsTransportTaskMapper" >
+  <resultMap id="BaseResultMap" type="com.mz3co.fleet.dataaccess.model.GwmsTransportTask" >
+    <id column="TASK_ID" property="taskId" jdbcType="DECIMAL" />
+    <result column="TASK_INV_SID" property="taskInvSid" jdbcType="VARCHAR" />
+    <result column="IS_CANCEL" property="isCancel" jdbcType="VARCHAR" />
+    <result column="FROM_CORP_SID" property="fromCorpSid" jdbcType="VARCHAR" />
+    <result column="FROM_CORP_NAME" property="fromCorpName" jdbcType="VARCHAR" />
+    <result column="TO_CORP_SID" property="toCorpSid" jdbcType="VARCHAR" />
+    <result column="TO_CORP_NAME" property="toCorpName" jdbcType="VARCHAR" />
+    <result column="REMARK1" property="remark1" jdbcType="VARCHAR" />
+    <result column="REMARK2" property="remark2" jdbcType="VARCHAR" />
+    <result column="REMARK3" property="remark3" jdbcType="VARCHAR" />
+    <result column="RECEIVE_TIME" property="receiveTime" jdbcType="DATE" />
+    <result column="INV_STATUS" property="invStatus" jdbcType="VARCHAR" />
+    <result column="INV_TIME" property="invTime" jdbcType="DATE" />
+  </resultMap>
+  <sql id="Example_Where_Clause" >
+    <where >
+      <foreach collection="oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause" >
+    <where >
+      <foreach collection="example.oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List" >
+    TASK_ID, TASK_INV_SID, IS_CANCEL, FROM_CORP_SID, FROM_CORP_NAME, TO_CORP_SID, TO_CORP_NAME, 
+    REMARK1, REMARK2, REMARK3, RECEIVE_TIME, INV_STATUS, INV_TIME
+  </sql>
+  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportTaskExample" >
+    <include refid="OracleDialectPrefix" />
+    select
+    <if test="distinct" >
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from GWMS_TRANSPORT_TASK
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null" >
+      order by ${orderByClause}
+    </if>
+    <include refid="OracleDialectSuffix" />
+  </select>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.math.BigDecimal" >
+    select 
+    <include refid="Base_Column_List" />
+    from GWMS_TRANSPORT_TASK
+    where TASK_ID = #{taskId,jdbcType=DECIMAL}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.math.BigDecimal" >
+    delete from GWMS_TRANSPORT_TASK
+    where TASK_ID = #{taskId,jdbcType=DECIMAL}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportTaskExample" >
+    delete from GWMS_TRANSPORT_TASK
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportTask" >
+    insert into GWMS_TRANSPORT_TASK (TASK_ID, TASK_INV_SID, IS_CANCEL, 
+      FROM_CORP_SID, FROM_CORP_NAME, TO_CORP_SID, 
+      TO_CORP_NAME, REMARK1, REMARK2, 
+      REMARK3, RECEIVE_TIME, INV_STATUS, 
+      INV_TIME)
+    values (#{taskId,jdbcType=DECIMAL}, #{taskInvSid,jdbcType=VARCHAR}, #{isCancel,jdbcType=VARCHAR}, 
+      #{fromCorpSid,jdbcType=VARCHAR}, #{fromCorpName,jdbcType=VARCHAR}, #{toCorpSid,jdbcType=VARCHAR}, 
+      #{toCorpName,jdbcType=VARCHAR}, #{remark1,jdbcType=VARCHAR}, #{remark2,jdbcType=VARCHAR}, 
+      #{remark3,jdbcType=VARCHAR}, #{receiveTime,jdbcType=DATE}, #{invStatus,jdbcType=VARCHAR}, 
+      #{invTime,jdbcType=DATE})
+  </insert>
+  <insert id="insertSelective" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportTask" >
+    insert into GWMS_TRANSPORT_TASK
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="taskId != null" >
+        TASK_ID,
+      </if>
+      <if test="taskInvSid != null" >
+        TASK_INV_SID,
+      </if>
+      <if test="isCancel != null" >
+        IS_CANCEL,
+      </if>
+      <if test="fromCorpSid != null" >
+        FROM_CORP_SID,
+      </if>
+      <if test="fromCorpName != null" >
+        FROM_CORP_NAME,
+      </if>
+      <if test="toCorpSid != null" >
+        TO_CORP_SID,
+      </if>
+      <if test="toCorpName != null" >
+        TO_CORP_NAME,
+      </if>
+      <if test="remark1 != null" >
+        REMARK1,
+      </if>
+      <if test="remark2 != null" >
+        REMARK2,
+      </if>
+      <if test="remark3 != null" >
+        REMARK3,
+      </if>
+      <if test="receiveTime != null" >
+        RECEIVE_TIME,
+      </if>
+      <if test="invStatus != null" >
+        INV_STATUS,
+      </if>
+      <if test="invTime != null" >
+        INV_TIME,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="taskId != null" >
+        #{taskId,jdbcType=DECIMAL},
+      </if>
+      <if test="taskInvSid != null" >
+        #{taskInvSid,jdbcType=VARCHAR},
+      </if>
+      <if test="isCancel != null" >
+        #{isCancel,jdbcType=VARCHAR},
+      </if>
+      <if test="fromCorpSid != null" >
+        #{fromCorpSid,jdbcType=VARCHAR},
+      </if>
+      <if test="fromCorpName != null" >
+        #{fromCorpName,jdbcType=VARCHAR},
+      </if>
+      <if test="toCorpSid != null" >
+        #{toCorpSid,jdbcType=VARCHAR},
+      </if>
+      <if test="toCorpName != null" >
+        #{toCorpName,jdbcType=VARCHAR},
+      </if>
+      <if test="remark1 != null" >
+        #{remark1,jdbcType=VARCHAR},
+      </if>
+      <if test="remark2 != null" >
+        #{remark2,jdbcType=VARCHAR},
+      </if>
+      <if test="remark3 != null" >
+        #{remark3,jdbcType=VARCHAR},
+      </if>
+      <if test="receiveTime != null" >
+        #{receiveTime,jdbcType=DATE},
+      </if>
+      <if test="invStatus != null" >
+        #{invStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="invTime != null" >
+        #{invTime,jdbcType=DATE},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportTaskExample" resultType="java.lang.Integer" >
+    select count(*) from GWMS_TRANSPORT_TASK
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map" >
+    update GWMS_TRANSPORT_TASK
+    <set >
+      <if test="record.taskId != null" >
+        TASK_ID = #{record.taskId,jdbcType=DECIMAL},
+      </if>
+      <if test="record.taskInvSid != null" >
+        TASK_INV_SID = #{record.taskInvSid,jdbcType=VARCHAR},
+      </if>
+      <if test="record.isCancel != null" >
+        IS_CANCEL = #{record.isCancel,jdbcType=VARCHAR},
+      </if>
+      <if test="record.fromCorpSid != null" >
+        FROM_CORP_SID = #{record.fromCorpSid,jdbcType=VARCHAR},
+      </if>
+      <if test="record.fromCorpName != null" >
+        FROM_CORP_NAME = #{record.fromCorpName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.toCorpSid != null" >
+        TO_CORP_SID = #{record.toCorpSid,jdbcType=VARCHAR},
+      </if>
+      <if test="record.toCorpName != null" >
+        TO_CORP_NAME = #{record.toCorpName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.remark1 != null" >
+        REMARK1 = #{record.remark1,jdbcType=VARCHAR},
+      </if>
+      <if test="record.remark2 != null" >
+        REMARK2 = #{record.remark2,jdbcType=VARCHAR},
+      </if>
+      <if test="record.remark3 != null" >
+        REMARK3 = #{record.remark3,jdbcType=VARCHAR},
+      </if>
+      <if test="record.receiveTime != null" >
+        RECEIVE_TIME = #{record.receiveTime,jdbcType=DATE},
+      </if>
+      <if test="record.invStatus != null" >
+        INV_STATUS = #{record.invStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="record.invTime != null" >
+        INV_TIME = #{record.invTime,jdbcType=DATE},
+      </if>
+    </set>
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map" >
+    update GWMS_TRANSPORT_TASK
+    set TASK_ID = #{record.taskId,jdbcType=DECIMAL},
+      TASK_INV_SID = #{record.taskInvSid,jdbcType=VARCHAR},
+      IS_CANCEL = #{record.isCancel,jdbcType=VARCHAR},
+      FROM_CORP_SID = #{record.fromCorpSid,jdbcType=VARCHAR},
+      FROM_CORP_NAME = #{record.fromCorpName,jdbcType=VARCHAR},
+      TO_CORP_SID = #{record.toCorpSid,jdbcType=VARCHAR},
+      TO_CORP_NAME = #{record.toCorpName,jdbcType=VARCHAR},
+      REMARK1 = #{record.remark1,jdbcType=VARCHAR},
+      REMARK2 = #{record.remark2,jdbcType=VARCHAR},
+      REMARK3 = #{record.remark3,jdbcType=VARCHAR},
+      RECEIVE_TIME = #{record.receiveTime,jdbcType=DATE},
+      INV_STATUS = #{record.invStatus,jdbcType=VARCHAR},
+      INV_TIME = #{record.invTime,jdbcType=DATE}
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportTask" >
+    update GWMS_TRANSPORT_TASK
+    <set >
+      <if test="taskInvSid != null" >
+        TASK_INV_SID = #{taskInvSid,jdbcType=VARCHAR},
+      </if>
+      <if test="isCancel != null" >
+        IS_CANCEL = #{isCancel,jdbcType=VARCHAR},
+      </if>
+      <if test="fromCorpSid != null" >
+        FROM_CORP_SID = #{fromCorpSid,jdbcType=VARCHAR},
+      </if>
+      <if test="fromCorpName != null" >
+        FROM_CORP_NAME = #{fromCorpName,jdbcType=VARCHAR},
+      </if>
+      <if test="toCorpSid != null" >
+        TO_CORP_SID = #{toCorpSid,jdbcType=VARCHAR},
+      </if>
+      <if test="toCorpName != null" >
+        TO_CORP_NAME = #{toCorpName,jdbcType=VARCHAR},
+      </if>
+      <if test="remark1 != null" >
+        REMARK1 = #{remark1,jdbcType=VARCHAR},
+      </if>
+      <if test="remark2 != null" >
+        REMARK2 = #{remark2,jdbcType=VARCHAR},
+      </if>
+      <if test="remark3 != null" >
+        REMARK3 = #{remark3,jdbcType=VARCHAR},
+      </if>
+      <if test="receiveTime != null" >
+        RECEIVE_TIME = #{receiveTime,jdbcType=DATE},
+      </if>
+      <if test="invStatus != null" >
+        INV_STATUS = #{invStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="invTime != null" >
+        INV_TIME = #{invTime,jdbcType=DATE},
+      </if>
+    </set>
+    where TASK_ID = #{taskId,jdbcType=DECIMAL}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportTask" >
+    update GWMS_TRANSPORT_TASK
+    set TASK_INV_SID = #{taskInvSid,jdbcType=VARCHAR},
+      IS_CANCEL = #{isCancel,jdbcType=VARCHAR},
+      FROM_CORP_SID = #{fromCorpSid,jdbcType=VARCHAR},
+      FROM_CORP_NAME = #{fromCorpName,jdbcType=VARCHAR},
+      TO_CORP_SID = #{toCorpSid,jdbcType=VARCHAR},
+      TO_CORP_NAME = #{toCorpName,jdbcType=VARCHAR},
+      REMARK1 = #{remark1,jdbcType=VARCHAR},
+      REMARK2 = #{remark2,jdbcType=VARCHAR},
+      REMARK3 = #{remark3,jdbcType=VARCHAR},
+      RECEIVE_TIME = #{receiveTime,jdbcType=DATE},
+      INV_STATUS = #{invStatus,jdbcType=VARCHAR},
+      INV_TIME = #{invTime,jdbcType=DATE}
+    where TASK_ID = #{taskId,jdbcType=DECIMAL}
+  </update>
+  <sql id="OracleDialectPrefix" >
+    <if test="page != null" >
+      select * from ( select row_.*, rownum rownum_ from ( 
+    </if>
+  </sql>
+  <sql id="OracleDialectSuffix" >
+    <if test="page != null" >
+      <![CDATA[ ) row_  where rownum <= #{page.end} ) where rownum_ > #{page.begin}  ]]>
+    </if>
+  </sql>
+</mapper>

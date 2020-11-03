@@ -1,0 +1,168 @@
+[{
+	"id":1,
+	"text":"业务管理",
+	"state":"closed",
+	"checked":true,
+	"children":[{
+		"id":11,
+		"text":"托单录入",
+		"children":[{
+			"id":111,
+			"text":"录入托单"
+		},{
+			"id":112,
+			"text":"导入Excel"
+		}]
+	},{
+		"id":12,
+		"text":"托单审核",
+		"children":[{
+			"id":121,
+			"text":"修改托单"
+		},{
+			"id":122,
+			"text":"确认托单",
+			"attributes":{
+				"p1":"Custom Attribute1",
+				"p2":"Custom Attribute2"
+			}
+		},{
+			"id":123,
+			"text":"驳回托单"
+		}]
+	},{
+		"id":13,
+		"text":"总单调度",
+		"children":[{
+			"id":131,
+			"text":"查询调度"
+		},{
+			"id":132,
+			"text":"修改调度",
+			"attributes":{
+				"p1":"Custom Attribute1",
+				"p2":"Custom Attribute2"
+			}
+		},{
+			"id":133,
+			"text":"删除调度"
+		}]
+	},{
+		"id":14,
+		"text":"运行记录",
+		"children":[{
+			"id":141,
+			"text":"查询运输状态"
+		},{
+			"id":142,
+			"text":"更新运输状态",
+			"attributes":{
+				"p1":"Custom Attribute1",
+				"p2":"Custom Attribute2"
+			}
+		}]
+	},{
+		"id":15,
+		"text":"费用管理",
+		"state":"closed",
+		"children":[{
+			"id":151,
+			"text":"查询费用明细"
+		},{
+			"id":152,
+			"text":"修改费用"
+		}]
+	}]
+},{
+	"id":1,
+	"text":"基础资料",
+	"state":"closed",
+	"children":[{
+		"id":11,
+		"text":"司机管理",
+		"children":[{
+			"id":111,
+			"text":"查询司机"
+		},{
+			"id":112,
+			"text":"增加司机"
+		},{
+			"id":113,
+			"text":"修改司机"
+		},{
+			"id":114,
+			"text":"删除司机"
+		}]
+	},{
+		"id":12,
+		"text":"车辆信息",
+		"children":[{
+			"id":121,
+			"text":"增加车辆"
+		},{
+			"id":122,
+			"text":"修改车辆",
+			"attributes":{
+				"p1":"Custom Attribute1",
+				"p2":"Custom Attribute2"
+			}
+		},{
+			"id":123,
+			"text":"删除车辆"
+		},{
+			"id":124,
+			"text":"增加配件"
+		},{
+			"id":123,
+			"text":"修改配件"
+		},{
+			"id":123,
+			"text":"删除配件"
+		}]
+	},{
+		"id":13,
+		"text":"客户管理",
+		"children":[{
+			"id":131,
+			"text":"添加客户"
+		},{
+			"id":132,
+			"text":"修改客户",
+			"attributes":{
+				"p1":"Custom Attribute1",
+				"p2":"Custom Attribute2"
+			}
+		},{
+			"id":133,
+			"text":"删除客户"
+		}]
+	},{
+		"id":14,
+		"text":"员工信息",
+		"children":[{
+			"id":141,
+			"text":"添加员工"
+		},{
+			"id":142,
+			"text":"修改员工",
+			"attributes":{
+				"p1":"Custom Attribute1",
+				"p2":"Custom Attribute2"
+			}
+		},{
+			"id":143,
+			"text":"删除员工"
+		}]
+	}]
+},{
+	"id":1,
+	"text":"系统设置",
+	"state":"closed",
+	"children":[
+		{
+		"id":11,
+		"text":"管理系统所有业务及资料",
+		"state":"closed"
+	}]
+}]
+

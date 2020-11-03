@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>拖卡/带/回货费用</title>
+<script type="text/javascript" src="../../bootstrap.js"></script>
+</head>
+<body>
+    <script type="text/javascript">
+    var containerCosts_dg;
+    var lastIndex;
+    var inExp = [{inExp:'收',name:'收'},{inExp:'付',name:'付'}];
+    var editRow = undefined;//行编辑标志
+    var businessId = sy.getUrlParam("businessId");
+    var carryType = sy.getUrlParam("carryType");
+    var isCarry = sy.getUrlParam("isCarry");
+    var businessType = sy.getUrlParam("businessType");
+    $(function () {    
+        containerCosts_dg = $("#containerCosts_dg").datagrid({
+            title: '',
+            width: 1200,
+            height: 400,
+            fit:true,
+            border:false,                
+            method: "get",
+            url: "/fleet-admin/costs/list.do?businessId="+businessId,
+            idField: 'id',
+            remoteSort: false,
+            multiSort: true,
+            pagination: true,
+            rownumbers:true,
+            sortName : 'id',
+            sortOrder : 'desc',
+            extEditing: false,
+            frozenColumns: [[
+                { field: 'id', hidden:true},
+                { field: 'businessId', title: '业务号', width: 100, sortable: true ,hidden:true
+                }                           
+            ]],
+            columns: [[
+                { field: 'carryType', title: '带货类型', width: 100, sortable: true ,
+                },
+                { field: 'fleetName', title: '结算单位', width: 150, sortable: true,halign:'center',
+                        formatter : function(value, rowData, rowIndex) {
+                             return rowData.fleetName;
+                        },
+                        editor : {
+                          type:'combobox',
+                          options:{
+                          panelHeight:300,
+                          valueField:'clientName',
+                          textField:'clientName',
+                          url:'/fleet-admin/client/getClientCombox.do?type=车队%2B客户,车队',
+                          editable:true,
+                          required : false,
+                          onSelect: function(rec){  
+                              var url1 = ' /fleet-admin/client/getChargeNameCombox.do?clientId='+rec.clientId;
+                              var row = containerCosts_dg.datagrid('getSelected');
+                              var rindex = containerCosts_dg.datagrid('getRowIndex', row);
+                              containerCosts_dg.datagrid('beginEdit', rindex);
+                              editRow = rindex;
+                              containerCosts_dg.datagrid('selectRow',editRow);
+                              var ed = containerCosts_dg.datagrid('getEditor', {
+                                    index : rindex,
+                                    field : 'chargeName',
+                                });
+                              $(ed.target).combobox("clear").combobox('reload', url1).combobox('selectedIndex', 0);  
+                         },
+                    }
+                  }
+                },
+                { field: 'chargeName', title: '负责人', width: 60, sortable: true,halign:'center',hidden:true,
+                    editor : {
+                      type : 'combobox',
+                      options:{
+                           valueField:'chargeName',
+                           textField:'chargeName',
+                           required : false
+                      }
+                  } 
+                },
+                { field:'inExp',title:'选择收付',width:60,halign:'center',
+                       formatter:function(value){ 
+                            for(var i=0; i<inExp.length; i++){
+                                if (inExp[i].inExp == value) return inExp[i].name;
+                            }
+                            return value;
+                        },
+                        editor : {type : 'combobox',options : {valueField:'inExp',
+                                textField:'name',
+                                panelHeight:"auto",
+                                data:inExp,
+                                editable:false,}} 
+                },
+                { field:'costName',title:'费用名称',width:80,halign:'center',
+                                    formatter : function(value, rowData, rowIndex) {
+                                         return rowData.costName;
+                                    },
+                        editor:{
+                                type:'combobox',
+                                options:{
+                                        panelHeight:"auto",
+                                        valueField:'text',
+                                        textField:'text',
+                                        //url:'/fleet-admin/costs/getCostName.do',
+                                        url:'/fleet-admin/codeLibrary/getCodeLibraryCombox.do?pId=101',
+                                        editable:false
+                                        }
+                                }
+
+                },
+                { field: 'costMoney', title: '费用金额', width: 100, sortable: true,halign:'center',editor : {type : 'numberbox',options : {precision:'2',required : true}} },
+                { field:'happenDate',title:'发生日期',width:80,halign:'center',editor : {type : 'datebox'} },
+                { field:'remark',title:'备注',width:100,halign:'center',editor : {type : 'text',options : {required : true}} },
+                { field:'checkFlag',title:'审核',width:50,halign:'center',formatter:statusFormatter,editor:{type:'checkbox',options:{on:'1',off:'0'}} },
+                { field:'verificat',title:'核销',width:60,halign:'center',editor : {type : 'text',options : {required : false}},hidden:true },
+                { field:'isCarry',title:'是否带货费',width:60,halign:'center',editor : {type : 'text',options : {required : false}},hidden:true },
+                //{ field:'carryId',title:'带货id',width:60,halign:'center',editor : {type : 'text',options : {required : false}},hidden:true },
+            ]],
+            toolbar : [{
+            text:'增加',
+            iconCls:'icon-add',
+            handler:function(){
+                    carryfee_add();
+            }
+        },'-',{
+            text:'删除',
+            iconCls:'icon-remove',
+            handler:function(){
+                    carryfee_remove();
+                }
+            
+        },'-',{
+            text:'修改',
+            iconCls:'icon-edit',
+            handler:function(){
+                    carryfee_edit();
+                }
+        },'-',{
+            text:'保存',
+            iconCls:'icon-save',
+            handler:function(){
+                    carryfee_endEdit();
+                    carryfee_save();
+                }
+        },'-',{
+        text:'取消',
+        iconCls:'icon-redo',
+        handler:function(){
+        editRow = undefined;
+        containerCosts_dg.datagrid('rejectChanges');
+        containerCosts_dg.datagrid('unselectAll');
+        }
+        },'-',{
+        text:'自动计算',
+        id:'autoCalculate',
+        iconCls:'icon-money',
+        handler:function(){
+            autoCalculate();
+        }
+        },],            
+        onDblClickRow : function(rowIndex, rowData) {//单击编辑行
+                    alert(123);
+                    if (editRow != undefined) {
+                        containerCosts_dg.datagrid('endEdit', editRow);
+                    }
+                    if (editRow == undefined) {
+                        containerCosts_dg.datagrid('beginEdit', rowIndex);
+                        editRow = rowIndex;
+                        containerCosts_dg.datagrid('selectRow',editRow);
+                    }
+                    alert(rowData.checkFlag);
+                    if(rowData.checkFlag == 1){
+                        $.messager.show({
+                            title : '提示',
+                            msg : '审核通过的数据不允许修改！'
+                        });
+                        return;
+                    }
+                },
+        onAfterEdit : function() {
+                  alert(11222);
+                    carryfee_save();
+                    containerCosts_dg.datagrid("acceptChanges");//编辑完后切换行自动保存
+                    containerCosts_dg.datagrid("unselectRow", editRow);
+                    editRow = undefined;
+                },
+        });         
+        if(isCarry == 0){//判断当前是否是带货的费用，如果不是则隐藏自动计算按钮
+            $('#autoCalculate').hide();
+        }; 
+    });
+     function carryfee_endEdit(){
+                var rows = containerCosts_dg.datagrid('getRows');
+                for ( var i = 0; i < rows.length; i++) {
+                 containerCosts_dg.datagrid('endEdit', i);
+                }
+               }
+     function carryfee_add() {//一次只能增加一项
+        if (editRow != undefined) {
+            containerCosts_dg.datagrid('endEdit', editRow);
+            $.messager.show({
+                             title : '提示',
+                             msg : '为确保费用信息准确，一次只能增加一条费用信息！'
+                             });
+        }
+        if (editRow == undefined) {
+        containerCosts_dg.datagrid('insertRow', {//首行增加
+            index : 0,
+            row : {
+                  businessId:businessId,
+                  isCarry:isCarry,
+                  carryType:carryType,
+                  businessType:businessType,
+            }
+        });
+        containerCosts_dg.datagrid('beginEdit', 0);
+        editRow = 0;
+        containerCosts_dg.datagrid('selectRow',editRow);
+        }
+        } 
+     function carryfee_remove(){
+                var rows = $('#containerCosts_dg').datagrid('getSelections');//获得选中项
+                if(rows.length>0){
+                $.messager.confirm('请确认','您确定要删除当前选择的所有项吗？',function(b){
+                if(b){
+                var ids=[];
+                for(var i=0;i<rows.length;i++){
+                ids.push(rows[i].id);
+                }
+                $.ajax({
+                url : '/fleet-admin/costs/delete.do',
+                data : {ids : ids.join(',')},
+                dataType : 'json',
+                success : function(r) {
+                    $('#containerCosts_dg').datagrid('load');
+                    $('#containerCosts_dg').datagrid('unselectAll');
+                        $.messager.show({
+                         title : '提示',
+                        msg : '删除成功'
+                        });
+                        editRow =undefined;
+                }
+                });
+                }
+                });
+                }else{
+                $.messager.alert('提示','请选择要删除的记录','error');
+                } 
+     }  
+     function carryfee_edit(){
+                    var rows = $('#containerCosts_dg').datagrid('getSelections');
+                    if (rows.length == 1) {
+                        if (editRow != undefined) {
+                            $('#containerCosts_dg').datagrid('endEdit', editRow);
+                        }
+                        if (editRow == undefined) {    
+                            var index =$('#containerCosts_dg').datagrid('getRowIndex', rows[0]);
+                            $('#containerCosts_dg').datagrid('beginEdit', index);
+                            editRow = index;
+                            //$('#containerCosts_dg').datagrid('unselectAll');
+                        }
+                    }
+     }   
+     function carryfee_save(){
+                    var changeRows=$('#containerCosts_dg').datagrid('getChanges');
+                /*  for(i=0;i<changeRows.length;i++)
+                        if(isEmptyObject(changeRows[i]))
+                            {
+                             $.messager.show({
+                             title : '警告',
+                             msg : '存在不合法输入'
+                             });
+                            return;
+                            }
+                            */
+                    if (changeRows.length) {
+                        var inserted = $('#containerCosts_dg').datagrid('getChanges', "inserted");
+                        var updated = $('#containerCosts_dg').datagrid('getChanges', "updated");
+                        var effectRow = new Object();
+                            if (inserted.length) { 
+                            effectRow["inserted"] = JSON.stringify(inserted);
+                            }
+                            if (updated.length) {
+                            effectRow["updated"] = JSON.stringify(updated);
+                            }
+                         $.post("/fleet-admin/costs/save.do", effectRow, function(data) {
+                            if(data=='success'){
+                             //$('#containerCosts_dg').datagrid('load');
+                             //editRow=undefined;
+                             $.messager.show({
+                               title : '提示',
+                               msg : '保存成功'
+                              });
+                            }
+                         }, "JSON").error(function() {
+                             //editRow=undefined;
+                               $.messager.show({
+                               title : '提示',
+                               msg : '保存失败'
+                              });
+                         });
+                    }
+     }  
+    function autoCalculate(){
+        $.ajax({
+                url : '/fleet-admin/costs/calculate.do',
+                data : {
+                    businessId : businessId,
+                },
+                dataType : 'json',
+                success : function(r) {
+                    console.info(r);
+                    if(r=="success")
+                      $.messager.show({
+                        title:'提示',
+                        msg:'费用自动计算成功，带货运费已更新。'
+                      });
+                      containerCarry_dg.datagrid('reload');
+
+                    }
+                });
+    }
+    function statusFormatter(value){
+            if(value==1){
+                return "<div style='font-weight:700;color:yellow;background-color:green;margin:0px;padding:0px;'>审核</div>";
+            }else{
+                return "<div style='font-weight:700;color:red;background-color:#CCCCCC;text-decoration:line-through'>未审核</div>";
+            }
+        }
+   
+</script>
+    <div class="easyui-layout" fit="true" border="false">
+        <div region="center" title="" border="false">
+            <table id="containerCosts_dg"></table>
+        </div>
+    </div>
+</body>
+</html>

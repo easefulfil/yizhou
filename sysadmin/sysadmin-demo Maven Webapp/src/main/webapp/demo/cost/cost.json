@@ -1,0 +1,6 @@
+{"total":2,"rows":[
+	{"doc_no":"201404150001","client":"YZ|一洲车队","type":"拖卡","time_Start":"2014-04-15","time_End":"2014-04-16","addr":"江东区运输大队","no":"浙A31245","driver":"郑少文","drive_time":"2014-04-15 08:30","tk_fee":"360.00","dh_fee":"-","income_others":"100.00","income_total":"460.00","aj_fee":"80.00","repair":"50.00","expenses_others":"-","expenses_total":"130.00"},
+	{"doc_no":"201404150002","client":"DHY|大红鹰车队","type":"中烟","time_Start":"2014-04-15","time_End":"2014-04-18","addr":"鄞州区江南路1889号","no":"浙A78525","driver":"李莲英","drive_time":"2014-04-15 10:30","tk_fee":"240.00","dh_fee":"100.00","income_others":"100.00","income_total":"440.00","aj_fee":"80.00","repair":"-","expenses_others":"-","expenses_total":"80.00"}
+],"footer":[
+	{"tk_fee":"600.00","dh_fee":"100.00","income_others":"200.00","income_total":"900.00","aj_fee":"160.00","repair":"50.00","expenses_others":"-","expenses_total":"210.00","drive_time":"收支总计:"}
+]}

@@ -1,0 +1,54 @@
+.default {
+	background: url('theme-icons/1default.png') no-repeat center center;
+}
+
+.gray {
+	background: url('theme-icons/2gray.png') no-repeat center center;
+}
+
+.black {
+	background: url('theme-icons/3black.png') no-repeat center center;
+}
+
+.bootstrap {
+	background: url('theme-icons/4bootstrap.png') no-repeat center center;
+}
+
+.metro-blue {
+	background: url('theme-icons/5metro-blue.png') no-repeat center center;
+}
+
+.metro-gray {
+	background: url('theme-icons/6metro-gray.png') no-repeat center center;
+}
+
+.metro-green {
+	background: url('theme-icons/7metro-green.png') no-repeat center center;
+}
+
+.metro-orange {
+	background: url('theme-icons/8metro-orange.png') no-repeat center center;
+}
+
+.metro-red {
+	background: url('theme-icons/9metro-red.png') no-repeat center center;
+}
+
+.ui-sunny {
+	background: url('theme-icons/10ui-sunny.png') no-repeat center center;
+}
+
+.ui-cupertino {
+	background: url('theme-icons/11ui-cupertino.png') no-repeat center
+		center;
+}
+
+.ui-dark-hive {
+	background: url('theme-icons/12ui-dark-hive.png') no-repeat center
+		center;
+}
+
+.ui-pepper-grinder {
+	background: url('theme-icons/13ui-pepper-grinder.png') no-repeat center
+		center;
+}

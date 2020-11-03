@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.fleet.dataaccess.dao.LogsMapper" >
+  <resultMap id="BaseResultMap" type="com.mz3co.fleet.dataaccess.model.Logs" >
+    <id column="ID" property="id" jdbcType="DECIMAL" />
+    <result column="LOG_LEVEL" property="logLevel" jdbcType="VARCHAR" />
+    <result column="LOG_TYPE" property="logType" jdbcType="VARCHAR" />
+    <result column="EMP_CNAME" property="empCname" jdbcType="VARCHAR" />
+    <result column="PC_IP" property="pcIp" jdbcType="VARCHAR" />
+    <result column="LOG_TIME" property="logTime" jdbcType="OTHER" />
+    <result column="LOG_MSG" property="logMsg" jdbcType="VARCHAR" />
+  </resultMap>
+  <sql id="Example_Where_Clause" >
+    <where >
+      <foreach collection="oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause" >
+    <where >
+      <foreach collection="example.oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List" >
+    ID, LOG_LEVEL, LOG_TYPE, EMP_CNAME, PC_IP, LOG_TIME, LOG_MSG
+  </sql>
+  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.mz3co.fleet.dataaccess.model.LogsExample" >
+    <include refid="OracleDialectPrefix" />
+    select
+    <if test="distinct" >
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from LOGS
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null" >
+      order by ${orderByClause}
+    </if>
+    <include refid="OracleDialectSuffix" />
+  </select>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.lang.Long" >
+    select 
+    <include refid="Base_Column_List" />
+    from LOGS
+    where ID = #{id,jdbcType=DECIMAL}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Long" >
+    delete from LOGS
+    where ID = #{id,jdbcType=DECIMAL}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.mz3co.fleet.dataaccess.model.LogsExample" >
+    delete from LOGS
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.mz3co.fleet.dataaccess.model.Logs" >
+    insert into LOGS (ID, LOG_LEVEL, LOG_TYPE, 
+      EMP_CNAME, PC_IP, LOG_TIME, 
+      LOG_MSG)
+    values (#{id,jdbcType=DECIMAL}, #{logLevel,jdbcType=VARCHAR}, #{logType,jdbcType=VARCHAR}, 
+      #{empCname,jdbcType=VARCHAR}, #{pcIp,jdbcType=VARCHAR}, #{logTime,jdbcType=OTHER}, 
+      #{logMsg,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.mz3co.fleet.dataaccess.model.Logs" >
+    insert into LOGS
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        ID,
+      </if>
+      <if test="logLevel != null" >
+        LOG_LEVEL,
+      </if>
+      <if test="logType != null" >
+        LOG_TYPE,
+      </if>
+      <if test="empCname != null" >
+        EMP_CNAME,
+      </if>
+      <if test="pcIp != null" >
+        PC_IP,
+      </if>
+      <if test="logTime != null" >
+        LOG_TIME,
+      </if>
+      <if test="logMsg != null" >
+        LOG_MSG,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        #{id,jdbcType=DECIMAL},
+      </if>
+      <if test="logLevel != null" >
+        #{logLevel,jdbcType=VARCHAR},
+      </if>
+      <if test="logType != null" >
+        #{logType,jdbcType=VARCHAR},
+      </if>
+      <if test="empCname != null" >
+        #{empCname,jdbcType=VARCHAR},
+      </if>
+      <if test="pcIp != null" >
+        #{pcIp,jdbcType=VARCHAR},
+      </if>
+      <if test="logTime != null" >
+        #{logTime,jdbcType=OTHER},
+      </if>
+      <if test="logMsg != null" >
+        #{logMsg,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.mz3co.fleet.dataaccess.model.LogsExample" resultType="java.lang.Integer" >
+    select count(*) from LOGS
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map" >
+    update LOGS
+    <set >
+      <if test="record.id != null" >
+        ID = #{record.id,jdbcType=DECIMAL},
+      </if>
+      <if test="record.logLevel != null" >
+        LOG_LEVEL = #{record.logLevel,jdbcType=VARCHAR},
+      </if>
+      <if test="record.logType != null" >
+        LOG_TYPE = #{record.logType,jdbcType=VARCHAR},
+      </if>
+      <if test="record.empCname != null" >
+        EMP_CNAME = #{record.empCname,jdbcType=VARCHAR},
+      </if>
+      <if test="record.pcIp != null" >
+        PC_IP = #{record.pcIp,jdbcType=VARCHAR},
+      </if>
+      <if test="record.logTime != null" >
+        LOG_TIME = #{record.logTime,jdbcType=OTHER},
+      </if>
+      <if test="record.logMsg != null" >
+        LOG_MSG = #{record.logMsg,jdbcType=VARCHAR},
+      </if>
+    </set>
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map" >
+    update LOGS
+    set ID = #{record.id,jdbcType=DECIMAL},
+      LOG_LEVEL = #{record.logLevel,jdbcType=VARCHAR},
+      LOG_TYPE = #{record.logType,jdbcType=VARCHAR},
+      EMP_CNAME = #{record.empCname,jdbcType=VARCHAR},
+      PC_IP = #{record.pcIp,jdbcType=VARCHAR},
+      LOG_TIME = #{record.logTime,jdbcType=OTHER},
+      LOG_MSG = #{record.logMsg,jdbcType=VARCHAR}
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.mz3co.fleet.dataaccess.model.Logs" >
+    update LOGS
+    <set >
+      <if test="logLevel != null" >
+        LOG_LEVEL = #{logLevel,jdbcType=VARCHAR},
+      </if>
+      <if test="logType != null" >
+        LOG_TYPE = #{logType,jdbcType=VARCHAR},
+      </if>
+      <if test="empCname != null" >
+        EMP_CNAME = #{empCname,jdbcType=VARCHAR},
+      </if>
+      <if test="pcIp != null" >
+        PC_IP = #{pcIp,jdbcType=VARCHAR},
+      </if>
+      <if test="logTime != null" >
+        LOG_TIME = #{logTime,jdbcType=OTHER},
+      </if>
+      <if test="logMsg != null" >
+        LOG_MSG = #{logMsg,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=DECIMAL}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.mz3co.fleet.dataaccess.model.Logs" >
+    update LOGS
+    set LOG_LEVEL = #{logLevel,jdbcType=VARCHAR},
+      LOG_TYPE = #{logType,jdbcType=VARCHAR},
+      EMP_CNAME = #{empCname,jdbcType=VARCHAR},
+      PC_IP = #{pcIp,jdbcType=VARCHAR},
+      LOG_TIME = #{logTime,jdbcType=OTHER},
+      LOG_MSG = #{logMsg,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=DECIMAL}
+  </update>
+  <sql id="OracleDialectPrefix" >
+    <if test="page != null" >
+      select * from ( select row_.*, rownum rownum_ from ( 
+    </if>
+  </sql>
+  <sql id="OracleDialectSuffix" >
+    <if test="page != null" >
+      <![CDATA[ ) row_  where rownum <= #{page.end} ) where rownum_ > #{page.begin}  ]]>
+    </if>
+  </sql>
+</mapper>

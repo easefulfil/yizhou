@@ -1,0 +1,6 @@
+[ERROR] 2014-10-28 08:35:36,305             com.mz3co.util.WeixinUtil     - 创建菜单失败 errcode:40016 errmsg:invalid button size
+ [INFO ] 2014-10-28 08:35:36,305            com.mz3co.main.MenuManager     - 菜单创建失败，错误码：40016
+ [ERROR] 2014-10-28 08:36:45,588             com.mz3co.util.WeixinUtil     - 创建菜单失败 errcode:40016 errmsg:invalid button size
+ [INFO ] 2014-10-28 08:36:45,588            com.mz3co.main.MenuManager     - 菜单创建失败，错误码：40016
+ [INFO ] 2014-10-28 08:43:40,474            com.mz3co.main.MenuManager     - 菜单创建成功！
+ 

@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.fleet.dataaccess.dao.MonthAccountMapperEx" >
+  <resultMap id="BaseResultMap" type="com.mz3co.fleet.dataaccess.model.MonthAccount" >
+    <id column="ID" property="id" jdbcType="DECIMAL" />
+    <result column="INVOICE_NO" property="invoiceNo" jdbcType="VARCHAR" />
+    <result column="CONTACT_ID" property="contactId" jdbcType="DECIMAL" />
+    <result column="CONTACT_NAME" property="contactName" jdbcType="VARCHAR" />
+    <result column="CONTACT_TYPE" property="contactType" jdbcType="VARCHAR" />
+    <result column="IN_TOTAL" property="inTotal" jdbcType="DECIMAL" />
+    <result column="OUT_TOTAL" property="outTotal" jdbcType="DECIMAL" />
+    <result column="CHECK_FLAG" property="checkFlag" jdbcType="DECIMAL" />
+    <result column="BUSINESS_TYPE" property="businessType" jdbcType="VARCHAR" />
+    <result column="REMARK" property="remark" jdbcType="VARCHAR" />
+    <result column="CHARGE_PERSON" property="chargePerson" jdbcType="VARCHAR" />
+    <result column="CHECK_DATE" property="checkDate" jdbcType="VARCHAR" />
+    <result column="CREATE_DATE" property="createDate" jdbcType="VARCHAR" />
+    <result column="UPDATE_DATE" property="updateDate" jdbcType="VARCHAR" />
+    <result column="DEL_STATUS" property="delStatus" jdbcType="DECIMAL" />
+  </resultMap>
+  <sql id="Example_Where_Clause" >
+    <where >
+      <foreach collection="oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause" >
+    <where >
+      <foreach collection="example.oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List" >
+    ID, INVOICE_NO, CONTACT_ID, CONTACT_NAME, CONTACT_TYPE, IN_TOTAL, OUT_TOTAL, CHECK_FLAG, 
+    BUSINESS_TYPE, REMARK, CHARGE_PERSON, CHECK_DATE, CREATE_DATE, UPDATE_DATE, DEL_STATUS
+  </sql>
+  <insert id="insert" parameterType="com.mz3co.fleet.dataaccess.model.MonthAccount" >
+    insert into MONTH_ACCOUNT (ID, INVOICE_NO, CONTACT_ID, 
+      CONTACT_NAME, CONTACT_TYPE, IN_TOTAL, 
+      OUT_TOTAL, CHECK_FLAG, BUSINESS_TYPE, 
+      REMARK, CHARGE_PERSON, CHECK_DATE, 
+      CREATE_DATE, UPDATE_DATE, DEL_STATUS
+      )
+    values (#{id,jdbcType=DECIMAL}, #{invoiceNo,jdbcType=VARCHAR}, #{contactId,jdbcType=DECIMAL}, 
+      #{contactName,jdbcType=VARCHAR}, #{contactType,jdbcType=VARCHAR}, #{inTotal,jdbcType=DECIMAL}, 
+      #{outTotal,jdbcType=DECIMAL}, #{checkFlag,jdbcType=DECIMAL}, #{businessType,jdbcType=VARCHAR}, 
+      #{remark,jdbcType=VARCHAR}, #{chargePerson,jdbcType=VARCHAR}, #{checkDate,jdbcType=VARCHAR}, 
+      #{createDate,jdbcType=VARCHAR}, #{updateDate,jdbcType=VARCHAR}, #{delStatus,jdbcType=DECIMAL}
+      )
+  </insert>
+  <insert id="insertSelectiveAndGetId" parameterType="com.mz3co.fleet.dataaccess.model.MonthAccount" >
+    <selectKey resultType="Long" order="BEFORE"  keyProperty="id">
+       SELECT seq_month_account.nextval as ID from DUAL  
+   </selectKey>  
+    insert into MONTH_ACCOUNT
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        ID,
+      </if>
+      <if test="invoiceNo != null" >
+        INVOICE_NO,
+      </if>
+      <if test="contactId != null" >
+        CONTACT_ID,
+      </if>
+      <if test="contactName != null" >
+        CONTACT_NAME,
+      </if>
+      <if test="contactType != null" >
+        CONTACT_TYPE,
+      </if>
+      <if test="inTotal != null" >
+        IN_TOTAL,
+      </if>
+      <if test="outTotal != null" >
+        OUT_TOTAL,
+      </if>
+      <if test="checkFlag != null" >
+        CHECK_FLAG,
+      </if>
+      <if test="businessType != null" >
+        BUSINESS_TYPE,
+      </if>
+      <if test="remark != null" >
+        REMARK,
+      </if>
+      <if test="chargePerson != null" >
+        CHARGE_PERSON,
+      </if>
+      <if test="checkDate != null" >
+        CHECK_DATE,
+      </if>
+      <if test="createDate != null" >
+        CREATE_DATE,
+      </if>
+      <if test="updateDate != null" >
+        UPDATE_DATE,
+      </if>
+      <if test="delStatus != null" >
+        DEL_STATUS,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        #{id,jdbcType=DECIMAL},
+      </if>
+      <if test="invoiceNo != null" >
+        #{invoiceNo,jdbcType=VARCHAR},
+      </if>
+      <if test="contactId != null" >
+        #{contactId,jdbcType=DECIMAL},
+      </if>
+      <if test="contactName != null" >
+        #{contactName,jdbcType=VARCHAR},
+      </if>
+      <if test="contactType != null" >
+        #{contactType,jdbcType=VARCHAR},
+      </if>
+      <if test="inTotal != null" >
+        #{inTotal,jdbcType=DECIMAL},
+      </if>
+      <if test="outTotal != null" >
+        #{outTotal,jdbcType=DECIMAL},
+      </if>
+      <if test="checkFlag != null" >
+        #{checkFlag,jdbcType=DECIMAL},
+      </if>
+      <if test="businessType != null" >
+        #{businessType,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null" >
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="chargePerson != null" >
+        #{chargePerson,jdbcType=VARCHAR},
+      </if>
+      <if test="checkDate != null" >
+        #{checkDate,jdbcType=VARCHAR},
+      </if>
+      <if test="createDate != null" >
+        #{createDate,jdbcType=VARCHAR},
+      </if>
+      <if test="updateDate != null" >
+        #{updateDate,jdbcType=VARCHAR},
+      </if>
+      <if test="delStatus != null" >
+        #{delStatus,jdbcType=DECIMAL},
+      </if>
+    </trim>
+  </insert>
+</mapper>

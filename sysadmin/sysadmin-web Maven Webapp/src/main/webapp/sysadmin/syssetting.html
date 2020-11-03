@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html" charset="utf-8">
+<title>系统设置</title>
+<link rel="stylesheet" type="text/css" href="css/themes/default/easyui.css">
+<link rel="stylesheet" type="text/css" href="css/themes/icon.css">
+<link rel="stylesheet" type="text/css" href="css/demo.css">
+<script type="text/javascript" src="pluginjs/jquery.min.js"></script>
+<script type="text/javascript" src="pluginjs/jquery.easyui.min.js"></script>
+<script type="text/javascript" src="pluginjs/locale/easyui-lang-zh_CN.js" charset="utf-8"></script>
+
+	<script type="text/javascript" src="pagejs/syUtil.js"></script>
+
+	<script type="text/javascript" src="pagejs/syssetting.js"></script>
+
+
+</head>
+
+<body>
+	<div class="easyui-panel" title="系统设置" style="width:800px;">
+		<div style="padding:10px">
+	    <form id="form1" name="form1" method="post" action="">
+	    	<table>
+	    		<tr>
+	    			<td align="right" style="width:80px" >价格等级-A</td>
+	    			<td  style="width:80px"><input id="PRICE_LEVEL_A"  name="PRICE_LEVEL_A" style="height:20px;width:40px" value="-100"></input></td>
+	    			<td align="right">价格等级-B</td>
+	    			<td  style="width:80px"><input id="PRICE_LEVEL_B"  name="PRICE_LEVEL_B" style="height:20px;width:40px" value="-50"></input></td>
+	    			<td align="right">价格等级-C</td>
+	    			<td  style="width:80px"><input id="PRICE_LEVEL_C"  name="PRICE_LEVEL_C" style="height:20px;width:40px" value="0"></input></td>
+	    			<td align="right">价格等级-D</td>
+	    			<td  style="width:80px"><input id="PRICE_LEVEL_D"  name="PRICE_LEVEL_D" style="height:20px;width:40px" value="+50"></input></td>
+					<td align="right">价格等级-E</td>
+	    			<td  style="width:80px"><input id="PRICE_LEVEL_E"  name="PRICE_LEVEL_E" style="height:20px;width:40px" value="+100"></input></td>
+	    		</tr>
+	    		<tr>
+	    		<td align="right" style="width:80px" >价格等级-F</td>
+	    		<td colspan="9">&nbsp;为不能访问级</td>
+	    		</tr>
+	    			<tr><td colspan="10"></br></td>
+	    		</tr>
+	    		<tr>
+	    			<td align="right" style="width:80px" >企业邮箱</td>
+	    			<td colspan="3" style="width:80px"><input id="ENTERPRISE_EMAIL"  name="ENTERPRISE_EMAIL" style="height:20px;width:200px"></input></td>
+	    			<td align="right">企业电话</td>
+	    			<td colspan="5" style="width:80px"><input id="ENTERPRISE_PHONE"  name="ENTERPRISE_PHONE" style="height:20px;width:300px" value="+100"></input></td>
+	    		</tr>
+				
+	    	</table>
+	    </form>
+	    </div>
+	    <div style="text-align:center;padding:10px">
+	    	<a onclick="onClik();" href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-ok'">提交</a>
+	    	<a onclick="clearForm()" href="javascript:void(0)" class="easyui-linkbutton" data-options="iconCls:'icon-undo'">重置</a>
+	    </div>
+	</div>
+</body>
+<script type="text/javascript" src="../js/jquery.cookie.js"></script>
+	<script type="text/javascript" src="../js/setToolbar.js"></script>
+</html>

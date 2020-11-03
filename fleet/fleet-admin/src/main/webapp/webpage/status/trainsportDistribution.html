@@ -1,0 +1,307 @@
+
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="initial-scale=1.0, user-scalable=no" />
+    <style type="text/css">
+        body, html {width: 100%;height: 100%;margin:0;font-family:"微软雅黑";}
+        #allmap{width:81%;height:100%;}
+        #show{
+            border-left: 1px dotted #999;
+            height: 100%;
+            width: 210px;
+            position: absolute;
+            top: 0px;
+            right: 0px;
+            font-size: 12px;
+        }
+        dl,dt {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        dt {
+            font-size: 14px;
+            font-family: "微软雅黑";
+            font-weight: bold;
+            border-bottom: 1px dotted #000;
+            padding: 5px 0 5px 5px;
+            margin: 5px 0;
+        }
+        .cityList {
+            height: 320px;
+            width: 372px;
+            overflow-y: auto;
+        }
+        .sel_container {
+            z-index: 9999;
+            font-size: 12px;
+            position: absolute;
+            right: 300px;
+            top: 0px;
+            width: 140px;
+            background: rgba(255, 255, 255, 0.8);
+            height: 30px;
+            line-height: 30px;
+            padding: 5px;
+        }
+        .map_popup {
+            position: absolute;
+            z-index: 200000;
+            width: 382px;
+            height: 344px;
+            right: 320px;
+            top: 40px;
+        }
+        .map_popup .popup_main {
+            background: #fff;
+            border: 1px solid #8BA4D8;
+            height: 100%;
+            overflow: hidden;
+            position: absolute;
+            width: 100%;
+            z-index: 2;
+        }
+        .map_popup .title {
+            background: url("http://map.baidu.com/img/popup_title.gif") repeat
+            scroll 0 0 transparent;
+            color: #6688CC;
+            font-size: 12px;
+            font-weight: bold;
+            height: 24px;
+            line-height: 25px;
+            padding-left: 7px;
+        }
+        .map_popup button {
+            background: url("http://map.baidu.com/img/popup_close.gif") no-repeat
+            scroll 0 0 transparent;
+            border: 0 none;
+            cursor: pointer;
+            height: 12px;
+            position: absolute;
+            right: 4px;
+            top: 6px;
+            width: 12px;
+        }
+        .BMap_cpyCtrl {
+            display: none;
+        }
+        p{margin-left:10px;margin-top:10px font-size:20px;}
+    </style>
+    <script type="text/javascript" src="http://api.map.baidu.com/api?v=2.0&ak=W7SlonKMCRoOkqxS9AlcebPz"></script>
+    <script type="text/javascript" src="http://api.map.baidu.com/library/TextIconOverlay/1.2/src/TextIconOverlay_min.js"></script>
+    <script type="text/javascript" src="http://api.map.baidu.com/library/MarkerClusterer/1.2/src/MarkerClusterer_min.js"></script>
+    <script type="text/javascript"
+            src="http://api.map.baidu.com/library/SearchInfoWindow/1.5/src/SearchInfoWindow_min.js"></script>
+    <link rel="stylesheet"
+          href="http://api.map.baidu.com/library/SearchInfoWindow/1.5/src/SearchInfoWindow_min.css" />
+    <!-- 加载城市列表 -->
+    <script type="text/javascript"
+            src="http://api.map.baidu.com/library/CityList/1.2/src/CityList_min.js"></script>
+    <title>运力分布统计</title>
+</head>
+<body>
+<div id="allmap"></div>
+<div id="show">
+    <dl>
+        <dt>切换城市显示运力分布</dt>
+        <dt id="test">显示具体地区的车辆分布</dt>
+    </dl>
+</div>
+<!--城市列表-->
+<div class="sel_container">
+    <strong id="curCity">宁波市</strong> [<a id="curCityText"
+                                          href="javascript:void(0)">更换城市</a>]
+</div>
+<div class="map_popup" id="cityList" style="display:none;">
+    <div class="popup_main">
+        <div class="title">城市列表</div>
+        <div class="cityList" id="citylist_container"></div>
+        <button id="popup_close"></button>
+    </div>
+</div>
+</body>
+</html>
+<script type="text/javascript">
+    /**
+     * 计算区域内的车辆数
+     * @param bound 地图区域
+     * @param cars 车辆位置数组
+     * @returns {number} 返回车辆数
+     */
+    function countOfCarsInBound(bound, cars) {
+        var cnt = 0;
+
+        var pStart = bound.getSouthWest();//可视区域左下角
+        var pEnd = bound.getNorthEast();//可视区域右上角
+
+        //首先定义上下左右约束，-1表示没有约束，left,right表示经度的范围; top,bottom表示维度的范围
+        var leftRestraint = -1;
+        var rightRestraint = -1;
+        var topRestraint = -1;
+        var bottomRestraint = -1;
+
+        //定义每个车位置点到区域上下左右的偏移量
+        var leftOffset,rightOffset,topOffset,bottomOffset;
+        var flag;//表示车是否在区域内
+
+        for (var i = 0; i < cars.length; i++) {
+            var eachCarPos = cars[i];
+            flag = true;
+            if (leftRestraint != -1 && eachCarPos.lng < leftRestraint) continue;
+            if (rightRestraint != -1 && eachCarPos.lng > rightRestraint) continue;
+            if (topRestraint != -1 && eachCarPos.lat > topRestraint) continue;
+            if (bottomRestraint != -1 && eachCarPos.lat < bottomRestraint) continue;
+            leftOffset = eachCarPos.lng - pStart.lng;
+            rightOffset = pEnd.lng - eachCarPos.lng;
+            topOffset = pEnd.lat - eachCarPos.lat;
+            bottomOffset = eachCarPos.lat - pStart.lat;
+
+            if (leftOffset < 0) {
+                leftRestraint = leftRestraint == -1 ? eachCarPos.lng : Math.max(eachCarPos.lng, leftRestraint);
+                flag = false;
+            }
+            if (rightOffset < 0) {
+                rightRestraint = rightRestraint == -1 ? eachCarPos.lng : Math.min(eachCarPos.lng, rightRestraint);
+                flag = false;
+            }
+            if (topOffset < 0) {
+                topRestraint = topRestraint == -1 ? eachCarPos.lat : Math.min(eachCarPos.lat, topRestraint);
+                flag = false;
+            }
+            if (bottomOffset < 0) {
+                bottomOffset = bottomOffset == -1 ? eachCarPos.lat : Math.max(eachCarPos.lat, bottomRestraint);
+                flag = false;
+            }
+
+            if (flag) {
+                cnt++;
+            }
+        }
+
+        return cnt;
+    }
+
+    /**
+     * 获取显示区域
+     * @param map 地图
+     */
+    function getDisplayBounds(map) {
+        return map.getBounds();
+    }
+
+    var infoOpts = {
+        width : 250,     // 信息窗口宽度
+        height: 80,     // 信息窗口高度
+        title : "信息窗口" , // 信息窗口标题
+        enableMessage:true//设置允许信息窗发送短息
+    };
+
+    /**
+     * 打开信息窗口对象
+     * @param content 信息内容
+     * @param e 事件
+     * @param map 地图
+     */
+    function openInfo(content,e,map){
+        var p = e.target;
+        var point = new BMap.Point(p.getPosition().lng, p.getPosition().lat);
+        var infoWindow = new BMap.InfoWindow(content,infoOpts);  // 创建信息窗口对象
+        map.openInfoWindow(infoWindow,point); //开启信息窗口
+    }
+
+    /**
+     * 对于marker加入点击事件
+     * @param content 信息内容
+     * @param marker 标记
+     * @param map 地图
+     */
+    function addClickHandler(content,marker,map){
+        marker.addEventListener("click",function(e){
+                    openInfo(content,e,map)}
+        );
+    }
+
+    /**
+     * 以经纬度[5,5]的偏差->构建随机车辆数
+     * @param map 地图
+     * @param center 中心辐射位置
+     * @param cnt 车辆数
+     * @returns {Array} 车辆位置数组
+     */
+    function buildRandomCars(map, center, cnt) {
+        var result = [];
+        var markers = [];
+        var state = ["运输途中","正在装货","正在卸货"];
+        var myIcon = new BMap.Icon("img/che.png", new BMap.Size(30,30));
+        for (var i = 0; i < cnt; i++) {
+            var carPlate = "浙A" + i;
+            var content = "车号：" + carPlate + " " + state[i % 3];
+            var opts={
+                icon:myIcon,
+                enableClicking:true,
+                title:content
+            };
+            var lngOffset = Math.random() - 0.5;
+            var latOffset = Math.random() - 0.5;
+            lngOffset *= 10;
+            latOffset *= 10;
+            var p = new BMap.Point(center.lng + lngOffset, center.lat + latOffset);
+            var marker = new BMap.Marker(p,opts);  // 创建标注
+            addClickHandler(content,marker,map);
+            markers.push(marker);
+            result.push(p);
+        }
+        var markerClusterer = new BMapLib.MarkerClusterer(map, {markers:markers});
+        return result;
+    }
+
+    // 百度地图API功能
+    var map = new BMap.Map("allmap");            // 创建Map实例
+    var centerPos = new BMap.Point(121.5566860000,29.8801770000);
+    map.centerAndZoom(centerPos, 11);
+    map.addControl(new BMap.NavigationControl());
+    map.addControl(new BMap.MapTypeControl({mapTypes:[BMAP_NORMAL_MAP,BMAP_HYBRID_MAP]}));
+    map.addControl(new BMap.ScaleControl());
+    map.enableScrollWheelZoom();                            //启用滚轮放大缩小
+    map.addControl(new BMap.GeolocationControl());
+    var cars = buildRandomCars(map, centerPos, 300);
+
+    // 地图重载函数
+    map.addEventListener("tilesloaded",function(){
+        var bound = getDisplayBounds(map);
+        var cnt = countOfCarsInBound(bound, cars);
+        document.getElementById("test").innerText = "当前显示区域有"+cnt+"辆货车";
+    });
+    // 创建CityList对象，并放在citylist_container节点内
+    var myCl = new BMapLib.CityList({container : "citylist_container", map : map});
+
+    // 给城市点击时，添加相关操作
+    myCl.addEventListener("cityclick", function(e) {
+        // 修改当前城市显示
+        document.getElementById("curCity").innerHTML = e.name;
+
+        // 点击后隐藏城市列表
+        document.getElementById("cityList").style.display = "none";
+    });
+
+    // "给更换城市"链接添加点击操作
+    document.getElementById("curCityText").onclick = function() {
+        var cl = document.getElementById("cityList");
+        if (cl.style.display == "none") {
+            cl.style.display = "";
+        } else {
+            cl.style.display = "none";
+        }
+    };
+
+    // 给城市列表上的关闭按钮添加点击操作
+    document.getElementById("popup_close").onclick = function() {
+        var cl = document.getElementById("cityList");
+        if (cl.style.display == "none") {
+            cl.style.display = "";
+        } else {
+            cl.style.display = "none";
+        }
+    };
+</script>

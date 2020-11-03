@@ -1,0 +1,709 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.fleet.dataaccess.dao.VanMapper" >
+  <resultMap id="BaseResultMap" type="com.mz3co.fleet.dataaccess.model.Van" >
+    <id column="ID" property="id" jdbcType="DECIMAL" />
+    <result column="BUSINESS_ID" property="businessId" jdbcType="DECIMAL" />
+    <result column="VEHICLE_NO" property="vehicleNo" jdbcType="VARCHAR" />
+    <result column="VEHICLE_STATUS" property="vehicleStatus" jdbcType="VARCHAR" />
+    <result column="RATED_TON" property="ratedTon" jdbcType="VARCHAR" />
+    <result column="DRIVER_CODE" property="driverCode" jdbcType="VARCHAR" />
+    <result column="DRIVER_NAME" property="driverName" jdbcType="VARCHAR" />
+    <result column="CLIENT_CODE" property="clientCode" jdbcType="VARCHAR" />
+    <result column="CLIENT_NAME" property="clientName" jdbcType="VARCHAR" />
+    <result column="START_FROM" property="startFrom" jdbcType="VARCHAR" />
+    <result column="IS_OUTSIDE" property="isOutside" jdbcType="VARCHAR" />
+    <result column="IS_TRAY" property="isTray" jdbcType="VARCHAR" />
+    <result column="IS_CARRY" property="isCarry" jdbcType="VARCHAR" />
+    <result column="REAL_MILEAGE" property="realMileage" jdbcType="VARCHAR" />
+    <result column="REAL_TON" property="realTon" jdbcType="VARCHAR" />
+    <result column="REAL_PIECE" property="realPiece" jdbcType="VARCHAR" />
+    <result column="OUTPUT_VALUE" property="outputValue" jdbcType="VARCHAR" />
+    <result column="OUTPUT_FROM" property="outputFrom" jdbcType="VARCHAR" />
+    <result column="TASK" property="task" jdbcType="VARCHAR" />
+    <result column="TRANSPORT_DATE" property="transportDate" jdbcType="DATE" />
+    <result column="ENTRY_DATE" property="entryDate" jdbcType="DATE" />
+    <result column="BACK_DATE" property="backDate" jdbcType="DATE" />
+    <result column="IS_BACK" property="isBack" jdbcType="VARCHAR" />
+    <result column="REMARK" property="remark" jdbcType="VARCHAR" />
+    <result column="DEL_STATUS" property="delStatus" jdbcType="DECIMAL" />
+    <result column="SELF_CODE" property="selfCode" jdbcType="VARCHAR" />
+    <result column="BUSINESS_COMPANY" property="businessCompany" jdbcType="VARCHAR" />
+    <result column="VEHICLE_TYPE" property="vehicleType" jdbcType="VARCHAR" />
+    <result column="SINGLE_DOUBLE" property="singleDouble" jdbcType="VARCHAR" />
+    <result column="ASSISTANT" property="assistant" jdbcType="VARCHAR" />
+    <result column="TRANSPORT_COMPANY" property="transportCompany" jdbcType="VARCHAR" />
+    <result column="DRIVER_TEL" property="driverTel" jdbcType="VARCHAR" />
+    <result column="CLIENT_EMAIL" property="clientEmail" jdbcType="VARCHAR" />
+    <result column="BUSINESS_TYPE" property="businessType" jdbcType="VARCHAR" />
+    <result column="CHECK_SIGN" property="checkSign" jdbcType="VARCHAR" />
+  </resultMap>
+  <sql id="Example_Where_Clause" >
+    <where >
+      <foreach collection="oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause" >
+    <where >
+      <foreach collection="example.oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List" >
+    ID, BUSINESS_ID, VEHICLE_NO, VEHICLE_STATUS, RATED_TON, DRIVER_CODE, DRIVER_NAME, 
+    CLIENT_CODE, CLIENT_NAME, START_FROM, IS_OUTSIDE, IS_TRAY, IS_CARRY, REAL_MILEAGE, 
+    REAL_TON, REAL_PIECE, OUTPUT_VALUE, OUTPUT_FROM, TASK, TRANSPORT_DATE, ENTRY_DATE, 
+    BACK_DATE, IS_BACK, REMARK, DEL_STATUS, SELF_CODE, BUSINESS_COMPANY, VEHICLE_TYPE, 
+    SINGLE_DOUBLE, ASSISTANT, TRANSPORT_COMPANY, DRIVER_TEL, CLIENT_EMAIL, BUSINESS_TYPE, 
+    CHECK_SIGN
+  </sql>
+  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.mz3co.fleet.dataaccess.model.VanExample" >
+    <include refid="OracleDialectPrefix" />
+    select
+    <if test="distinct" >
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from VAN
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null" >
+      order by ${orderByClause}
+    </if>
+    <include refid="OracleDialectSuffix" />
+  </select>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.math.BigDecimal" >
+    select 
+    <include refid="Base_Column_List" />
+    from VAN
+    where ID = #{id,jdbcType=DECIMAL}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.math.BigDecimal" >
+    delete from VAN
+    where ID = #{id,jdbcType=DECIMAL}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.mz3co.fleet.dataaccess.model.VanExample" >
+    delete from VAN
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.mz3co.fleet.dataaccess.model.Van" >
+    insert into VAN (ID, BUSINESS_ID, VEHICLE_NO, 
+      VEHICLE_STATUS, RATED_TON, DRIVER_CODE, 
+      DRIVER_NAME, CLIENT_CODE, CLIENT_NAME, 
+      START_FROM, IS_OUTSIDE, IS_TRAY, 
+      IS_CARRY, REAL_MILEAGE, REAL_TON, 
+      REAL_PIECE, OUTPUT_VALUE, OUTPUT_FROM, 
+      TASK, TRANSPORT_DATE, ENTRY_DATE, 
+      BACK_DATE, IS_BACK, REMARK, 
+      DEL_STATUS, SELF_CODE, BUSINESS_COMPANY, 
+      VEHICLE_TYPE, SINGLE_DOUBLE, ASSISTANT, 
+      TRANSPORT_COMPANY, DRIVER_TEL, CLIENT_EMAIL, 
+      BUSINESS_TYPE, CHECK_SIGN)
+    values (#{id,jdbcType=DECIMAL}, #{businessId,jdbcType=DECIMAL}, #{vehicleNo,jdbcType=VARCHAR}, 
+      #{vehicleStatus,jdbcType=VARCHAR}, #{ratedTon,jdbcType=VARCHAR}, #{driverCode,jdbcType=VARCHAR}, 
+      #{driverName,jdbcType=VARCHAR}, #{clientCode,jdbcType=VARCHAR}, #{clientName,jdbcType=VARCHAR}, 
+      #{startFrom,jdbcType=VARCHAR}, #{isOutside,jdbcType=VARCHAR}, #{isTray,jdbcType=VARCHAR}, 
+      #{isCarry,jdbcType=VARCHAR}, #{realMileage,jdbcType=VARCHAR}, #{realTon,jdbcType=VARCHAR}, 
+      #{realPiece,jdbcType=VARCHAR}, #{outputValue,jdbcType=VARCHAR}, #{outputFrom,jdbcType=VARCHAR}, 
+      #{task,jdbcType=VARCHAR}, #{transportDate,jdbcType=DATE}, #{entryDate,jdbcType=DATE}, 
+      #{backDate,jdbcType=DATE}, #{isBack,jdbcType=VARCHAR}, #{remark,jdbcType=VARCHAR}, 
+      #{delStatus,jdbcType=DECIMAL}, #{selfCode,jdbcType=VARCHAR}, #{businessCompany,jdbcType=VARCHAR}, 
+      #{vehicleType,jdbcType=VARCHAR}, #{singleDouble,jdbcType=VARCHAR}, #{assistant,jdbcType=VARCHAR}, 
+      #{transportCompany,jdbcType=VARCHAR}, #{driverTel,jdbcType=VARCHAR}, #{clientEmail,jdbcType=VARCHAR}, 
+      #{businessType,jdbcType=VARCHAR}, #{checkSign,jdbcType=VARCHAR})
+  </insert>
+  <insert id="insertSelective" parameterType="com.mz3co.fleet.dataaccess.model.Van" >
+    insert into VAN
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        ID,
+      </if>
+      <if test="businessId != null" >
+        BUSINESS_ID,
+      </if>
+      <if test="vehicleNo != null" >
+        VEHICLE_NO,
+      </if>
+      <if test="vehicleStatus != null" >
+        VEHICLE_STATUS,
+      </if>
+      <if test="ratedTon != null" >
+        RATED_TON,
+      </if>
+      <if test="driverCode != null" >
+        DRIVER_CODE,
+      </if>
+      <if test="driverName != null" >
+        DRIVER_NAME,
+      </if>
+      <if test="clientCode != null" >
+        CLIENT_CODE,
+      </if>
+      <if test="clientName != null" >
+        CLIENT_NAME,
+      </if>
+      <if test="startFrom != null" >
+        START_FROM,
+      </if>
+      <if test="isOutside != null" >
+        IS_OUTSIDE,
+      </if>
+      <if test="isTray != null" >
+        IS_TRAY,
+      </if>
+      <if test="isCarry != null" >
+        IS_CARRY,
+      </if>
+      <if test="realMileage != null" >
+        REAL_MILEAGE,
+      </if>
+      <if test="realTon != null" >
+        REAL_TON,
+      </if>
+      <if test="realPiece != null" >
+        REAL_PIECE,
+      </if>
+      <if test="outputValue != null" >
+        OUTPUT_VALUE,
+      </if>
+      <if test="outputFrom != null" >
+        OUTPUT_FROM,
+      </if>
+      <if test="task != null" >
+        TASK,
+      </if>
+      <if test="transportDate != null" >
+        TRANSPORT_DATE,
+      </if>
+      <if test="entryDate != null" >
+        ENTRY_DATE,
+      </if>
+      <if test="backDate != null" >
+        BACK_DATE,
+      </if>
+      <if test="isBack != null" >
+        IS_BACK,
+      </if>
+      <if test="remark != null" >
+        REMARK,
+      </if>
+      <if test="delStatus != null" >
+        DEL_STATUS,
+      </if>
+      <if test="selfCode != null" >
+        SELF_CODE,
+      </if>
+      <if test="businessCompany != null" >
+        BUSINESS_COMPANY,
+      </if>
+      <if test="vehicleType != null" >
+        VEHICLE_TYPE,
+      </if>
+      <if test="singleDouble != null" >
+        SINGLE_DOUBLE,
+      </if>
+      <if test="assistant != null" >
+        ASSISTANT,
+      </if>
+      <if test="transportCompany != null" >
+        TRANSPORT_COMPANY,
+      </if>
+      <if test="driverTel != null" >
+        DRIVER_TEL,
+      </if>
+      <if test="clientEmail != null" >
+        CLIENT_EMAIL,
+      </if>
+      <if test="businessType != null" >
+        BUSINESS_TYPE,
+      </if>
+      <if test="checkSign != null" >
+        CHECK_SIGN,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        #{id,jdbcType=DECIMAL},
+      </if>
+      <if test="businessId != null" >
+        #{businessId,jdbcType=DECIMAL},
+      </if>
+      <if test="vehicleNo != null" >
+        #{vehicleNo,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleStatus != null" >
+        #{vehicleStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="ratedTon != null" >
+        #{ratedTon,jdbcType=VARCHAR},
+      </if>
+      <if test="driverCode != null" >
+        #{driverCode,jdbcType=VARCHAR},
+      </if>
+      <if test="driverName != null" >
+        #{driverName,jdbcType=VARCHAR},
+      </if>
+      <if test="clientCode != null" >
+        #{clientCode,jdbcType=VARCHAR},
+      </if>
+      <if test="clientName != null" >
+        #{clientName,jdbcType=VARCHAR},
+      </if>
+      <if test="startFrom != null" >
+        #{startFrom,jdbcType=VARCHAR},
+      </if>
+      <if test="isOutside != null" >
+        #{isOutside,jdbcType=VARCHAR},
+      </if>
+      <if test="isTray != null" >
+        #{isTray,jdbcType=VARCHAR},
+      </if>
+      <if test="isCarry != null" >
+        #{isCarry,jdbcType=VARCHAR},
+      </if>
+      <if test="realMileage != null" >
+        #{realMileage,jdbcType=VARCHAR},
+      </if>
+      <if test="realTon != null" >
+        #{realTon,jdbcType=VARCHAR},
+      </if>
+      <if test="realPiece != null" >
+        #{realPiece,jdbcType=VARCHAR},
+      </if>
+      <if test="outputValue != null" >
+        #{outputValue,jdbcType=VARCHAR},
+      </if>
+      <if test="outputFrom != null" >
+        #{outputFrom,jdbcType=VARCHAR},
+      </if>
+      <if test="task != null" >
+        #{task,jdbcType=VARCHAR},
+      </if>
+      <if test="transportDate != null" >
+        #{transportDate,jdbcType=DATE},
+      </if>
+      <if test="entryDate != null" >
+        #{entryDate,jdbcType=DATE},
+      </if>
+      <if test="backDate != null" >
+        #{backDate,jdbcType=DATE},
+      </if>
+      <if test="isBack != null" >
+        #{isBack,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null" >
+        #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="delStatus != null" >
+        #{delStatus,jdbcType=DECIMAL},
+      </if>
+      <if test="selfCode != null" >
+        #{selfCode,jdbcType=VARCHAR},
+      </if>
+      <if test="businessCompany != null" >
+        #{businessCompany,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleType != null" >
+        #{vehicleType,jdbcType=VARCHAR},
+      </if>
+      <if test="singleDouble != null" >
+        #{singleDouble,jdbcType=VARCHAR},
+      </if>
+      <if test="assistant != null" >
+        #{assistant,jdbcType=VARCHAR},
+      </if>
+      <if test="transportCompany != null" >
+        #{transportCompany,jdbcType=VARCHAR},
+      </if>
+      <if test="driverTel != null" >
+        #{driverTel,jdbcType=VARCHAR},
+      </if>
+      <if test="clientEmail != null" >
+        #{clientEmail,jdbcType=VARCHAR},
+      </if>
+      <if test="businessType != null" >
+        #{businessType,jdbcType=VARCHAR},
+      </if>
+      <if test="checkSign != null" >
+        #{checkSign,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.mz3co.fleet.dataaccess.model.VanExample" resultType="java.lang.Integer" >
+    select count(*) from VAN
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map" >
+    update VAN
+    <set >
+      <if test="record.id != null" >
+        ID = #{record.id,jdbcType=DECIMAL},
+      </if>
+      <if test="record.businessId != null" >
+        BUSINESS_ID = #{record.businessId,jdbcType=DECIMAL},
+      </if>
+      <if test="record.vehicleNo != null" >
+        VEHICLE_NO = #{record.vehicleNo,jdbcType=VARCHAR},
+      </if>
+      <if test="record.vehicleStatus != null" >
+        VEHICLE_STATUS = #{record.vehicleStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="record.ratedTon != null" >
+        RATED_TON = #{record.ratedTon,jdbcType=VARCHAR},
+      </if>
+      <if test="record.driverCode != null" >
+        DRIVER_CODE = #{record.driverCode,jdbcType=VARCHAR},
+      </if>
+      <if test="record.driverName != null" >
+        DRIVER_NAME = #{record.driverName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.clientCode != null" >
+        CLIENT_CODE = #{record.clientCode,jdbcType=VARCHAR},
+      </if>
+      <if test="record.clientName != null" >
+        CLIENT_NAME = #{record.clientName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.startFrom != null" >
+        START_FROM = #{record.startFrom,jdbcType=VARCHAR},
+      </if>
+      <if test="record.isOutside != null" >
+        IS_OUTSIDE = #{record.isOutside,jdbcType=VARCHAR},
+      </if>
+      <if test="record.isTray != null" >
+        IS_TRAY = #{record.isTray,jdbcType=VARCHAR},
+      </if>
+      <if test="record.isCarry != null" >
+        IS_CARRY = #{record.isCarry,jdbcType=VARCHAR},
+      </if>
+      <if test="record.realMileage != null" >
+        REAL_MILEAGE = #{record.realMileage,jdbcType=VARCHAR},
+      </if>
+      <if test="record.realTon != null" >
+        REAL_TON = #{record.realTon,jdbcType=VARCHAR},
+      </if>
+      <if test="record.realPiece != null" >
+        REAL_PIECE = #{record.realPiece,jdbcType=VARCHAR},
+      </if>
+      <if test="record.outputValue != null" >
+        OUTPUT_VALUE = #{record.outputValue,jdbcType=VARCHAR},
+      </if>
+      <if test="record.outputFrom != null" >
+        OUTPUT_FROM = #{record.outputFrom,jdbcType=VARCHAR},
+      </if>
+      <if test="record.task != null" >
+        TASK = #{record.task,jdbcType=VARCHAR},
+      </if>
+      <if test="record.transportDate != null" >
+        TRANSPORT_DATE = #{record.transportDate,jdbcType=DATE},
+      </if>
+      <if test="record.entryDate != null" >
+        ENTRY_DATE = #{record.entryDate,jdbcType=DATE},
+      </if>
+      <if test="record.backDate != null" >
+        BACK_DATE = #{record.backDate,jdbcType=DATE},
+      </if>
+      <if test="record.isBack != null" >
+        IS_BACK = #{record.isBack,jdbcType=VARCHAR},
+      </if>
+      <if test="record.remark != null" >
+        REMARK = #{record.remark,jdbcType=VARCHAR},
+      </if>
+      <if test="record.delStatus != null" >
+        DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL},
+      </if>
+      <if test="record.selfCode != null" >
+        SELF_CODE = #{record.selfCode,jdbcType=VARCHAR},
+      </if>
+      <if test="record.businessCompany != null" >
+        BUSINESS_COMPANY = #{record.businessCompany,jdbcType=VARCHAR},
+      </if>
+      <if test="record.vehicleType != null" >
+        VEHICLE_TYPE = #{record.vehicleType,jdbcType=VARCHAR},
+      </if>
+      <if test="record.singleDouble != null" >
+        SINGLE_DOUBLE = #{record.singleDouble,jdbcType=VARCHAR},
+      </if>
+      <if test="record.assistant != null" >
+        ASSISTANT = #{record.assistant,jdbcType=VARCHAR},
+      </if>
+      <if test="record.transportCompany != null" >
+        TRANSPORT_COMPANY = #{record.transportCompany,jdbcType=VARCHAR},
+      </if>
+      <if test="record.driverTel != null" >
+        DRIVER_TEL = #{record.driverTel,jdbcType=VARCHAR},
+      </if>
+      <if test="record.clientEmail != null" >
+        CLIENT_EMAIL = #{record.clientEmail,jdbcType=VARCHAR},
+      </if>
+      <if test="record.businessType != null" >
+        BUSINESS_TYPE = #{record.businessType,jdbcType=VARCHAR},
+      </if>
+      <if test="record.checkSign != null" >
+        CHECK_SIGN = #{record.checkSign,jdbcType=VARCHAR},
+      </if>
+    </set>
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map" >
+    update VAN
+    set ID = #{record.id,jdbcType=DECIMAL},
+      BUSINESS_ID = #{record.businessId,jdbcType=DECIMAL},
+      VEHICLE_NO = #{record.vehicleNo,jdbcType=VARCHAR},
+      VEHICLE_STATUS = #{record.vehicleStatus,jdbcType=VARCHAR},
+      RATED_TON = #{record.ratedTon,jdbcType=VARCHAR},
+      DRIVER_CODE = #{record.driverCode,jdbcType=VARCHAR},
+      DRIVER_NAME = #{record.driverName,jdbcType=VARCHAR},
+      CLIENT_CODE = #{record.clientCode,jdbcType=VARCHAR},
+      CLIENT_NAME = #{record.clientName,jdbcType=VARCHAR},
+      START_FROM = #{record.startFrom,jdbcType=VARCHAR},
+      IS_OUTSIDE = #{record.isOutside,jdbcType=VARCHAR},
+      IS_TRAY = #{record.isTray,jdbcType=VARCHAR},
+      IS_CARRY = #{record.isCarry,jdbcType=VARCHAR},
+      REAL_MILEAGE = #{record.realMileage,jdbcType=VARCHAR},
+      REAL_TON = #{record.realTon,jdbcType=VARCHAR},
+      REAL_PIECE = #{record.realPiece,jdbcType=VARCHAR},
+      OUTPUT_VALUE = #{record.outputValue,jdbcType=VARCHAR},
+      OUTPUT_FROM = #{record.outputFrom,jdbcType=VARCHAR},
+      TASK = #{record.task,jdbcType=VARCHAR},
+      TRANSPORT_DATE = #{record.transportDate,jdbcType=DATE},
+      ENTRY_DATE = #{record.entryDate,jdbcType=DATE},
+      BACK_DATE = #{record.backDate,jdbcType=DATE},
+      IS_BACK = #{record.isBack,jdbcType=VARCHAR},
+      REMARK = #{record.remark,jdbcType=VARCHAR},
+      DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL},
+      SELF_CODE = #{record.selfCode,jdbcType=VARCHAR},
+      BUSINESS_COMPANY = #{record.businessCompany,jdbcType=VARCHAR},
+      VEHICLE_TYPE = #{record.vehicleType,jdbcType=VARCHAR},
+      SINGLE_DOUBLE = #{record.singleDouble,jdbcType=VARCHAR},
+      ASSISTANT = #{record.assistant,jdbcType=VARCHAR},
+      TRANSPORT_COMPANY = #{record.transportCompany,jdbcType=VARCHAR},
+      DRIVER_TEL = #{record.driverTel,jdbcType=VARCHAR},
+      CLIENT_EMAIL = #{record.clientEmail,jdbcType=VARCHAR},
+      BUSINESS_TYPE = #{record.businessType,jdbcType=VARCHAR},
+      CHECK_SIGN = #{record.checkSign,jdbcType=VARCHAR}
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.mz3co.fleet.dataaccess.model.Van" >
+    update VAN
+    <set >
+      <if test="businessId != null" >
+        BUSINESS_ID = #{businessId,jdbcType=DECIMAL},
+      </if>
+      <if test="vehicleNo != null" >
+        VEHICLE_NO = #{vehicleNo,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleStatus != null" >
+        VEHICLE_STATUS = #{vehicleStatus,jdbcType=VARCHAR},
+      </if>
+      <if test="ratedTon != null" >
+        RATED_TON = #{ratedTon,jdbcType=VARCHAR},
+      </if>
+      <if test="driverCode != null" >
+        DRIVER_CODE = #{driverCode,jdbcType=VARCHAR},
+      </if>
+      <if test="driverName != null" >
+        DRIVER_NAME = #{driverName,jdbcType=VARCHAR},
+      </if>
+      <if test="clientCode != null" >
+        CLIENT_CODE = #{clientCode,jdbcType=VARCHAR},
+      </if>
+      <if test="clientName != null" >
+        CLIENT_NAME = #{clientName,jdbcType=VARCHAR},
+      </if>
+      <if test="startFrom != null" >
+        START_FROM = #{startFrom,jdbcType=VARCHAR},
+      </if>
+      <if test="isOutside != null" >
+        IS_OUTSIDE = #{isOutside,jdbcType=VARCHAR},
+      </if>
+      <if test="isTray != null" >
+        IS_TRAY = #{isTray,jdbcType=VARCHAR},
+      </if>
+      <if test="isCarry != null" >
+        IS_CARRY = #{isCarry,jdbcType=VARCHAR},
+      </if>
+      <if test="realMileage != null" >
+        REAL_MILEAGE = #{realMileage,jdbcType=VARCHAR},
+      </if>
+      <if test="realTon != null" >
+        REAL_TON = #{realTon,jdbcType=VARCHAR},
+      </if>
+      <if test="realPiece != null" >
+        REAL_PIECE = #{realPiece,jdbcType=VARCHAR},
+      </if>
+      <if test="outputValue != null" >
+        OUTPUT_VALUE = #{outputValue,jdbcType=VARCHAR},
+      </if>
+      <if test="outputFrom != null" >
+        OUTPUT_FROM = #{outputFrom,jdbcType=VARCHAR},
+      </if>
+      <if test="task != null" >
+        TASK = #{task,jdbcType=VARCHAR},
+      </if>
+      <if test="transportDate != null" >
+        TRANSPORT_DATE = #{transportDate,jdbcType=DATE},
+      </if>
+      <if test="entryDate != null" >
+        ENTRY_DATE = #{entryDate,jdbcType=DATE},
+      </if>
+      <if test="backDate != null" >
+        BACK_DATE = #{backDate,jdbcType=DATE},
+      </if>
+      <if test="isBack != null" >
+        IS_BACK = #{isBack,jdbcType=VARCHAR},
+      </if>
+      <if test="remark != null" >
+        REMARK = #{remark,jdbcType=VARCHAR},
+      </if>
+      <if test="delStatus != null" >
+        DEL_STATUS = #{delStatus,jdbcType=DECIMAL},
+      </if>
+      <if test="selfCode != null" >
+        SELF_CODE = #{selfCode,jdbcType=VARCHAR},
+      </if>
+      <if test="businessCompany != null" >
+        BUSINESS_COMPANY = #{businessCompany,jdbcType=VARCHAR},
+      </if>
+      <if test="vehicleType != null" >
+        VEHICLE_TYPE = #{vehicleType,jdbcType=VARCHAR},
+      </if>
+      <if test="singleDouble != null" >
+        SINGLE_DOUBLE = #{singleDouble,jdbcType=VARCHAR},
+      </if>
+      <if test="assistant != null" >
+        ASSISTANT = #{assistant,jdbcType=VARCHAR},
+      </if>
+      <if test="transportCompany != null" >
+        TRANSPORT_COMPANY = #{transportCompany,jdbcType=VARCHAR},
+      </if>
+      <if test="driverTel != null" >
+        DRIVER_TEL = #{driverTel,jdbcType=VARCHAR},
+      </if>
+      <if test="clientEmail != null" >
+        CLIENT_EMAIL = #{clientEmail,jdbcType=VARCHAR},
+      </if>
+      <if test="businessType != null" >
+        BUSINESS_TYPE = #{businessType,jdbcType=VARCHAR},
+      </if>
+      <if test="checkSign != null" >
+        CHECK_SIGN = #{checkSign,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where ID = #{id,jdbcType=DECIMAL}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.mz3co.fleet.dataaccess.model.Van" >
+    update VAN
+    set BUSINESS_ID = #{businessId,jdbcType=DECIMAL},
+      VEHICLE_NO = #{vehicleNo,jdbcType=VARCHAR},
+      VEHICLE_STATUS = #{vehicleStatus,jdbcType=VARCHAR},
+      RATED_TON = #{ratedTon,jdbcType=VARCHAR},
+      DRIVER_CODE = #{driverCode,jdbcType=VARCHAR},
+      DRIVER_NAME = #{driverName,jdbcType=VARCHAR},
+      CLIENT_CODE = #{clientCode,jdbcType=VARCHAR},
+      CLIENT_NAME = #{clientName,jdbcType=VARCHAR},
+      START_FROM = #{startFrom,jdbcType=VARCHAR},
+      IS_OUTSIDE = #{isOutside,jdbcType=VARCHAR},
+      IS_TRAY = #{isTray,jdbcType=VARCHAR},
+      IS_CARRY = #{isCarry,jdbcType=VARCHAR},
+      REAL_MILEAGE = #{realMileage,jdbcType=VARCHAR},
+      REAL_TON = #{realTon,jdbcType=VARCHAR},
+      REAL_PIECE = #{realPiece,jdbcType=VARCHAR},
+      OUTPUT_VALUE = #{outputValue,jdbcType=VARCHAR},
+      OUTPUT_FROM = #{outputFrom,jdbcType=VARCHAR},
+      TASK = #{task,jdbcType=VARCHAR},
+      TRANSPORT_DATE = #{transportDate,jdbcType=DATE},
+      ENTRY_DATE = #{entryDate,jdbcType=DATE},
+      BACK_DATE = #{backDate,jdbcType=DATE},
+      IS_BACK = #{isBack,jdbcType=VARCHAR},
+      REMARK = #{remark,jdbcType=VARCHAR},
+      DEL_STATUS = #{delStatus,jdbcType=DECIMAL},
+      SELF_CODE = #{selfCode,jdbcType=VARCHAR},
+      BUSINESS_COMPANY = #{businessCompany,jdbcType=VARCHAR},
+      VEHICLE_TYPE = #{vehicleType,jdbcType=VARCHAR},
+      SINGLE_DOUBLE = #{singleDouble,jdbcType=VARCHAR},
+      ASSISTANT = #{assistant,jdbcType=VARCHAR},
+      TRANSPORT_COMPANY = #{transportCompany,jdbcType=VARCHAR},
+      DRIVER_TEL = #{driverTel,jdbcType=VARCHAR},
+      CLIENT_EMAIL = #{clientEmail,jdbcType=VARCHAR},
+      BUSINESS_TYPE = #{businessType,jdbcType=VARCHAR},
+      CHECK_SIGN = #{checkSign,jdbcType=VARCHAR}
+    where ID = #{id,jdbcType=DECIMAL}
+  </update>
+  <sql id="OracleDialectPrefix" >
+    <if test="page != null" >
+      select * from ( select row_.*, rownum rownum_ from ( 
+    </if>
+  </sql>
+  <sql id="OracleDialectSuffix" >
+    <if test="page != null" >
+      <![CDATA[ ) row_  where rownum <= #{page.end} ) where rownum_ > #{page.begin}  ]]>
+    </if>
+  </sql>
+
+    <select id="selectMaxBusinessId" resultType="java.math.BigDecimal">
+        select
+        max(business_id)
+        from VAN <!-- t where t.del_status!=1 -->
+    </select>
+    <select id="selectMaxId" resultType="java.math.BigDecimal">
+        select
+        max(id)
+        from VAN
+    </select>
+</mapper>

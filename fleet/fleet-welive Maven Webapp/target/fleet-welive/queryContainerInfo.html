@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="content-type" content="text/html;charset=utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<script type="text/javascript" src="http://code.jquery.com/jquery-1.10.2.min.js"></script>
+		
+		<script type="text/javascript" src="js/util.js"></script>
+		<script type="text/javascript" src="js/queryContainerInfo.js"></script>
+		<link rel="stylesheet" type="text/css" href="css/style.css" />
+	</head>
+	<body>
+		<div class="header">
+			<p class="h1Pos_abs">
+				历史运单查询
+			</p>
+		</div>
+		<div class="content">
+			<div class="divOne">
+				<div class="input-text">
+					<input id="billNo" type="text" placeholder="在此输入提单号" />
+				</div>
+			<!-- 	<div class="input-text">
+					<input id="driverName" type="text" placeholder="在此输入司机姓名" />
+				</div>
+				<div class="input-text">
+					<input id="driverPhone" type="text" placeholder="在此输入司机电话" />
+				</div> -->
+				
+				<button id = "query">
+					查询
+				</button>
+				<p class="one" id="msg"></p>
+			</div>
+		</div>
+		<table class="waybillList">
+				<thead>
+					<tr>
+						<th colspan="2">运单号:WB0000000000000002</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>车队：</td>
+						<td>外部车队</td>
+					</tr>
+					<tr>
+						<td>司机：</td>
+						<td>小明</td>
+					</tr>
+					<tr>
+						<td>司机电话：</td>
+						<td>13000000000</td>
+					</tr>
+					<tr>
+						<td>箱号：</td>
+						<td>XH001</td>
+					</tr>
+					<tr>
+						<td>装箱地点：</td>
+						<td>宁波北仑</td>
+					</tr>
+					<tr>
+						<td>装箱时间：</td>
+						<td>2014-11-11</td>
+					</tr>
+		
+				</tbody>
+			</table>
+			<br><br>
+		<div class="footer">
+			<p>
+				copyright 2014 &nbsp;&copy;&nbsp;一洲货运
+			</p>
+		</div>
+	</body>
+</html>
+

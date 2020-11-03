@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+
+<!-- 集卡 托卡 应收，应付托卡费 -->
+<mapper namespace="com.mz3co.fleet.admin.excelMapper.ContainerEMapper">
+    <resultMap id="BaseResultMap" type="com.mz3co.fleet.admin.excelModel.ContainerE">
+        <result column="START_TIME" property="startTime" jdbcType="VARCHAR" />
+        <result column="VEHICLE_NO" property="vehicleNo" jdbcType="VARCHAR" />
+        <result column="DRIVER_NAME"  property="driver" jdbcType="VARCHAR" />
+        <result column="BILL_NO" property="billNo" jdbcType="VARCHAR" />
+        <result column="BOX_NO" property="boxNo" jdbcType="VARCHAR" />
+        <result column="COST_MONEY" property="money" jdbcType="VARCHAR" />
+        <result column="START_ADDR" property="address" jdbcType="VARCHAR" />
+    </resultMap>
+    <sql id="Base_Column_List">
+        SUBSTR(CONTAINER_FORMAL.START_TIME,1,10) START_TIME, VEHICLE.VEHICLE_NO, DRIVER_NAME, BILL_NO, BOX_NO, COST_MONEY, (START_ADDR || '--' || END_ADDR) START_ADDR
+    </sql>
+    <select id="getContainerE" resultMap="BaseResultMap">
+    
+			SELECT   SUBSTR(cf.START_TIME,1,10) START_TIME, v.VEHICLE_NO, DRIVER_NAME, BILL_NO, BOX_NO, COST_MONEY, (START_ADDR || '--' || END_ADDR) START_ADDR
+			FROM(
+			select  BUSINESS_ID,FLEET_NAME,sum(case when COST_NAME = '拖卡费' then COST_MONEY else '0' END) COST_MONEY
+	
+			from COSTS 
+			where	 DEL_STATUS = 0 and BUSINESS_TYPE ='container'
+			
+			 <if test="check!=null and check =='未审核'">
+					and  CHECK_FLAG in ( 0 )
+				</if>
+			<if test="check!=null and check =='已审核'">
+					and  CHECK_FLAG in (1,9 )
+				</if>
+			<if test="check!=null and check =='全部'">
+					and  CHECK_FLAG in (0,1,9 )
+				</if>		
+					
+						and in_exp  = #{inOrOut, jdbcType=VARCHAR} 
+						and FLEET_NAME = #{clientId, jdbcType=VARCHAR} 
+						AND  HAPPEN_DATE BETWEEN "TO_DATE"(#{startDate,jdbcType=VARCHAR} ,'yyyy-MM-dd') AND "TO_DATE"(#{endDate,jdbcType=VARCHAR} ,'yyyy-MM-dd')
+				group by BUSINESS_ID,FLEET_NAME
+			) c, CONTAINER_FORMAL cf,VEHICLE v,CONTACT ct
+			where  c.BUSINESS_ID = cf.BUSINESS_ID and cf.VEHICLE_NO = v."ID" AND cf.DEL_STATUS = 0
+						and c.FLEET_NAME = ct."ID"     AND cf.BUSINESS_TYPE = #{businessType,jdbcType=VARCHAR}  --and cf.CLIENT_NAME='3123'
+			
+   		 order by start_time asc
+    
+    					
+		 
+      <!--   SELECT 
+      
+      				and FLEET_NAME = '3123'
+						and  HAPPEN_DATE BETWEEN "TO_DATE"('2016-06-01' ,'yyyy-MM-dd') AND "TO_DATE"(' 2016-08-17' ,'yyyy-MM-dd') 
+   
+        <include refid="Base_Column_List" />
+        FROM CONTAINER_FORMAL, COSTS, VEHICLE
+        <where>
+            <if test="startDate!=null and endDate!=null">
+               AND  HAPPEN_DATE BETWEEN "TO_DATE"(#{startDate,jdbcType=VARCHAR} ,'yyyy-MM-dd') AND "TO_DATE"(#{endDate,jdbcType=VARCHAR} ,'yyyy-MM-dd')
+            </if>
+            <if test="clientId!=null and clientId!=''">
+            
+				   <if test="inOrOut =='收'">客户 
+				  	 and cf.CLIENT_NAME = #{clientId, jdbcType=VARCHAR}   
+				  </if>
+				 <if test="inOrOut =='付'">往来户，外部车队 
+				  	 and cf.FLEET_NAME = #{clientId, jdbcType=VARCHAR} 
+				  </if>
+           		
+            </if>
+            <if test="inOrOut!=null and inOrOut!=''">
+                AND COSTS.IN_EXP = #{inOrOut, jdbcType=VARCHAR} 
+            </if>
+                AND CONTAINER_FORMAL.BUSINESS_TYPE = #{businessType,jdbcType=VARCHAR}
+                 AND COSTS.BUSINESS_TYPE = #{businessType,jdbcType=VARCHAR} 
+                AND COSTS.FORMAL_ID = CONTAINER_FORMAL."ID"
+                AND VEHICLE.ID = CONTAINER_FORMAL.VEHICLE_NO
+              	AND COSTS.VEHICLE_ID = VEHICLE.ID
+                AND COSTS.DEL_STATUS = 0 
+                AND COSTS.CHECK_FLAG in( 1,9) 
+                AND CONTAINER_FORMAL.DEL_STATUS = 0
+                AND VEHICLE.DEL_STATUS = 0
+        </where> -->
+    </select>
+ 
+
+       <resultMap id="BaseResultMap2" type="com.mz3co.fleet.admin.excelModel.ContainerE2">
+        <result column="车号" property="a_vehicleNo" jdbcType="VARCHAR" />
+        <result column="驾驶员"  property="b_driver" jdbcType="VARCHAR" />
+        <result column="日期" property="c_startTime" jdbcType="VARCHAR" />
+        <result column="地址" property="d_address" jdbcType="VARCHAR" />
+        <result column="大红鹰" property="e_dahongying" jdbcType="VARCHAR" />
+        <result column="香烟省内" property="f_xiangyanshengnei" jdbcType="VARCHAR" />
+        <result column="香烟省外" property="g_xiangyanshengwai" jdbcType="VARCHAR" />
+        <result column="其他" property="h_other" jdbcType="VARCHAR" />
+        <result column="单价" property="j_carryRate" jdbcType="VARCHAR" />
+        <result column="系统工资" property="k_salary" jdbcType="VARCHAR" />
+       </resultMap>
+
+        <select id="getContainerE2"  resultMap="BaseResultMap2">
+			select VH.VEHICLE_NO 车号,ct.DRIVER_NAME 驾驶员,ct.START_TIME 日期,ct.START_ADDR||'--'||ct.END_ADDR 地址
+				,sum(case CT.CARRY_TYPE when '大红鹰' then cs.COST_MONEY else '0' end ) 大红鹰
+				,sum(case CT.CARRY_TYPE when '香烟省内' then cs.COST_MONEY else '0' end ) 香烟省内
+				,sum(case CT.CARRY_TYPE when '香烟省外' then cs.COST_MONEY else '0' end ) 香烟省外
+				,sum(case  when (CT.CARRY_TYPE not in ('大红鹰','香烟省内','香烟省外') or CT.CARRY_TYPE is NULL) then cs.COST_MONEY else '0' end ) 其他
+				,ct.CARRY_RATE 单价
+				,sum(case CS.COST_NAME when '工资' then cs.COST_MONEY else '0' end ) 系统工资
+				from "CONTAINER" ct,COSTS cs ,VEHICLE vh
+				where ct.BUSINESS_TYPE ='containerCarry' and ct."ID"=cs.BUSINESS_ID and CT.VEHICLE_NO=VH."ID" and cs.DEL_STATUS = 0
+				<if test="clientId!=null and clientId!=''">
+					and CS.FLEET_NAME = #{clientId, jdbcType=VARCHAR} 
+				</if>
+				AND ct.START_TIME BETWEEN  #{startDate,jdbcType=VARCHAR} AND #{endDate,jdbcType=VARCHAR} 
+				GROUP BY VH.VEHICLE_NO,ct.DRIVER_NAME,ct.START_TIME,ct.START_ADDR,ct.END_ADDR,ct.CARRY_RATE
+				ORDER BY VH.VEHICLE_NO
+    </select>
+</mapper>

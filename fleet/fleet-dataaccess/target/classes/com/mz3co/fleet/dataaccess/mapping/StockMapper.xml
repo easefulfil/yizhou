@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.fleet.dataaccess.dao.StockMapper">
+	<resultMap id="BaseResultMap" type="com.mz3co.fleet.dataaccess.model.Stock">
+		<id column="ID" property="id" jdbcType="DECIMAL" />
+		<result column="TIME" property="time" jdbcType="VARCHAR" />
+		<result column="MODEL" property="model" jdbcType="VARCHAR" />
+		<result column="PRICE" property="price" jdbcType="DECIMAL" />
+		<result column="TOTAL" property="total" jdbcType="DECIMAL" />
+		<result column="PRODUCT_CODE" property="productCode" jdbcType="VARCHAR" />
+		<result column="PURCHASE_NUM" property="purchaseNum" jdbcType="VARCHAR" />
+		<result column="NOW_NUM" property="nowNum" jdbcType="VARCHAR" />
+		<result column="ACC_NAME" property="accName" jdbcType="VARCHAR" />
+		<result column="ACC_ID" property="accId" jdbcType="DECIMAL" />
+		<result column="VEN_REP_ID" property="venRepId" jdbcType="DECIMAL" />
+		<result column="OPERATOR" property="operator" jdbcType="VARCHAR" />
+		<result column="REMARK" property="remark" jdbcType="VARCHAR" />
+		<result column="DEL_STATUS" property="delStatus" jdbcType="DECIMAL" />
+		<result column="ACC_TYPE" property="accType" jdbcType="VARCHAR" />
+	</resultMap>
+	<sql id="Example_Where_Clause">
+		<where>
+			<foreach collection="oredCriteria" item="criteria" separator="or">
+				<if test="criteria.valid">
+					<trim prefix="(" suffix=")" prefixOverrides="and">
+						<foreach collection="criteria.criteria" item="criterion">
+							<choose>
+								<when test="criterion.noValue">
+									and ${criterion.condition}
+								</when>
+								<when test="criterion.singleValue">
+									and ${criterion.condition} #{criterion.value}
+								</when>
+								<when test="criterion.betweenValue">
+									and ${criterion.condition} #{criterion.value} and
+									#{criterion.secondValue}
+								</when>
+								<when test="criterion.listValue">
+									and ${criterion.condition}
+									<foreach collection="criterion.value" item="listItem"
+										open="(" close=")" separator=",">
+										#{listItem}
+									</foreach>
+								</when>
+							</choose>
+						</foreach>
+					</trim>
+				</if>
+			</foreach>
+		</where>
+	</sql>
+	<sql id="Update_By_Example_Where_Clause">
+		<where>
+			<foreach collection="example.oredCriteria" item="criteria"
+				separator="or">
+				<if test="criteria.valid">
+					<trim prefix="(" suffix=")" prefixOverrides="and">
+						<foreach collection="criteria.criteria" item="criterion">
+							<choose>
+								<when test="criterion.noValue">
+									and ${criterion.condition}
+								</when>
+								<when test="criterion.singleValue">
+									and ${criterion.condition} #{criterion.value}
+								</when>
+								<when test="criterion.betweenValue">
+									and ${criterion.condition} #{criterion.value} and
+									#{criterion.secondValue}
+								</when>
+								<when test="criterion.listValue">
+									and ${criterion.condition}
+									<foreach collection="criterion.value" item="listItem"
+										open="(" close=")" separator=",">
+										#{listItem}
+									</foreach>
+								</when>
+							</choose>
+						</foreach>
+					</trim>
+				</if>
+			</foreach>
+		</where>
+	</sql>
+	<sql id="Base_Column_List">
+		ID, TIME, MODEL, PRICE, TOTAL, PRODUCT_CODE, PURCHASE_NUM, NOW_NUM,
+		ACC_NAME, ACC_ID,
+		VEN_REP_ID, OPERATOR, REMARK, DEL_STATUS, ACC_TYPE
+	</sql>
+	<select id="selectByExample" resultMap="BaseResultMap"
+		parameterType="com.mz3co.fleet.dataaccess.model.StockExample">
+		<include refid="OracleDialectPrefix" />
+		select
+		<if test="distinct">
+			distinct
+		</if>
+		<include refid="Base_Column_List" />
+		from STOCK
+		<if test="_parameter != null">
+			<include refid="Example_Where_Clause" />
+		</if>
+		<if test="orderByClause != null">
+			order by ${orderByClause}
+		</if>
+		<include refid="OracleDialectSuffix" />
+	</select>
+	<select id="selectByPrimaryKey" resultMap="BaseResultMap"
+		parameterType="java.math.BigDecimal">
+		select
+		<include refid="Base_Column_List" />
+		from STOCK
+		where ID = #{id,jdbcType=DECIMAL}
+	</select>
+	<delete id="deleteByPrimaryKey" parameterType="java.math.BigDecimal">
+		delete from STOCK
+		where ID = #{id,jdbcType=DECIMAL}
+	</delete>
+	<delete id="deleteByExample" parameterType="com.mz3co.fleet.dataaccess.model.StockExample">
+		delete from STOCK
+		<if test="_parameter != null">
+			<include refid="Example_Where_Clause" />
+		</if>
+	</delete>
+	<insert id="insert" parameterType="com.mz3co.fleet.dataaccess.model.Stock">
+		insert into STOCK (ID, TIME, MODEL,
+		PRICE, TOTAL, PRODUCT_CODE,
+		PURCHASE_NUM, NOW_NUM, ACC_NAME,
+		ACC_ID, VEN_REP_ID, OPERATOR,
+		REMARK, DEL_STATUS, ACC_TYPE
+		)
+		values (#{id,jdbcType=DECIMAL}, #{time,jdbcType=VARCHAR},
+		#{model,jdbcType=VARCHAR},
+		#{price,jdbcType=DECIMAL}, #{total,jdbcType=DECIMAL}, #{productCode,jdbcType=VARCHAR},
+		#{purchaseNum,jdbcType=VARCHAR}, #{nowNum,jdbcType=VARCHAR},
+		#{accName,jdbcType=VARCHAR},
+		#{accId,jdbcType=DECIMAL}, #{venRepId,jdbcType=DECIMAL}, #{operator,jdbcType=VARCHAR},
+		#{remark,jdbcType=VARCHAR}, #{delStatus,jdbcType=DECIMAL},
+		#{accType,jdbcType=VARCHAR}
+		)
+	</insert>
+	<insert id="insertSelective" parameterType="com.mz3co.fleet.dataaccess.model.Stock">
+		insert into STOCK
+		<trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">
+				ID,
+			</if>
+			<if test="time != null">
+				TIME,
+			</if>
+			<if test="model != null">
+				MODEL,
+			</if>
+			<if test="price != null">
+				PRICE,
+			</if>
+			<if test="total != null">
+				TOTAL,
+			</if>
+			<if test="productCode != null">
+				PRODUCT_CODE,
+			</if>
+			<if test="purchaseNum != null">
+				PURCHASE_NUM,
+			</if>
+			<if test="nowNum != null">
+				NOW_NUM,
+			</if>
+			<if test="accName != null">
+				ACC_NAME,
+			</if>
+			<if test="accId != null">
+				ACC_ID,
+			</if>
+			<if test="venRepId != null">
+				VEN_REP_ID,
+			</if>
+			<if test="operator != null">
+				OPERATOR,
+			</if>
+			<if test="remark != null">
+				REMARK,
+			</if>
+			<if test="delStatus != null">
+				DEL_STATUS,
+			</if>
+			<if test="accType != null">
+				ACC_TYPE,
+			</if>
+		</trim>
+		<trim prefix="values (" suffix=")" suffixOverrides=",">
+			<if test="id != null">
+				#{id,jdbcType=DECIMAL},
+			</if>
+			<if test="time != null">
+				#{time,jdbcType=VARCHAR},
+			</if>
+			<if test="model != null">
+				#{model,jdbcType=VARCHAR},
+			</if>
+			<if test="price != null">
+				#{price,jdbcType=DECIMAL},
+			</if>
+			<if test="total != null">
+				#{total,jdbcType=DECIMAL},
+			</if>
+			<if test="productCode != null">
+				#{productCode,jdbcType=VARCHAR},
+			</if>
+			<if test="purchaseNum != null">
+				#{purchaseNum,jdbcType=VARCHAR},
+			</if>
+			<if test="nowNum != null">
+				#{nowNum,jdbcType=VARCHAR},
+			</if>
+			<if test="accName != null">
+				#{accName,jdbcType=VARCHAR},
+			</if>
+			<if test="accId != null">
+				#{accId,jdbcType=DECIMAL},
+			</if>
+			<if test="venRepId != null">
+				#{venRepId,jdbcType=DECIMAL},
+			</if>
+			<if test="operator != null">
+				#{operator,jdbcType=VARCHAR},
+			</if>
+			<if test="remark != null">
+				#{remark,jdbcType=VARCHAR},
+			</if>
+			<if test="delStatus != null">
+				#{delStatus,jdbcType=DECIMAL},
+			</if>
+			<if test="accType != null">
+				#{accType,jdbcType=VARCHAR},
+			</if>
+		</trim>
+	</insert>
+	<select id="countByExample" parameterType="com.mz3co.fleet.dataaccess.model.StockExample"
+		resultType="java.lang.Integer">
+		select count(*) from STOCK
+		<if test="_parameter != null">
+			<include refid="Example_Where_Clause" />
+		</if>
+	</select>
+	<update id="updateByExampleSelective" parameterType="map">
+		update STOCK
+		<set>
+			<if test="record.id != null">
+				ID = #{record.id,jdbcType=DECIMAL},
+			</if>
+			<if test="record.time != null">
+				TIME = #{record.time,jdbcType=VARCHAR},
+			</if>
+			<if test="record.model != null">
+				MODEL = #{record.model,jdbcType=VARCHAR},
+			</if>
+			<if test="record.price != null">
+				PRICE = #{record.price,jdbcType=DECIMAL},
+			</if>
+			<if test="record.total != null">
+				TOTAL = #{record.total,jdbcType=DECIMAL},
+			</if>
+			<if test="record.productCode != null">
+				PRODUCT_CODE = #{record.productCode,jdbcType=VARCHAR},
+			</if>
+			<if test="record.purchaseNum != null">
+				PURCHASE_NUM = #{record.purchaseNum,jdbcType=VARCHAR},
+			</if>
+			<if test="record.nowNum != null">
+				NOW_NUM = #{record.nowNum,jdbcType=VARCHAR},
+			</if>
+			<if test="record.accName != null">
+				ACC_NAME = #{record.accName,jdbcType=VARCHAR},
+			</if>
+			<if test="record.accId != null">
+				ACC_ID = #{record.accId,jdbcType=DECIMAL},
+			</if>
+			<if test="record.venRepId != null">
+				VEN_REP_ID = #{record.venRepId,jdbcType=DECIMAL},
+			</if>
+			<if test="record.operator != null">
+				OPERATOR = #{record.operator,jdbcType=VARCHAR},
+			</if>
+			<if test="record.remark != null">
+				REMARK = #{record.remark,jdbcType=VARCHAR},
+			</if>
+			<if test="record.delStatus != null">
+				DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL},
+			</if>
+			<if test="record.accType != null">
+				ACC_TYPE = #{record.accType,jdbcType=VARCHAR},
+			</if>
+		</set>
+		<if test="_parameter != null">
+			<include refid="Update_By_Example_Where_Clause" />
+		</if>
+	</update>
+	<update id="updateByExample" parameterType="map">
+		update STOCK
+		set ID = #{record.id,jdbcType=DECIMAL},
+		TIME = #{record.time,jdbcType=VARCHAR},
+		MODEL = #{record.model,jdbcType=VARCHAR},
+		PRICE = #{record.price,jdbcType=DECIMAL},
+		TOTAL = #{record.total,jdbcType=DECIMAL},
+		PRODUCT_CODE = #{record.productCode,jdbcType=VARCHAR},
+		PURCHASE_NUM = #{record.purchaseNum,jdbcType=VARCHAR},
+		NOW_NUM = #{record.nowNum,jdbcType=VARCHAR},
+		ACC_NAME = #{record.accName,jdbcType=VARCHAR},
+		ACC_ID = #{record.accId,jdbcType=DECIMAL},
+		VEN_REP_ID = #{record.venRepId,jdbcType=DECIMAL},
+		OPERATOR = #{record.operator,jdbcType=VARCHAR},
+		REMARK = #{record.remark,jdbcType=VARCHAR},
+		DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL},
+		ACC_TYPE = #{record.accType,jdbcType=VARCHAR}
+		<if test="_parameter != null">
+			<include refid="Update_By_Example_Where_Clause" />
+		</if>
+	</update>
+	<update id="updateByPrimaryKeySelective" parameterType="com.mz3co.fleet.dataaccess.model.Stock">
+		update STOCK
+		<set>
+			<if test="time != null">
+				TIME = #{time,jdbcType=VARCHAR},
+			</if>
+			<if test="model != null">
+				MODEL = #{model,jdbcType=VARCHAR},
+			</if>
+			<if test="price != null">
+				PRICE = #{price,jdbcType=DECIMAL},
+			</if>
+			<if test="total != null">
+				TOTAL = #{total,jdbcType=DECIMAL},
+			</if>
+			<if test="productCode != null">
+				PRODUCT_CODE = #{productCode,jdbcType=VARCHAR},
+			</if>
+			<if test="purchaseNum != null">
+				PURCHASE_NUM = #{purchaseNum,jdbcType=VARCHAR},
+			</if>
+			<if test="nowNum != null">
+				NOW_NUM = #{nowNum,jdbcType=VARCHAR},
+			</if>
+			<if test="accName != null">
+				ACC_NAME = #{accName,jdbcType=VARCHAR},
+			</if>
+			<if test="accId != null">
+				ACC_ID = #{accId,jdbcType=DECIMAL},
+			</if>
+			<if test="venRepId != null">
+				VEN_REP_ID = #{venRepId,jdbcType=DECIMAL},
+			</if>
+			<if test="operator != null">
+				OPERATOR = #{operator,jdbcType=VARCHAR},
+			</if>
+			<if test="remark != null">
+				REMARK = #{remark,jdbcType=VARCHAR},
+			</if>
+			<if test="delStatus != null">
+				DEL_STATUS = #{delStatus,jdbcType=DECIMAL},
+			</if>
+			<if test="accType != null">
+				ACC_TYPE = #{accType,jdbcType=VARCHAR},
+			</if>
+		</set>
+		where ID = #{id,jdbcType=DECIMAL}
+	</update>
+	<update id="updateByPrimaryKey" parameterType="com.mz3co.fleet.dataaccess.model.Stock">
+		update STOCK
+		set TIME = #{time,jdbcType=VARCHAR},
+		MODEL = #{model,jdbcType=VARCHAR},
+		PRICE = #{price,jdbcType=DECIMAL},
+		TOTAL = #{total,jdbcType=DECIMAL},
+		PRODUCT_CODE = #{productCode,jdbcType=VARCHAR},
+		PURCHASE_NUM = #{purchaseNum,jdbcType=VARCHAR},
+		NOW_NUM = #{nowNum,jdbcType=VARCHAR},
+		ACC_NAME = #{accName,jdbcType=VARCHAR},
+		ACC_ID = #{accId,jdbcType=DECIMAL},
+		VEN_REP_ID = #{venRepId,jdbcType=DECIMAL},
+		OPERATOR = #{operator,jdbcType=VARCHAR},
+		REMARK = #{remark,jdbcType=VARCHAR},
+		DEL_STATUS = #{delStatus,jdbcType=DECIMAL},
+		ACC_TYPE = #{accType,jdbcType=VARCHAR}
+		where ID = #{id,jdbcType=DECIMAL}
+	</update>
+	<sql id="OracleDialectPrefix">
+		<if test="page != null">
+			select * from ( select row_.*, rownum rownum_ from (
+		</if>
+	</sql>
+	<sql id="OracleDialectSuffix">
+		<if test="page != null">
+      <![CDATA[ ) row_  where rownum <= #{page.end} ) where rownum_ > #{page.begin}  ]]>
+		</if>
+	</sql>
+</mapper>

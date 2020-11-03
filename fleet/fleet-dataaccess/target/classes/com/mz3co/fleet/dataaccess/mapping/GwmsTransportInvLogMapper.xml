@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.fleet.dataaccess.dao.GwmsTransportInvLogMapper" >
+  <resultMap id="BaseResultMap" type="com.mz3co.fleet.dataaccess.model.GwmsTransportInvLog" >
+    <result column="INV_LOG_ID" property="invLogId" jdbcType="DECIMAL" />
+    <result column="TMS_INV_SID" property="tmsInvSid" jdbcType="VARCHAR" />
+    <result column="DLV_CORP_SID" property="dlvCorpSid" jdbcType="VARCHAR" />
+    <result column="DIV_CORP_NAME" property="divCorpName" jdbcType="VARCHAR" />
+    <result column="CONFIRM_TYPE" property="confirmType" jdbcType="VARCHAR" />
+    <result column="CONFIRM_DATE" property="confirmDate" jdbcType="VARCHAR" />
+    <result column="REMARK1" property="remark1" jdbcType="VARCHAR" />
+    <result column="REMARK2" property="remark2" jdbcType="VARCHAR" />
+    <result column="REMARK3" property="remark3" jdbcType="VARCHAR" />
+  </resultMap>
+  <sql id="Example_Where_Clause" >
+    <where >
+      <foreach collection="oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause" >
+    <where >
+      <foreach collection="example.oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List" >
+    INV_LOG_ID, TMS_INV_SID, DLV_CORP_SID, DIV_CORP_NAME, CONFIRM_TYPE, CONFIRM_DATE, 
+    REMARK1, REMARK2, REMARK3
+  </sql>
+  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportInvLogExample" >
+    <include refid="OracleDialectPrefix" />
+    select
+    <if test="distinct" >
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from GWMS_TRANSPORT_INV_LOG
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null" >
+      order by ${orderByClause}
+    </if>
+    <include refid="OracleDialectSuffix" />
+  </select>
+  <delete id="deleteByExample" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportInvLogExample" >
+    delete from GWMS_TRANSPORT_INV_LOG
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportInvLog" >
+    insert into GWMS_TRANSPORT_INV_LOG (INV_LOG_ID, TMS_INV_SID, DLV_CORP_SID, 
+      DIV_CORP_NAME, CONFIRM_TYPE, CONFIRM_DATE, 
+      REMARK1, REMARK2, REMARK3
+      )
+    values (#{invLogId,jdbcType=DECIMAL}, #{tmsInvSid,jdbcType=VARCHAR}, #{dlvCorpSid,jdbcType=VARCHAR}, 
+      #{divCorpName,jdbcType=VARCHAR}, #{confirmType,jdbcType=VARCHAR}, #{confirmDate,jdbcType=VARCHAR}, 
+      #{remark1,jdbcType=VARCHAR}, #{remark2,jdbcType=VARCHAR}, #{remark3,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportInvLog" >
+    insert into GWMS_TRANSPORT_INV_LOG
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="invLogId != null" >
+        INV_LOG_ID,
+      </if>
+      <if test="tmsInvSid != null" >
+        TMS_INV_SID,
+      </if>
+      <if test="dlvCorpSid != null" >
+        DLV_CORP_SID,
+      </if>
+      <if test="divCorpName != null" >
+        DIV_CORP_NAME,
+      </if>
+      <if test="confirmType != null" >
+        CONFIRM_TYPE,
+      </if>
+      <if test="confirmDate != null" >
+        CONFIRM_DATE,
+      </if>
+      <if test="remark1 != null" >
+        REMARK1,
+      </if>
+      <if test="remark2 != null" >
+        REMARK2,
+      </if>
+      <if test="remark3 != null" >
+        REMARK3,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="invLogId != null" >
+        #{invLogId,jdbcType=DECIMAL},
+      </if>
+      <if test="tmsInvSid != null" >
+        #{tmsInvSid,jdbcType=VARCHAR},
+      </if>
+      <if test="dlvCorpSid != null" >
+        #{dlvCorpSid,jdbcType=VARCHAR},
+      </if>
+      <if test="divCorpName != null" >
+        #{divCorpName,jdbcType=VARCHAR},
+      </if>
+      <if test="confirmType != null" >
+        #{confirmType,jdbcType=VARCHAR},
+      </if>
+      <if test="confirmDate != null" >
+        #{confirmDate,jdbcType=VARCHAR},
+      </if>
+      <if test="remark1 != null" >
+        #{remark1,jdbcType=VARCHAR},
+      </if>
+      <if test="remark2 != null" >
+        #{remark2,jdbcType=VARCHAR},
+      </if>
+      <if test="remark3 != null" >
+        #{remark3,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.mz3co.fleet.dataaccess.model.GwmsTransportInvLogExample" resultType="java.lang.Integer" >
+    select count(*) from GWMS_TRANSPORT_INV_LOG
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map" >
+    update GWMS_TRANSPORT_INV_LOG
+    <set >
+      <if test="record.invLogId != null" >
+        INV_LOG_ID = #{record.invLogId,jdbcType=DECIMAL},
+      </if>
+      <if test="record.tmsInvSid != null" >
+        TMS_INV_SID = #{record.tmsInvSid,jdbcType=VARCHAR},
+      </if>
+      <if test="record.dlvCorpSid != null" >
+        DLV_CORP_SID = #{record.dlvCorpSid,jdbcType=VARCHAR},
+      </if>
+      <if test="record.divCorpName != null" >
+        DIV_CORP_NAME = #{record.divCorpName,jdbcType=VARCHAR},
+      </if>
+      <if test="record.confirmType != null" >
+        CONFIRM_TYPE = #{record.confirmType,jdbcType=VARCHAR},
+      </if>
+      <if test="record.confirmDate != null" >
+        CONFIRM_DATE = #{record.confirmDate,jdbcType=VARCHAR},
+      </if>
+      <if test="record.remark1 != null" >
+        REMARK1 = #{record.remark1,jdbcType=VARCHAR},
+      </if>
+      <if test="record.remark2 != null" >
+        REMARK2 = #{record.remark2,jdbcType=VARCHAR},
+      </if>
+      <if test="record.remark3 != null" >
+        REMARK3 = #{record.remark3,jdbcType=VARCHAR},
+      </if>
+    </set>
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map" >
+    update GWMS_TRANSPORT_INV_LOG
+    set INV_LOG_ID = #{record.invLogId,jdbcType=DECIMAL},
+      TMS_INV_SID = #{record.tmsInvSid,jdbcType=VARCHAR},
+      DLV_CORP_SID = #{record.dlvCorpSid,jdbcType=VARCHAR},
+      DIV_CORP_NAME = #{record.divCorpName,jdbcType=VARCHAR},
+      CONFIRM_TYPE = #{record.confirmType,jdbcType=VARCHAR},
+      CONFIRM_DATE = #{record.confirmDate,jdbcType=VARCHAR},
+      REMARK1 = #{record.remark1,jdbcType=VARCHAR},
+      REMARK2 = #{record.remark2,jdbcType=VARCHAR},
+      REMARK3 = #{record.remark3,jdbcType=VARCHAR}
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <sql id="OracleDialectPrefix" >
+    <if test="page != null" >
+      select * from ( select row_.*, rownum rownum_ from ( 
+    </if>
+  </sql>
+  <sql id="OracleDialectSuffix" >
+    <if test="page != null" >
+      <![CDATA[ ) row_  where rownum <= #{page.end} ) where rownum_ > #{page.begin}  ]]>
+    </if>
+  </sql>
+</mapper>

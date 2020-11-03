@@ -1,0 +1,228 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+<meta charset="UTF-8">
+<script type="text/javascript" src="../../bootstrap.js"></script>
+</head>
+<body>
+<script>
+$.extend($.fn.datagrid.defaults.editors, {
+            my97: {
+                init: function(container, options){
+                    var input = $('<input class="Wdate" type="text" onclick="WdatePicker({dateFmt:\'MM\'});" />').appendTo(container);
+                    return input;
+                },
+                getValue: function(target){
+                    return $(target).val();
+                },
+                setValue: function(target, value){
+                    $(target).val(value);
+                },
+                resize: function(target, width){
+                    var input = $(target);
+                    if ($.boxModel == true) {
+                        input.width(width - (input.outerWidth() - input.width()));
+                    }
+                    else {
+                        input.width(width);
+                    }
+                }
+            }
+        });
+</script>
+	<script type="text/javascript" charset="utf-8">
+		var vehicleCheck_dg;
+		var editRow = undefined;
+		$(function() {
+			vehicleCheck_dg = $('#vehicleCheck_dg').datagrid({
+			queryParams:{
+                  	queryOption:'serviceExamineDate',
+            },
+			url : "/fleet-admin/vehicle/listremain.do",
+			title : '',
+			iconCls : '',
+			pagination : true,
+			pageSize : 20,
+			pageList : [ 10, 20, 30, 40, 50 ],
+			fit : true,
+			fitColumns : true,
+			nowarp : false,
+			border : false,
+			idField : 'id',
+			sortName : 'id',
+			sortOrder : 'desc',
+			remoteSort: false,
+			toolbar : '#yearPlan_tb',
+			onLoadSuccess : operateYearPlanReady(),//该函数用于注册发送短信、微信的事件，否则无法二次解析
+			columns : [ [ {title : '编号',field : 'id',width : 200,sortable:true,checkbox:true,	},
+				          {title : '车牌号',field : 'vehicleNo',width : 100,sortable : true,},
+				          {title : '司机姓名',field : 'driver',width : 100,sortable : true,},
+				          {title : '司机电话',field : 'driverTel',width : 100,sortable : true,}, 
+				          {title : '年检时间1',field : 'serviceExamineDate1',width : 120,sortable : true,
+				          editor:{
+				              type:'my97',
+				          }
+				          },
+				          {title : '年检时间2',field : 'serviceExamineDate2',width : 120,sortable : true,
+				          editor:{
+				              type:'my97',
+				          }
+				          },
+				          {title : '机油更换时间',field : 'oilRemind',width : 100,sortable : true,hidden:true,
+				          editor:{
+				              type:'datebox',
+				          }},
+				          {title : '轮毂保养时间',field : 'hubRemind',width : 100,sortable : true,hidden:true,
+				          editor:{
+				              type:'datebox',
+				          }} ] ],
+		   onDblClickRow : function(rowIndex, rowData) {//双击编辑行
+					if (editRow != undefined) {
+						vehicleCheck_dg.datagrid('endEdit', editRow);
+					}
+					if (editRow == undefined) {
+						editRow = rowIndex;
+						vehicleCheck_dg.datagrid('unselectAll');
+						vehicleCheck_dg.datagrid('selectRow',editRow);	
+						vehicleCheck_dg.datagrid('beginEdit', rowIndex);
+					}
+				},
+		   onAfterEdit : function() {
+		            saveRemind();
+		            vehicleCheck_dg.datagrid("acceptChanges");
+					vehicleCheck_dg.datagrid("unselectRow", editRow);
+					editRow = undefined;
+				},
+		   });
+     });
+     function switchMsg(){
+         if(editRow != undefined){
+            $.messager.alert('提示','当前有未保存的数据，请保存或取消编辑！','error');
+            return false;
+         }
+     }
+	 function yearPlan(){//切换车辆年检时间
+	  if(switchMsg()==false){
+	      return;
+	  }else{
+	  vehicleCheck_dg.datagrid('unselectAll');
+	  vehicleCheck_dg.datagrid('options').queryParams={queryOption:'serviceExamineDate',};
+	  vehicleCheck_dg.datagrid('showColumn','serviceExamineDate1');
+	  vehicleCheck_dg.datagrid('showColumn','serviceExamineDate2');
+	  vehicleCheck_dg.datagrid('hideColumn','oilRemind');
+	  vehicleCheck_dg.datagrid('hideColumn','hubRemind');
+	  vehicleCheck_dg.datagrid('reload');
+	  }	  
+	 }
+	 function oilChange(){//切换车辆年检时间为机油更换时间
+	  if(switchMsg()==false){
+	      return;
+	  }else{
+	  vehicleCheck_dg.datagrid('unselectAll');
+	  vehicleCheck_dg.datagrid('options').queryParams={queryOption:'oilRemind',};
+	  vehicleCheck_dg.datagrid('showColumn','oilRemind');
+	  vehicleCheck_dg.datagrid('hideColumn','serviceExamineDate1');
+	  vehicleCheck_dg.datagrid('hideColumn','serviceExamineDate2');
+	  vehicleCheck_dg.datagrid('hideColumn','hubRemind');
+	  vehicleCheck_dg.datagrid('reload');
+	  }
+	 }
+	  function hubCare(){//切换车辆年检时间为轮毂保养时间
+	  if(switchMsg()==false){
+	      return;
+	  }else{
+	  vehicleCheck_dg.datagrid('unselectAll');
+	  vehicleCheck_dg.datagrid('options').queryParams={queryOption:'hubRemind'};
+	  vehicleCheck_dg.datagrid('showColumn','hubRemind');
+	  vehicleCheck_dg.datagrid('hideColumn','oilRemind');
+	  vehicleCheck_dg.datagrid('hideColumn','serviceExamineDate1');
+	  vehicleCheck_dg.datagrid('hideColumn','serviceExamineDate2');
+	  vehicleCheck_dg.datagrid('reload');
+	  }
+	 }
+	</script>
+	<div id="yearPlan_tb">
+		<div>
+			<a href="#" class="easyui-linkbutton" onclick="yearPlan()"
+				data-options="plain:true,iconCls:'icon-hamburg-config'">年检提醒</a> <a
+				href="#" class="easyui-linkbutton" onclick="oilChange()"
+				data-options="plain:true,iconCls:'icon-cologne-busy'">机油更换提醒</a> <a
+				href="#" class="easyui-linkbutton" onclick="hubCare()"
+				data-options="plain:true,iconCls:'icon-berlin-32-collaboration'">轮毂保养提醒</a>
+			<a id="export" href="#" class="easyui-linkbutton"
+				data-options="plain:true,iconCls:'icon-excel'">导出Excel</a> <a
+				href="#" class="easyui-menubutton"
+				data-options="menu:'#mm1' ,iconCls:'icon-weixin'">发送提醒</a> <a
+				href="#" class="easyui-linkbutton" onclick="editRemind()"
+				data-options="plain:true,iconCls:'icon-edit'">修改时间</a> <a href="#"
+				class="easyui-linkbutton" onclick="saveRemind()"
+				data-options="plain:true,iconCls:'icon-save'">保存</a> <a href="#"
+				class="easyui-linkbutton" onclick="rejectEdit()"
+				data-options="plain:true,iconCls:'icon-redo'">取消</a>
+		</div>
+		<div id="mm1" style="width:100px;">
+			<div id="sendYearPlanWeixin" data-options="iconCls:'icon-weixin'">发送微信</div>
+			<div id="sendYearPlanSms" data-options="iconCls:'icon-sms'">发送短息</div>
+		</div>
+	</div>
+	<div class="easyui-layout" data-options="fit:true,border:false">
+		<div region="center" border="false">
+			<div id="vehicleCheckPanel" class="easyui-panel" fit="true"
+				border="false">
+				<!-- 将datagrid放在panel里确保重复加载的时候销毁 -->
+				<table id="vehicleCheck_dg"></table>
+			</div>
+		</div>
+	</div>
+	<!-- 微信发送窗口 -->
+	<div id="weixinDialog"
+		style="width:500;display: none;overflow: hidden;">
+		<form id="weixinForm" name="weixinForm" method="post">
+			<table>
+				<input name="employeeName" type="hidden" />
+				<tr>
+					<th>微信内容:</th>
+					<td><textarea name="content" id="wxContent"
+							class="easyui-validatebox" required="true"
+							style="width:700px;height:190px;" onkeydown="checkEnter(event)"></textarea>
+						<br />
+					<div>
+							<span class="badge">提示</span>：当前共选择<input id="smstips"
+								name="smstips" readonly="true" class="inputForm"
+								style="width:20px" />条记录
+						</div>
+					</td>
+				</tr>
+			</table>
+		</form>
+	</div>
+	<!-- 短信发送窗口 -->
+	<div id="smsDialog" style="width:500;display: none;overflow: hidden;">
+		<form id="smsForm" name="smsForm" method="post">
+			<table>
+				<input name="employeeName" type="hidden" />
+				<!-- <tr class="tr">
+					<th>用户名:</th>
+					<td><input name="username" type="text" value="zy87302728" /> </td>
+				</tr>
+				<tr class="tr">
+					<th>密码:</th>
+					<td><input name="Password" type="text" value="1C1D28F7C44F322A142D1126A003A588" /> </td>
+				</tr> -->
+				<tr>
+					<th>短信内容:</th>
+					<td><textarea name="Content" class="easyui-validatebox"
+							required="true" style="width:700px;height:190px;"
+							onkeydown="checkEnter(event)"></textarea> <br />
+					<div>
+							<span class="badge">提示</span>：当前共选择<input id="smstips"
+								name="smstips" readonly="true" class="inputForm"
+								style="width:20px" />条记录
+						</div>
+					</td>
+				</tr>
+			</table>
+		</form>
+	</div>
+</body>
+</html>

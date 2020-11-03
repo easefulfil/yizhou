@@ -1,0 +1,105 @@
+[{
+	"pindex":0,
+	"text":"集卡总单",
+	"group":"调度总单"
+},{
+    "pindex":0,
+    "text":"冷藏车总单",
+    "group":"调度总单"
+},{
+    "pindex":0,
+    "text":"危化品总单",
+    "group":"调度总单"
+},{
+    "pindex":0,
+    "text":"散货总单",
+    "group":"调度总单"
+},{
+    "pindex":0,
+    "text":"厢车总单",
+    "group":"调度总单"
+},{
+    "pindex":1,
+    "text":"集卡运单",
+    "group":"运单管理"
+},{
+    "pindex":1,
+    "text":"冷藏车运单",
+    "group":"运单管理"
+},{
+	"pindex":1,
+	"text":"危化品运单",
+	"group":"运单管理"
+},{
+    "pindex":1,
+    "text":"散货运单",
+    "group":"运单管理"
+},{
+    "pindex":1,
+    "text":"厢车运单",
+    "group":"运单管理"
+},{
+    "pindex":1,
+    "text":"datebox",
+    "group":"Form"
+},{
+    "pindex":1,
+    "text":"datetimebox",
+    "group":"Form"
+},{
+    "pindex":1,
+    "text":"numberbox",
+    "group":"Form"
+},{
+    "pindex":1,
+    "text":"numberspinner",
+    "group":"Form"
+},{
+    "pindex":1,
+    "text":"timespinner",
+    "group":"Form"
+},{
+	"pindex":1,
+	"text":"combobox",
+	"group":"Form"
+},{
+    "pindex":2,
+    "text":"tree",
+    "group":"DataGrid"
+},{
+    "pindex":2,
+    "text":"datagrid",
+    "group":"DataGrid"
+},{
+    "pindex":2,
+    "text":"treegrid",
+    "group":"DataGrid"
+},{
+    "pindex":3,
+    "text":"panel",
+    "group":"Panel"
+},{
+    "pindex":3,
+    "text":"tabs",
+    "group":"Panel"
+},{
+    "pindex":3,
+    "text":"accordion",
+    "group":"Panel"
+},{
+    "pindex":3,
+    "text":"layout",
+    "group":"Panel"
+},{
+	"pindex":4,
+	"text":"window",
+	"group":"Window"
+},{
+    "pindex":4,
+    "text":"dialog",
+    "group":"Window"
+},{
+    "pindex":4,
+    "text":"messager",
+    "group":"Window"
+}]

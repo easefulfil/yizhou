@@ -1,0 +1,63 @@
+
+package com.ishsendtransportinv.crea.gwms.ic.wsrelease.release;
+
+import com.ishsendtransportinv.crea.gwms.commom.entity.xsd.RespCommonEntity;
+
+import javax.xml.bind.JAXBElement;
+import javax.xml.bind.annotation.*;
+
+
+/**
+ * <p>anonymous complex type的 Java 类。
+ * 
+ * <p>以下模式片段指定包含在此类中的预期内容。
+ * 
+ * <pre>
+ * &lt;complexType&gt;
+ *   &lt;complexContent&gt;
+ *     &lt;restriction base="{http://www.w3.org/2001/XMLSchema}anyType"&gt;
+ *       &lt;sequence&gt;
+ *         &lt;element name="return" type="{http://entity.commom.gwms.crea.com/xsd}RespCommonEntity" minOccurs="0"/&gt;
+ *       &lt;/sequence&gt;
+ *     &lt;/restriction&gt;
+ *   &lt;/complexContent&gt;
+ * &lt;/complexType&gt;
+ * </pre>
+ * 
+ * 
+ */
+@XmlAccessorType(XmlAccessType.FIELD)
+@XmlType(name = "", propOrder = {
+    "_return"
+})
+@XmlRootElement(name = "sendDataResponse")
+public class SendDataResponse {
+
+    @XmlElementRef(name = "return", namespace = "http://release.wsRelease.ic.gwms.crea.com", type = JAXBElement.class, required = false)
+    protected JAXBElement<RespCommonEntity> _return;
+
+    /**
+     * 获取return属性的值。
+     * 
+     * @return
+     *     possible object is
+     *     {@link JAXBElement }{@code <}{@link RespCommonEntity }{@code >}
+     *     
+     */
+    public JAXBElement<RespCommonEntity> getReturn() {
+        return _return;
+    }
+
+    /**
+     * 设置return属性的值。
+     * 
+     * @param value
+     *     allowed object is
+     *     {@link JAXBElement }{@code <}{@link RespCommonEntity }{@code >}
+     *     
+     */
+    public void setReturn(JAXBElement<RespCommonEntity> value) {
+        this._return = value;
+    }
+
+}

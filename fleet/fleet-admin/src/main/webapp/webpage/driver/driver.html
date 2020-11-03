@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>司机管理</title>
+<script type="text/javascript" src="../../bootstrap.js"></script>
+</head>
+<body>
+	<div class="easyui-layout" data-options="fit:true,border:false">
+		<div data-options="region:'north',border:false,title:'查询',iconCls:'icon-search'"
+			style="height:85px;overflow:hidden;">
+			<form id="driverSearchForm">
+				<table class="tableForm datagrid-toolbar" style="width:100%;height:100%;">
+					<tr>
+						<th style="width:100px;">司机姓名</th>
+						<td style="width:180px;"><input id="ecname" class="easyui-validatebox"
+							data-options="prompt: '请输入司机姓名的某一中文字符'" name="cname"
+							style="width:150px;" />
+						</td>
+						<th style="width:100px;">在职状态</th>
+						<td style="width:180px;"><input class="easyui-combobox"
+							data-options="prompt: '请输入司机姓名的某一中文字符',valueField:'id',textField:'value',data:[{
+							id: 1,
+							value: '在职',
+						},{
+							id: 0,
+							value: '离职'
+						},{
+							id: -1,
+							value:'全部',
+							selected:true
+						}]" name="onJob"
+							style="width:150px;" />
+						</td>
+					</tr>
+					<tr>
+						<th style="width:100px;">所属地区</th>
+						<td style="width:180px;" ><select name="areaName" class="easyui-combobox" style="width:150px"
+							data-options="multiple:false,valueField:'text',textField:'text',url:'/fleet-admin/codeLibrary/getCodeLibraryCombox.do?pId=107'">
+						</select> </td>
+						<th colspan="2" style="width:100px;"><a href="javascript:void(0);" class="easyui-linkbutton" data-options="iconCls:'icon-search'" onclick="searchEmp();">查询</a> <a
+							href="javascript:void(0);" class="easyui-linkbutton" data-options="iconCls:'icon-undo'" onclick="clearEmp();">清空</a></th>
+					</tr>
+				</table>
+			</form>
+		</div>
+		<div data-options="region:'center',border:false" title="">
+			<table id="driver_dg"></table>
+		</div>
+	</div>
+	<!-- 检测提醒窗口，通过js动态加载内容到窗体中 -->
+	<div id="remindWindow"></div>
+	<!-- 短信发送窗口 -->
+	<div id="commonMsgDialog"
+		style="width:500;display: none;overflow: hidden;">
+		<form id="commonMsgForm" name="commonMsgForm" method="post">
+			<table>
+				<tr class="tr">
+					<th>用户名:</th>
+					<td><input name="username" type="text" value="zy87302728" />
+					</td>
+				</tr>
+				<tr class="tr">
+					<th>密码:</th>
+					<td><input name="Password" type="text"
+						value="1C1D28F7C44F322A142D1126A003A588" /></td>
+				</tr>
+				<tr>
+					<th>填写内容:</th>
+					<td><input id="writeMsg" name="writeMsg" type="text"
+						placeholder="请在此处填写需要发送的内容。。。" style="width:700px" /></td>
+				</tr>
+				<tr>
+					<th>信息预览:</th>
+					<td><textarea id="Content" name="Content"
+							class="easyui-validatebox" required="true"
+							style="width:700px;height:190px;" onkeydown="checkEnter(event)"
+							onblur="this.value=ignoreSpaces(this.value);"></textarea> <br />
+					<div>
+							<span class="badge">提示</span>：当前共选择<input id="smstips"
+								name="smstips" readonly="true" class="inputForm"
+								style="width:20px" />条记录
+						</div>
+					</td>
+				</tr>
+			</table>
+		</form>
+	</div>
+	
+	<div id="uploadFile" class="easyui-window" title="导入"
+		data-options="iconCls:'icon-table',draggable:true,minimizable:true,collapsible:false, closable:true,closed:true,shadow:true,modal:true"
+		style="width:300px;height:150px;">
+		<form id="form1" method="post"
+			action="/fleet-admin/commonImport/importExcel.do?type=CONTACT"
+			enctype="multipart/form-data"
+			style="margin-left: 5px;margin-right: 5px;margin-top: 10px">
+			<fieldset>
+				<input type="file" name="clientFile" style="width:160px" />
+			</fieldset>
+			<div style="padding:5px 10px;text-align:center">
+				<input type="submit" value="导入" /> <input type="button"
+					onclick="rejectChooseExcel();" value="取消" />
+			</div>
+		</form>
+	</div>
+<script type="text/javascript" src="../../js/jquery.cookie.js"></script>
+<script type="text/javascript" src="../../js/webpage/driver-datagrid.js"></script>	
+<script type="text/javascript" src="../../Exteasyui/jquery.datagrid.extend.js"></script>
+<script type="text/javascript" src="../../js/webpage/driver-exam.js"></script>
+</body>
+</html>

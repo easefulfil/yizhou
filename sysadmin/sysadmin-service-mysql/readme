@@ -1,0 +1,19 @@
+1、切换不同数据库的dao层时，需修改实现类中对Mapper分页函数的调用，具体包括：
+ SysLogServiceImpl.java/SysRoleServiceImpl.java/SysUserserviceImpl.java/SysOrganizationStructureServiceImpl.java
+ 
+ 2、数据访问控制  creator_id、 accessgroup，counterman等字段说明
+ 业务记录的创建可能由员工(SysEmployee)或客户(SysCustomer)创建，分别对这二种创建做如下说明：
+ （1）员工(SysEmployee)创建，creator_id与counterman为SysEmployee表的Id（employee_id），其中counterman可以根据业务需要做修改
+    accessgroup，为SysEmployee表的部门Id
+（2）客户(SysCustomer)创建，creator_id，为SysCustomer表的Id，counterman和accessgroup均为-1
+
+3、数据授权说明
+ （1） 员工登陆，可访问的数据包括2部分
+ 	a、员工可访问其创建的记录和所负责的记录，即 creator_id=employee_ id 或 counterman=employee_id
+ 	b、数据的access_group 包含在员工对应角色的access_group范围内的数据
+   
+ （2）客户，可访问一种数据，即只可访问由其创建的记录，区分二种情况
+   1、嘉宾，可访问自己的记录以及由其创建的记录
+   2、客商，只可以访问自己的记录
+   
+   

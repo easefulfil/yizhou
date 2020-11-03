@@ -1,0 +1,8 @@
+1、根据contact表中的type（中文）类型，获取司机，客户，车队等信息时，ajax中文请求乱码问题解决办法，修改tomcat service.xml配置
+    <Connector port="8080" protocol="HTTP/1.1" 
+               connectionTimeout="20000" 
+               redirectPort="8443" URIEncoding="UTF-8" />
+2、tomcat启动时报 ，java.util.concurrent.ExecutionException: org.apache.catalina.LifecycleException: Failed to start component [StandardEngine[Catalina].StandardHost[localhost]]
+   web-inf/lib 目录下存在多个版本的servlet-api.jar文件包
+   
+ 

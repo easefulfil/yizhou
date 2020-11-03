@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.sysadmin.dao.SysUsersMapper" >
+  <resultMap id="BaseResultMap" type="com.mz3co.sysadmin.model.SysUsers" >
+    <id column="id" property="id" jdbcType="DECIMAL" />
+    <result column="username" property="username" jdbcType="VARCHAR" />
+    <result column="createtime" property="createtime" jdbcType="DATE" />
+    <result column="status" property="status" jdbcType="VARCHAR" />
+    <result column="last_login_time" property="lastLoginTime" jdbcType="DATE" />
+    <result column="last_login_ip" property="lastLoginIp" jdbcType="VARCHAR" />
+    <result column="type" property="type" jdbcType="VARCHAR" />
+    <result column="user_detail_id" property="userDetailId" jdbcType="DECIMAL" />
+  </resultMap>
+  <sql id="Example_Where_Clause" >
+    <where >
+      <foreach collection="oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause" >
+    <where >
+      <foreach collection="example.oredCriteria" item="criteria" separator="or" >
+        <if test="criteria.valid" >
+          <trim prefix="(" suffix=")" prefixOverrides="and" >
+            <foreach collection="criteria.criteria" item="criterion" >
+              <choose >
+                <when test="criterion.noValue" >
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue" >
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue" >
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue" >
+                  and ${criterion.condition}
+                  <foreach collection="criterion.value" item="listItem" open="(" close=")" separator="," >
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List" >
+    "id", "username", "createtime", "status", "last_login_time", "last_login_ip", "type", 
+    "user_detail_id"
+  </sql>
+  <select id="selectByExample" resultMap="BaseResultMap" parameterType="com.mz3co.sysadmin.model.SysUsersExample" >
+    <include refid="OracleDialectPrefix" />
+    select
+    <if test="distinct" >
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from SYS_USERS
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null" >
+      order by ${orderByClause}
+    </if>
+    <include refid="OracleDialectSuffix" />
+  </select>
+  <select id="selectByPrimaryKey" resultMap="BaseResultMap" parameterType="java.math.BigDecimal" >
+    select 
+    <include refid="Base_Column_List" />
+    from SYS_USERS
+    where "id" = #{id,jdbcType=DECIMAL}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.math.BigDecimal" >
+    delete from SYS_USERS
+    where "id" = #{id,jdbcType=DECIMAL}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.mz3co.sysadmin.model.SysUsersExample" >
+    delete from SYS_USERS
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.mz3co.sysadmin.model.SysUsers" >
+    insert into SYS_USERS ("id", "username", "createtime", 
+      "status", "last_login_time", "last_login_ip", 
+      "type", "user_detail_id")
+    values (#{id,jdbcType=DECIMAL}, #{username,jdbcType=VARCHAR}, #{createtime,jdbcType=DATE}, 
+      #{status,jdbcType=VARCHAR}, #{lastLoginTime,jdbcType=DATE}, #{lastLoginIp,jdbcType=VARCHAR}, 
+      #{type,jdbcType=VARCHAR}, #{userDetailId,jdbcType=DECIMAL})
+  </insert>
+  <insert id="insertSelective" parameterType="com.mz3co.sysadmin.model.SysUsers" >
+    insert into SYS_USERS
+    <trim prefix="(" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        "id",
+      </if>
+      <if test="username != null" >
+        "username",
+      </if>
+      <if test="createtime != null" >
+        "createtime",
+      </if>
+      <if test="status != null" >
+        "status",
+      </if>
+      <if test="lastLoginTime != null" >
+        "last_login_time",
+      </if>
+      <if test="lastLoginIp != null" >
+        "last_login_ip",
+      </if>
+      <if test="type != null" >
+        "type",
+      </if>
+      <if test="userDetailId != null" >
+        "user_detail_id",
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides="," >
+      <if test="id != null" >
+        #{id,jdbcType=DECIMAL},
+      </if>
+      <if test="username != null" >
+        #{username,jdbcType=VARCHAR},
+      </if>
+      <if test="createtime != null" >
+        #{createtime,jdbcType=DATE},
+      </if>
+      <if test="status != null" >
+        #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="lastLoginTime != null" >
+        #{lastLoginTime,jdbcType=DATE},
+      </if>
+      <if test="lastLoginIp != null" >
+        #{lastLoginIp,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null" >
+        #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="userDetailId != null" >
+        #{userDetailId,jdbcType=DECIMAL},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.mz3co.sysadmin.model.SysUsersExample" resultType="java.lang.Integer" >
+    select count(*) from SYS_USERS
+    <if test="_parameter != null" >
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map" >
+    update SYS_USERS
+    <set >
+      <if test="record.id != null" >
+        "id" = #{record.id,jdbcType=DECIMAL},
+      </if>
+      <if test="record.username != null" >
+        "username" = #{record.username,jdbcType=VARCHAR},
+      </if>
+      <if test="record.createtime != null" >
+        "createtime" = #{record.createtime,jdbcType=DATE},
+      </if>
+      <if test="record.status != null" >
+        "status" = #{record.status,jdbcType=VARCHAR},
+      </if>
+      <if test="record.lastLoginTime != null" >
+        "last_login_time" = #{record.lastLoginTime,jdbcType=DATE},
+      </if>
+      <if test="record.lastLoginIp != null" >
+        "last_login_ip" = #{record.lastLoginIp,jdbcType=VARCHAR},
+      </if>
+      <if test="record.type != null" >
+        "type" = #{record.type,jdbcType=VARCHAR},
+      </if>
+      <if test="record.userDetailId != null" >
+        "user_detail_id" = #{record.userDetailId,jdbcType=DECIMAL},
+      </if>
+    </set>
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map" >
+    update SYS_USERS
+    set "id" = #{record.id,jdbcType=DECIMAL},
+      "username" = #{record.username,jdbcType=VARCHAR},
+      "createtime" = #{record.createtime,jdbcType=DATE},
+      "status" = #{record.status,jdbcType=VARCHAR},
+      "last_login_time" = #{record.lastLoginTime,jdbcType=DATE},
+      "last_login_ip" = #{record.lastLoginIp,jdbcType=VARCHAR},
+      "type" = #{record.type,jdbcType=VARCHAR},
+      "user_detail_id" = #{record.userDetailId,jdbcType=DECIMAL}
+    <if test="_parameter != null" >
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.mz3co.sysadmin.model.SysUsers" >
+    update SYS_USERS
+    <set >
+      <if test="username != null" >
+        "username" = #{username,jdbcType=VARCHAR},
+      </if>
+      <if test="createtime != null" >
+        "createtime" = #{createtime,jdbcType=DATE},
+      </if>
+      <if test="status != null" >
+        "status" = #{status,jdbcType=VARCHAR},
+      </if>
+      <if test="lastLoginTime != null" >
+        "last_login_time" = #{lastLoginTime,jdbcType=DATE},
+      </if>
+      <if test="lastLoginIp != null" >
+        "last_login_ip" = #{lastLoginIp,jdbcType=VARCHAR},
+      </if>
+      <if test="type != null" >
+        "type" = #{type,jdbcType=VARCHAR},
+      </if>
+      <if test="userDetailId != null" >
+        "user_detail_id" = #{userDetailId,jdbcType=DECIMAL},
+      </if>
+    </set>
+    where "id" = #{id,jdbcType=DECIMAL}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.mz3co.sysadmin.model.SysUsers" >
+    update SYS_USERS
+    set "username" = #{username,jdbcType=VARCHAR},
+      "createtime" = #{createtime,jdbcType=DATE},
+      "status" = #{status,jdbcType=VARCHAR},
+      "last_login_time" = #{lastLoginTime,jdbcType=DATE},
+      "last_login_ip" = #{lastLoginIp,jdbcType=VARCHAR},
+      "type" = #{type,jdbcType=VARCHAR},
+      "user_detail_id" = #{userDetailId,jdbcType=DECIMAL}
+    where "id" = #{id,jdbcType=DECIMAL}
+  </update>
+  <sql id="OracleDialectPrefix" >
+    <if test="page != null" >
+      select * from ( select row_.*, rownum rownum_ from ( 
+    </if>
+  </sql>
+  <sql id="OracleDialectSuffix" >
+    <if test="page != null" >
+      <![CDATA[ ) row_  where rownum <= #{page.end} ) where rownum_ > #{page.begin}  ]]>
+    </if>
+  </sql>
+</mapper>

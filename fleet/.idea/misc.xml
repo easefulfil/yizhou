@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="FrameworkDetectionExcludesConfiguration">
+    <file type="web" url="file://$PROJECT_DIR$/fleet-admin" />
+    <file type="web" url="file://$PROJECT_DIR$/fleet-webservice" />
+    <file type="web" url="file://$PROJECT_DIR$/fleet-welive Maven Webapp" />
+    <file type="web" url="file://$PROJECT_DIR$/../gwms/gwmc" />
+  </component>
+  <component name="MavenProjectsManager">
+    <option name="originalFiles">
+      <list>
+        <option value="$PROJECT_DIR$/pom.xml" />
+        <option value="$PROJECT_DIR$/../sysadmin-fleet/branches/sysadmin/pom.xml" />
+        <option value="$PROJECT_DIR$/fleet-welive Maven Webapp/pom.xml" />
+        <option value="$PROJECT_DIR$/../sysadmin/pom.xml" />
+        <option value="$PROJECT_DIR$/../gwms/gwmc/pom.xml" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectPlainTextFileTypeManager">
+    <file url="file://$PROJECT_DIR$/fleet-dataaccess/src/main/resources/com/mz3co/fleet/dataaccess/mapping/GwmsTransportInvItemMapper.xml" />
+    <file url="file://$PROJECT_DIR$/fleet-dataaccess/src/main/resources/com/mz3co/fleet/dataaccess/mapping/GwmsTransportInvLogMapper.xml" />
+    <file url="file://$PROJECT_DIR$/fleet-dataaccess/src/main/resources/com/mz3co/fleet/dataaccess/mapping/GwmsTransportInvMapper.xml" />
+    <file url="file://$PROJECT_DIR$/fleet-dataaccess/src/main/resources/com/mz3co/fleet/dataaccess/mapping/GwmsTransportTaskDetailMapper.xml" />
+    <file url="file://$PROJECT_DIR$/fleet-dataaccess/src/main/resources/com/mz3co/fleet/dataaccess/mapping/GwmsTransportTaskMapper.xml" />
+  </component>
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_1_6" default="false" project-jdk-name="1.8" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/classes" />
+  </component>
+  <component name="SvnBranchConfigurationManager">
+    <option name="myConfigurationMap">
+      <map>
+        <entry key="$PROJECT_DIR$/..">
+          <value>
+            <SvnBranchConfiguration>
+              <option name="trunkUrl" value="https://114.215.188.183:8443/svn/yizhou/fleet-2019" />
+            </SvnBranchConfiguration>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$">
+          <value>
+            <SvnBranchConfiguration>
+              <option name="trunkUrl" value="https://10.82.1.143/svn/fleet" />
+            </SvnBranchConfiguration>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/fleet-welive Maven Webapp">
+          <value>
+            <SvnBranchConfiguration>
+              <option name="trunkUrl" value="https://10.82.1.143/svn/fleet/fleet-welive Maven Webapp" />
+            </SvnBranchConfiguration>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../gwms">
+          <value>
+            <SvnBranchConfiguration>
+              <option name="branchUrls">
+                <list>
+                  <option value="https://114.215.188.183:8443/svn/yizhou/fleet-2019/ConfirmTransportInv/branches" />
+                  <option value="https://114.215.188.183:8443/svn/yizhou/fleet-2019/ConfirmTransportInv/tags" />
+                </list>
+              </option>
+              <option name="trunkUrl" value="https://114.215.188.183:8443/svn/yizhou/fleet-2019/ConfirmTransportInv/trunk" />
+            </SvnBranchConfiguration>
+          </value>
+        </entry>
+        <entry key="$PROJECT_DIR$/../sysadmin">
+          <value>
+            <SvnBranchConfiguration>
+              <option name="trunkUrl" value="https://114.215.188.183:8443/svn/yizhou/fleet-2019/sysadmin" />
+            </SvnBranchConfiguration>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

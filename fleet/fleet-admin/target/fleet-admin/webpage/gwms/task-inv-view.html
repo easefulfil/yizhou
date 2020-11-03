@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>中烟任务</title>
+    <script type="text/javascript" src="../../bootstrap.js"></script>
+    <script type="text/javascript" src="../../js/jquery.jdirk.js"></script>
+    <script type="text/javascript" src="../../js/jquery.cookie.js"></script>
+</head>
+<body>
+<div class="easyui-layout" fit="true" border="false">
+    <div region="center" title="" border="false">
+        <table id="inv_dg"></table>
+    </div>
+</div>
+<input id="cc" name="dept" value="aa">
+<script type="text/javascript">
+    var inv_dg;
+    var taskInvSid = sy.getUrlParam("taskInvSid");
+    var editRow = undefined;// 行编辑标志
+    $(function () {
+        inv_dg = $('#inv_dg').datagrid({
+            queryParams: {
+                // queryOption: 'taskId',
+                taskInvSid: taskInvSid
+            },
+            url: "/fleet-admin/gwms/invItem/listByTaskInvSid.do",
+            // title: '中烟派车任务',
+            iconCls: 'icon-wrench',
+            // pagination: true,// 进度条
+            // pageSize: 10,// 每页显示10条
+            // pageList: [10, 20, 30, 40, 50],// 选择每页显示条数
+            fit: true,
+            fitColumns: false,// 设置false页面变窄时显示横向滚动条
+            nowrap: false,// 设置为false表格内容自动折行但是影响性能
+            border: false,
+            striped: false,
+            idField: 'tmsInvSid',// 翻页选择标记（便于多页删除）
+            sortName: 'tmsInvSid',
+            sortOrder: 'desc',
+            remoteSort: false,
+            rownumbers: true,
+            showFooter: true,
+            // frozenColumns: [[{
+            //     field: 'invItemId',
+            //     checkbox: true
+            // }]],
+            columns: [[{
+                title: 'TMS派车单号',
+                field: 'tmsInvSid',
+                width: 110,
+                sortable: true
+            },{
+                title: '车牌',
+                field: 'vehicleMark',
+                width: 80,
+                sortable: true
+            },{
+            //     title: '发货单位标识',
+            //     field: 'fromCorpSid',
+            //     width: 100,
+            //     sortable: true,
+            //     hidden:true
+            // },{
+            //     title: '发货单位名称',
+            //     field: 'fromCorpName',
+            //     width: 80,
+            //     sortable: true
+            // },{
+            //     title: '收货单位标识',
+            //     field: 'toCorpSid',
+            //     width: 80,
+            //     sortable: true,
+            //     hidden:true
+            // }, {
+            //     title: '收货单位名称',
+            //     field: 'toCorpName',
+            //     width: 80,
+            //     sortable: true
+            // }, {
+                field: 'materialName',
+                title: '物料名称',
+                width: 60,
+                sortable: true,
+                halign: 'center'
+            }, {
+                field: 'materialBatch',
+                title: '物料批次',
+                width: 60,
+                sortable: true,
+                halign: 'center'
+                // }, {
+                //     field: 'supplierSid',
+                //     title: '物料供应商标识',
+                //     width: 100,
+                //     halign: 'center'
+                // }, {
+                //     field: 'deliverDate',
+                //     title: '发货日期',
+                //     width: 60,
+                //     halign: 'center',
+            }, {
+                field: 'quantityUnit',
+                title: '数量单位',
+                width: 60,
+                halign: 'center',
+            }, {
+                field: 'quantityUnit2',
+                title: '辅助数量单位',
+                width: 80,
+                halign: 'center',
+            }, {
+                field: 'quantity',
+                title: '派车数量',
+                width: 60,
+            }, {
+                field: 'quantity2',
+                title: '派车辅助数量',
+                width: 60,
+                sortable: true,
+                halign: 'center'
+
+            // }, {
+            //     field: 'invQuantity',
+            //     title: '已派车数量',
+            //     width: 60,
+            // }, {
+            //     field: 'invQuantity2',
+            //     title: '已派车辅助数量',
+            //     width: 60,
+            //
+            // }, {
+            //     field: 'toInvQuantity',
+            //     title: '可派车数量',
+            //     width: 60,
+            //     editor: {
+            //         type: 'text',
+            //         options: {
+            //             required: false
+            //         }
+            //     }
+            // }, {
+            //     field: 'toInvQuantity2',
+            //     title: '可派车辅助数量',
+            //     width: 80,
+            //     editor: {
+            //         type: 'text',
+            //         options: {
+            //             required: false
+            //         }
+            //     }
+            // }, {
+            //     field: 'fromStorSid',
+            //     title: '库区标识',
+            //     width: 60,
+            //     sortable: true,
+            //     halign: 'center',
+            }, {
+                field: 'fromStorName',
+                title: '库区名称',
+                width: 60,
+                sortable: true,
+                halign: 'center',
+            // }, {
+            //     field: 'fromBuildingSid',
+            //     title: '楼幢标识',
+            //     width: 60,
+            //     sortable: true,
+            //     halign: 'center'
+            }, {
+                field: 'fromBuildingName',
+                title: '楼幢名称',
+                width: 80,
+                sortable: true
+            }, {
+                field: 'invDate',
+                title: '派车时间',
+                width: 80,
+                sortable: true
+            }]]
+        });
+
+    });
+</script>
+</body>
+</html>

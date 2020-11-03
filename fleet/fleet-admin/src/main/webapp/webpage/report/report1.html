@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<script type="text/javascript" src="../../bootstrap.js"></script>
+<script type="text/javascript">
+function SetWinHeight(obj)
+{
+var win=obj;
+if (document.getElementById)
+{
+if (win && !window.opera)
+{
+if (win.contentDocument && win.contentDocument.body.offsetHeight)
+win.height = win.contentDocument.body.offsetHeight;
+else if(win.Document && win.Document.body.scrollHeight)
+win.height = win.Document.body.scrollHeight;
+}
+}
+} 
+</script>
+</head>
+<body>
+	<div style="margin:5px 0;">
+		<a href="#" class="easyui-linkbutton" plain="true"
+			iconCls="icon-export" title="导出pdf到本地"
+			onclick="window.location.href='/fleet-admin/employee/estaticPdf.do?type=employee'">导出pdf</a>
+		<a href="#" class="easyui-linkbutton" plain="true"
+			iconCls="icon-table" title="导出Excel到本地"
+			onclick="window.location.href='/fleet-admin/employee/estaticExcle.do?type=employee'">导出Excel</a>
+	</div>
+
+	<div class="easyui-layout"
+		style="width:500px;height:300px;overflow:false" fit="true">
+		<div region="center">
+			<iframe width=100% height=100% align="center" id="win" name="win"
+				onload="Javascript:SetWinHeight(this)" frameborder="0"
+				scrolling="yes" src="/fleet-admin/employee/estatic.do?type=employee">导出Html</iframe>
+
+		</div>
+	</div>
+
+</body>
+</html>

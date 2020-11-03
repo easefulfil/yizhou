@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE generatorConfiguration PUBLIC "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN" "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd" >
+
+
+<generatorConfiguration>
+
+	<classPathEntry location="c:\users\AQ\.m2\repository\ojdbc\ojdbc\14\ojdbc-14.jar" />
+	<context id="oracle" targetRuntime="MyBatis3">
+
+
+		<plugin type="org.mybatis.generator.plugins.CaseInsensitiveLikePlugin"></plugin>
+		<plugin type="org.mybatis.generator.plugins.SerializablePlugin"></plugin>
+
+		<plugin type="com.mz3co.sysadmin.page.OraclePaginationPlugin"></plugin>
+		<plugin type="com.mz3co.sysadmin.page.AddDoubleQuotesOnColumnPlugin"></plugin>
+
+		<commentGenerator>
+			<property name="suppressDate" value="true" />
+			<property name="suppressAllComments" value="true" />
+		</commentGenerator>
+
+		<jdbcConnection driverClass="oracle.jdbc.driver.OracleDriver"
+			connectionURL="jdbc:oracle:thin:@101.227.242.229:1521:fleet" userId="cd"
+			password="cd">
+		</jdbcConnection>
+
+		<javaTypeResolver>
+			<property name="forceBigDecimals" value="false" />
+		</javaTypeResolver>
+
+		<javaModelGenerator targetPackage="com.mz3co.sysadmin.model"
+			targetProject="sysadmin-dao-oracle/src/main/java">
+			<property name="enableSubPackages" value="true" />
+			<property name="trimStrings" value="true" />
+		</javaModelGenerator>
+
+		<sqlMapGenerator targetPackage="com.mz3co.sysadmin.dao"
+			targetProject="sysadmin-dao-oracle/src/main/java">
+			<property name="enableSubPackages" value="true" />
+		</sqlMapGenerator>
+
+		<javaClientGenerator targetPackage="com.mz3co.sysadmin.dao"
+			targetProject="sysadmin-dao-oracle/src/main/java" type="XMLMAPPER">
+			<property name="enableSubPackages" value="true" />
+		</javaClientGenerator>
+
+
+		<table tableName="sys_authentication_info"></table>
+		<table tableName="sys_organization_structure"></table>
+		<table tableName="sys_resources"></table>
+		<table tableName="sys_roles"></table>
+		<table tableName="sys_roles_resources"></table>
+		<table tableName="sys_users"></table>
+		<table tableName="sys_users_roles"></table>
+
+	</context>
+</generatorConfiguration>

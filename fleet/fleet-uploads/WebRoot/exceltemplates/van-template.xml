@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<template>
+  <table>
+    <maintable name="VAN" description="厢车表">
+      <column name="SELF_CODE" field="自编号" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="VEHICLE_NO" field="车牌号" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="DRIVER_NAME" field="驾驶员" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="TRANSPORT_DATE" field="日期" jdbcType="DATE" notNull="true"/>
+      <column name="TRANSPORT_COMPANY" field="运输公司" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="CLIENT_NAME" field="客户" jdbcType="VARCHAR2" notNull="true"/>
+    </maintable>
+    <subtable name="VAN_TASK" description="厢车任务表">
+      <column name="TRANSPORT_BILL" field="运输单号" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="AGREEMENT" field="合同号" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="START_FROM" field="发货地点" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="AMOUNT" field="数量(万支)" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="UNLOAD_NAME" field="商业公司" jdbcType="VARCHAR2" notNull="true"/>
+      <column name="TRANSPORT_TYPE" field="运输类型" jdbcType="VARCHAR2" notNull="true"/>
+    </subtable>
+  </table>
+</template>

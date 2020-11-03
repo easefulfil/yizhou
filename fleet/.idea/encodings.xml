@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding" defaultCharsetForPropertiesFiles="UTF-8">
+    <file url="file://$PROJECT_DIR$" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fleet-admin" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fleet-admin/src/main/java/com/ezhen/fleet/gwms/service/impl/TransportInvServiceImpl.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fleet-admin/src/main/java/com/ishsendtransportinv/baomidou/mybatisplus/activerecord/xsd/Model.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fleet-admin/src/main/java/com/ishsendtransportinv/crea/gwms/commom/entity/xsd/RespCommonEntity.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fleet-admin/src/main/java/com/ishsendtransportinv/crea/gwms/ic/wsrelease/ishmatdlvinvdtl/entity/xsd/IShMatdlvinvdtl.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fleet-admin/src/main/java/com/ishsendtransportinv/crea/gwms/ic/wsrelease/ishmatdlvinvmst/entity/xsd/IShMatdlvinvmst.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fleet-admin/src/main/java/com/ishsendtransportinv/crea/gwms/ic/wsrelease/ishmatdlvinvmst/entity/xsd/IShMatdlvinvmstWsDataEntiy.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fleet-admin/src/main/java/com/ishsendtransportinv/crea/gwms/ic/wsrelease/ishmatdlvinvmst/entity/xsd/IShMatdlvinvmstWsEntiy.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fleet-admin/src/main/java/com/ishsendtransportinv/crea/gwms/ic/wsrelease/release/SendData.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fleet-admin/src/main/java/com/ishsendtransportinv/crea/gwms/ic/wsrelease/release/SendDataResponse.java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fleet-dataaccess" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fleet-uploads" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fleet-webservice" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/fleet-welive Maven Webapp" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/../gwms/gwmc" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/../sysadmin" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/../sysadmin/sysadmin-controller" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/../sysadmin/sysadmin-dao-mysql" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/../sysadmin/sysadmin-dao-oracle" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/../sysadmin/sysadmin-dao-sqlserver" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/../sysadmin/sysadmin-security-oracle" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/../sysadmin/sysadmin-service-interface" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/../sysadmin/sysadmin-service-mysql" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/../sysadmin/sysadmin-service-oracle" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/../sysadmin/sysadmin-util-oracle" charset="UTF-8" />
+    <file url="PROJECT" charset="UTF-8" />
+  </component>
+</project>

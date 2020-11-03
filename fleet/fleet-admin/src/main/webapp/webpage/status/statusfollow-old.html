@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<script type="text/javascript" src="../../bootstrap.js"></script>
+<script type="text/javascript"
+	src="../../Exteasyui/datagrid-detailview.js"></script>
+<script type="text/javascript"
+	src="../../Exteasyui/My97DatePicker/WdatePicker.js"></script>
+<script type="text/javascript">
+	function qq(value, name) {
+		alert(value + ":" + name)
+	}
+</script>
+
+<title>在途跟踪</title>
+</head>
+<body>
+	<div class="easyui-layout" fit="true" border="false">
+		<div region="north" iconCls="icon-search" border="false" title="查询"
+			style="height:83px;overflow:hidden;">
+			<form id="gpsSearchForm">
+				<table class="tableForm datagrid-toolbar"
+					style="width:100%;height:100%;">
+
+					<!-- 				<tr>
+						<th>时间段:</th>
+						<td><input id="timeStart" name="timeStart" class="Wdate"
+							onclick="WdatePicker({dateFmt:'yyyy-MM-dd'});"
+							style="width:150px;" />—— <input id="timeEnd" name="timeEnd"
+							class="Wdate" onclick="WdatePicker({dateFmt:'yyyy-MM-dd'});"
+							style="width:150px;" /> <a href="javascript:void(0);"
+							class="easyui-linkbutton" iconCls="icon-search"
+							onclick="searchVehicleGps();">查询</a><a href="javascript:void(0);"
+							class="easyui-linkbutton" iconCls="icon-undo"
+							onclick="clearMarkers();">清除</a></td>
+					</tr> -->
+
+					<input type="hidden" id="businessType" name="businessType" />
+					<tr>
+						<th style="width: 190px">车牌号:</th>
+						<td><input id="vehicleNo" class="easyui-validatebox"
+							name="vehicleNo" style="width:150px;" /> <span
+							style="margin-left: 105px;"> <strong><label
+									style="width:150px;margin-right:20px;">状态:</label></strong> <select
+								id="status" class="easyui-combobox" name="status"
+								style="margin-left: 100px;width:100px;">
+									<option value="">--请选择--</option>
+									<option value="空车">空车</option>
+									<option value="装货中">装货中</option>
+									<option value="运输中">运输中</option>
+									<option value="卸货中">卸货中</option>
+									<option value="返程">返程</option>
+							</select>
+						</span></td>
+					</tr>
+					<tr>
+						<th>业务类型:</th>
+						<td>
+							<!-- <input id="cartype1" name="cartype1"   type="checkbox"  onclick="clearSearchVehicle();"/>全部  &nbsp&nbsp -->
+							<input id="type1" name="business" type="checkbox"
+							value="container" /><label for="type1">集卡&nbsp&nbsp</label> <input
+							id="type2" name="business" type="checkbox" value="van" /><label
+							for="type2">厢车&nbsp&nbsp</label> <input id="type3"
+							name="business" type="checkbox" value="bulkvehicle" /><label
+							for="type3">散货&nbsp&nbsp</label> <input id="type4"
+							name="business" type="checkbox" value="frozenvehicle" /><label
+							for="type4">冷藏&nbsp&nbsp</label> <input id="type5"
+							name="business" type="checkbox" value="danvehicle" /><label
+							for="type5">危化品车&nbsp&nbsp</label><a style="margin-left: 100px"
+							href="javascript:void(0);" class="easyui-linkbutton"
+							iconCls="icon-search" onclick="searchVehicleGps();">查询</a><a
+							href="javascript:void(0);" class="easyui-linkbutton"
+							iconCls="icon-undo" onclick="clearMarkers();">清除</a>
+							
+							<span style="float: right; ">共<b id="v_sum">0</b>条记录</span>
+						</td>
+					</tr>
+				</table>
+			</form>
+		</div>
+		<div data-options="region:'center',title:'车辆状态'" fit="true"
+			border="false" style="overflow:hidden;">
+			<div id="dituContent"></div>
+
+			<div region="center" id="vehicleCount">
+
+				<!-- 		<table id="vehicleGps_dg" style="width: 20%"></table> -->
+
+				<div class="vehicleTile">
+					<span>序号</span><b>车牌号</b><b>状态</b><b>发布时间</b><b>定位</b>
+				</div>
+				<div class="vehicleResult">
+					<!--示例 <b>111</b><b>111</b><b>111</b><b><button onclick="confirmCenter(121.579006, 29.885259)">定位</button></b> -->
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+
+	<style type="text/css">
+body, html {
+	width: 100%;
+	height: 100%;
+	overflow: hidden; hidden;
+	margin: 0;
+}
+
+.BMap_cpyCtrl {
+	display: none;
+}
+
+#dituContent {
+	width: 70%;
+	height: 100%;
+	overflow: hidden; hidden;
+	float: left;
+	margin: 0;
+}
+
+.vehicleResult b {
+	height: 40px;
+	float: left;
+	margin-top: 30px;
+	width: 22%;
+}
+
+.vehicleResult #sum {
+	bottom: 0px;
+}
+
+.vehicleResult span {
+	height: 40px;
+	float: left;
+	margin-top: 30px;
+	width: 12%;
+}
+
+.vehicleTile {
+	height: 40px;
+	background-color: #B1C8EC;
+	text-align: center;
+	line-height: 2;
+}
+
+.vehicleResult {
+	text-align: center;
+	height: 100%;
+	overflow: auto;
+	background-color: #F4F4F4;
+	height: 90%;
+}
+
+.vehicleTile b {
+	height: 30px;
+	float: left;
+/* 	font-size: large; */
+	width: 22%;
+}
+
+.vehicleTile span {
+	height: 30px;
+	float: left;
+	/* font-size: large; */
+	font-weight: bold;
+}
+
+#vehicleCount {
+	/* overflow: auto; */
+	height: 100%;
+	float: left;
+	width: 30%;
+	/*height: 100%;
+	overflow: auto;
+	margin: 0;
+	background: grey; */
+}
+<!--
+隐藏左下角版权信息--
+>
+</style>
+	<script type="text/javascript"
+		src="http://api.map.baidu.com/api?v=2.0&ak=LcOCyvsQFOFH1rre1mRnxf8R"></script>
+
+
+	<script type="text/javascript">
+		//创建和初始化地图函数：
+		function initMap() {
+			createMap();//创建地图
+			setMapEvent();//设置地图事件
+			addMapControl();//向地图添加控件
+		//	   addMarker();//向地图中添加marker
+			vehicleGpsListShow();//展示所有车辆信息
+		}
+		
+		function vehicleGpsListShow(){
+			$.post('/fleet-admin/vehiclegps/list.do', $('#gpsSearchForm')
+					.serialize(), function(data) {
+				$(".vehicleResult *").remove();
+				console.log(data);
+				//	<div class="vehicleResult">
+				//	<b>111</b><b>111</b><b>111</b><b><button>定位</button></b>
+				//	</div>
+				markerArr = [];
+				$("#v_sum").text(data.length);
+				for (var i = 0; i < data.length; i++) {
+					$(".vehicleResult").append(
+							"<span>" + (i + 1) + "</span>" + "<b>"
+									+ data[i].vehicleNo + "</b><b>"
+									+ data[i].status + "</b><b>"
+									+ data[i].gpsTime
+									+ "</b><b><button onclick=\"confirmCenter("
+									+ data[i].lng + ", " + data[i].lat
+									+ ")\">定位</button></b>");
+					var tt = "({title:'" + data[i].vehicleNo + "',content:'"
+							+ "所属车队：" + data[i].ownCompany + " 主驾司机："
+							+ data[i].driver + " 电话 ：" + data[i].driverTel
+							+ " 状态：" + data[i].status + " 更新时间："
+							+ data[i].gpsTime + "',point:'"
+							+ data[i].lng + "|" + data[i].lat
+							+ "',isOpen:0,icon:{w:32,h:32,l:0,t:0,x:6,lb:5}})"
+
+					var ttt = eval(tt);
+					markerArr.push(ttt);
+				}
+				console.log(markerArr.length);
+				addMarker();
+			});
+		}
+
+		function searchVehicleGps() {
+			var businessType = "";
+			$("input[name=business]").each(function() {
+				if ($(this)[0].checked) {
+					businessType += $(this).val() + ',';
+				}
+			});
+			console.log(businessType);
+			$("#businessType").attr("value", businessType);
+			$.post('/fleet-admin/vehiclegps/list.do', $('#gpsSearchForm')
+					.serialize(), function(data) {
+				$(".vehicleResult *").remove();
+				console.log(data);
+				//	<div class="vehicleResult">
+				//	<b>111</b><b>111</b><b>111</b><b><button>定位</button></b>
+				//	</div>
+				markerArr = [];
+				$("#v_sum").text(data.length);
+				for (var i = 0; i < data.length; i++) {
+					$(".vehicleResult").append(
+							"<span>" + (i + 1) + "</span>" + "<b>"
+									+ data[i].vehicleNo + "</b><b>"
+									+ data[i].status + "</b><b>"
+									+ data[i].gpsTime
+									+ "</b><b><button onclick=\"confirmCenter("
+									+ data[i].lng + ", " + data[i].lat
+									+ ")\">定位</button></b>");
+					var tt = "({title:'" + data[i].vehicleNo + "',content:'"
+							+ "所属车队：" + data[i].ownCompany + " 主驾司机："
+							+ data[i].driver + " 电话：" + data[i].driverTel 
+							+ " 状态：" + data[i].status + " 更新时间："
+							+ data[i].gpsTime + "',point:'"
+							+ data[i].lng + "|" + data[i].lat
+							+ "',isOpen:0,icon:{w:32,h:32,l:0,t:0,x:6,lb:5}})"
+
+					var ttt = eval(tt);
+					markerArr.push(ttt);
+				}
+				console.log(markerArr.length);
+				addMarker();
+			});
+
+		}
+
+		function clearMarkers() {
+			$('#gpsSearchForm').form('clear');
+			map.clearOverlays();
+		}
+
+		function confirmCenter(x, y) {
+			//alert(x+""+y);
+			if (x == 0 || y == 0)
+				return;
+			var point = new BMap.Point(x, y);//定义一个中心点坐标
+			window.map.centerAndZoom(point, 17);
+		}
+		//创建地图函数：
+		function createMap() {
+			var map = new BMap.Map("dituContent");//在百度地图容器中创建一个地图
+			var point = new BMap.Point(121.579006, 29.885259);//定义一个中心点坐标
+			map.centerAndZoom(point, 11);//设定地图的中心点和坐标并将地图显示在地图容器中
+			window.map = map;//将map变量存储在全局	
+		}
+		//地图事件设置函数：
+		function setMapEvent() {
+			map.enableDragging();//启用地图拖拽事件，默认启用(可不写)
+			map.enableScrollWheelZoom();//启用地图滚轮放大缩小
+			map.enableDoubleClickZoom();//启用鼠标双击放大，默认启用(可不写)
+			map.enableKeyboard();//启用键盘上下左右键移动地图
+		}
+		//地图控件添加函数：
+		function addMapControl() {
+			//向地图中添加缩放控件
+			var ctrl_nav = new BMap.NavigationControl({
+				anchor : BMAP_ANCHOR_TOP_LEFT,
+				type : BMAP_NAVIGATION_CONTROL_LARGE
+			});
+			map.addControl(ctrl_nav);
+			//向地图中添加缩略图控件
+			var ctrl_ove = new BMap.OverviewMapControl({
+				anchor : BMAP_ANCHOR_BOTTOM_RIGHT,
+				isOpen : 1
+			});
+			map.addControl(ctrl_ove);
+			//向地图中添加比例尺控件
+			//var ctrl_sca = new BMap.ScaleControl({anchor:BMAP_ANCHOR_BOTTOM_LEFT});
+			//map.addControl(ctrl_sca);
+		}
+		//标注点数组
+		var markerArr = [];
+		//创建marker
+		function addMarker() {
+			map.clearOverlays();
+			for (var i = 0; i < markerArr.length; i++) {
+				var json = markerArr[i];
+				var p0 = json.point.split("|")[0];
+				var p1 = json.point.split("|")[1];
+				var point = new BMap.Point(p0, p1);
+				var iconImg = createIcon(json.icon);
+				var marker = new BMap.Marker(point, {
+					icon : iconImg
+				});
+				var iw = createInfoWindow(i);
+				var label = new BMap.Label(json.title, {
+					"offset" : new BMap.Size(json.icon.lb - json.icon.x + 10,
+							-20)
+				});
+				marker.setLabel(label);
+				map.addOverlay(marker);
+				label.setStyle({
+					borderColor : "#808080",
+					color : "#333",
+					cursor : "pointer"
+				});
+
+				(function() {
+					var index = i;
+					var _iw = createInfoWindow(i);
+					var _marker = marker;
+					_marker.addEventListener("click", function() {
+						this.openInfoWindow(_iw);
+					});
+					_iw.addEventListener("open", function() {
+						_marker.getLabel().hide();
+					})
+					_iw.addEventListener("close", function() {
+						_marker.getLabel().show();
+					})
+					label.addEventListener("click", function() {
+						_marker.openInfoWindow(_iw);
+					})
+					if (!!json.isOpen) {
+						label.hide();
+						_marker.openInfoWindow(_iw);
+					}
+				})()
+			}
+		}
+		//创建InfoWindow
+		function createInfoWindow(i) {
+			var json = markerArr[i];
+			var iw = new BMap.InfoWindow(
+					"<b class='iw_poi_title' title='" + json.title + "'>"
+							+ json.title + "</b><div class='iw_poi_content'>"
+							+ json.content + "</div>");
+			return iw;
+		}
+		//创建一个Icon
+		function createIcon(json) {
+			var icon = new BMap.Icon("img/che.png", new BMap.Size(json.w,
+					json.h), {
+				imageOffset : new BMap.Size(-json.l, -json.t),
+				infoWindowOffset : new BMap.Size(json.lb + 5, 1),
+				offset : new BMap.Size(json.x, json.h)
+			})
+			return icon;
+		}
+		initMap();//创建和初始化地图
+	</script>
+
+
+	<script type="text/javascript">
+		$(function() {
+			$('#dg').datagrid({
+				pagination : true,//进度条
+				pageSize : 10,//每页显示10条
+				pageList : [ 10, 20, 30, 40, 50 ],//选择每页显示条数
+				fit : true,
+				border : false,
+			/*view: detailview,
+			detailFormatter:function(index,row){
+			    return '<div style="padding:2px"><table class="ddv"></table></div>';
+			},
+			onExpandRow: function(index,row){
+			    var ddv = $(this).datagrid('getRowDetail',index).find('table.ddv');
+			    ddv.datagrid({
+			        url:'status_collapse.json?itemid='+row.itemid,
+			        fitColumns:true,
+			        singleSelect:true,
+			        rownumbers:true, 
+			        loadMsg:'',
+			        height:'auto',
+			        columns:[[
+			            {field:'time',title:'时间',width:100,
+			            editor : {
+				                 type : 'datetimebox',
+				                 options : {
+					             required : true
+				                 }
+			             }},
+			            {field:'now_status',title:'车辆状态',width:120},
+			            {field:'comment',title:'备注',width:120}
+			        ]],
+			        onResize:function(){
+			            $('#dg').datagrid('fixDetailRowHeight',index);
+			        },
+			        onLoadSuccess:function(){
+			            setTimeout(function(){
+			                $('#dg').datagrid('fixDetailRowHeight',index);
+			            },0);
+			        }
+			    });
+			    $('#dg').datagrid('fixDetailRowHeight',index);
+			}*/
+			});
+		});
+	</script>
+	<script type="text/javascript"
+		src="../../js/webpage/vehicleGps-datagrid.js"></script>
+</body>
+</html>

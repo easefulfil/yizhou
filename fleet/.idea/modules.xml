@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/fleet.iml" filepath="$PROJECT_DIR$/fleet.iml" />
+      <module fileurl="file://$PROJECT_DIR$/fleet-admin/fleet-admin.iml" filepath="$PROJECT_DIR$/fleet-admin/fleet-admin.iml" />
+      <module fileurl="file://$PROJECT_DIR$/fleet-dataaccess/fleet-dataaccess.iml" filepath="$PROJECT_DIR$/fleet-dataaccess/fleet-dataaccess.iml" />
+      <module fileurl="file://$PROJECT_DIR$/fleet-uploads/fleet-uploads.iml" filepath="$PROJECT_DIR$/fleet-uploads/fleet-uploads.iml" />
+      <module fileurl="file://$PROJECT_DIR$/fleet-webservice/fleet-webservice.iml" filepath="$PROJECT_DIR$/fleet-webservice/fleet-webservice.iml" />
+      <module fileurl="file://$PROJECT_DIR$/fleet-welive Maven Webapp/fleet-welive.iml" filepath="$PROJECT_DIR$/fleet-welive Maven Webapp/fleet-welive.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../gwms/gwmc/gwmc.iml" filepath="$PROJECT_DIR$/../gwms/gwmc/gwmc.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../sysadmin/sysadmin.iml" filepath="$PROJECT_DIR$/../sysadmin/sysadmin.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../sysadmin/sysadmin-controller/sysadmin-controller.iml" filepath="$PROJECT_DIR$/../sysadmin/sysadmin-controller/sysadmin-controller.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../sysadmin/sysadmin-dao-mysql/sysadmin-dao-mysql.iml" filepath="$PROJECT_DIR$/../sysadmin/sysadmin-dao-mysql/sysadmin-dao-mysql.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../sysadmin/sysadmin-dao-oracle/sysadmin-dao-oracle.iml" filepath="$PROJECT_DIR$/../sysadmin/sysadmin-dao-oracle/sysadmin-dao-oracle.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../sysadmin/sysadmin-dao-sqlserver/sysadmin-dao-sqlserver.iml" filepath="$PROJECT_DIR$/../sysadmin/sysadmin-dao-sqlserver/sysadmin-dao-sqlserver.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../sysadmin/sysadmin-security-oracle/sysadmin-security-oracle.iml" filepath="$PROJECT_DIR$/../sysadmin/sysadmin-security-oracle/sysadmin-security-oracle.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../sysadmin/sysadmin-service-interface/sysadmin-service-interface.iml" filepath="$PROJECT_DIR$/../sysadmin/sysadmin-service-interface/sysadmin-service-interface.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../sysadmin/sysadmin-service-mysql/sysadmin-service-mysql.iml" filepath="$PROJECT_DIR$/../sysadmin/sysadmin-service-mysql/sysadmin-service-mysql.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../sysadmin/sysadmin-service-oracle/sysadmin-service-oracle.iml" filepath="$PROJECT_DIR$/../sysadmin/sysadmin-service-oracle/sysadmin-service-oracle.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../sysadmin/sysadmin-util-oracle/sysadmin-util-oracle.iml" filepath="$PROJECT_DIR$/../sysadmin/sysadmin-util-oracle/sysadmin-util-oracle.iml" />
+    </modules>
+  </component>
+</project>

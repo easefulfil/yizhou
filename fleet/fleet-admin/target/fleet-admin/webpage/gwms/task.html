@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>厢车总单</title>
+<script type="text/javascript" src="../../bootstrap.js"></script>
+<script type="text/javascript" src="../../js/jquery.jdirk.js"></script>
+<script type="text/javascript" src="../../js/jquery.cookie.js"></script>
+
+<script type="text/javascript" src="../../js/business-util.js"></script>
+<script type="text/javascript" src="../../js/webpage/gwms/task-util.js"></script>
+<script type="text/javascript" src="../../js/webpage/gwms/task-datagrid.js"></script>
+
+<script type="text/javascript" src="../../js/tagshowUtils.js"></script>
+</head>
+<body>
+	<div class="easyui-layout" data-options="fit:true,border:false">
+		<div
+			data-options="region:'north',border:false,title:'查询',iconCls:'icon-search'"
+			style="height:92px;overflow:hidden;">
+			<form id="taskSearchForm" style="bg-color:blue">
+				<input type="hidden" id="queryOption" name="queryOption" /><!-- 明细条件 -->
+				<input type="hidden" id="selectTime" name="selectTime" /> <!--时间选择 -->
+				<input type="hidden" id="invStatus" name="invStatus" /><!-- 明细条件 -->
+				<table class="tableForm datagrid-toolbar"
+					style="width:100%;height:100%;">
+					
+					<tr>
+						<th style="width:4%">接收时间</th>
+						<td style="width:15%"><input id="transDate" name="receiveTime" class="easyui-datebox" editable="false"/></td>
+						 <td style="width:30%">时段选择： <select id="timeSelectCombo"
+							class="easyui-combobox" name="timeSelectCombo" style="width:80px;" onchange="selectTime()" editable="false">
+								<option value="--请选择--">--请选择--</option>
+								<option value="receiveTime">接收时间</option>
+								<option value="invTime">派车时间</option>
+						</select> <input id="timeStart" name="timeStart" class="easyui-datebox"
+							editable="false" /> -- <input id="timeEnd" name="timeEnd"
+							class="easyui-datebox" editable="false" /></td>
+							<td style="width:9%"><a href="javascript:void(0);" class="easyui-linkbutton"
+							iconCls="icon-search" plain="false"
+							onclick="goQuery(queryOption);"><span style="letter-spacing:7px;">查 询</span></a></td>
+							
+					</tr>
+					<tr>
+						<th style="width:4%">任务状态</th>
+						<td style="width:15%"><label><input type="radio" name="invStatusRadio"
+                                                     value="未派车" />未派车</label>
+                            <label><input type="radio" name="invStatusRadio"
+                                          value="部分派车"/>部分派车</label>
+                            <label><input type="radio" name="invStatusRadio"
+                                          value="完成派车"/>完成派车</label></td>
+							<td style="width:30%">其他条件：&nbsp;
+							<input type="text" id="queryText" name="queryText"
+                                          size="20" maxlength="30" class="flatbutton"
+                                          placeholder="输入任务单ID" />
+							<label><input type="radio" name="queryRadio"
+								value="taskInvSid"/>任务单ID</label>
+							<label><input type="radio" name="queryRadio"
+								value="fromCorpName"/>发货单位名称</label>
+							<label><input type="radio" name="queryRadio"
+								value="toCorpName"/>收货单位名称</label></td>
+							<td style="width:9%"><a
+							href="javascript:void(0);" class="easyui-linkbutton"
+							iconCls="icon-undo" plain="false" onclick="goClear();">取消查询</a></td>
+					</tr>
+				</table>
+				<div id="task_tb">
+					<div>
+						<!--<a id="RESOURCE_932000030" href="#" class="easyui-linkbutton"
+							data-options="iconCls:'icon-add',plain:true,"
+							onclick="insertVan()">录入-派车</a> <a id="RESOURCE_932000060" href="#"
+							class="easyui-linkbutton"
+							data-options="iconCls:'icon-drivego',plain:true,"
+							onclick="importVan()">导入</a> <a id="RESOURCE_932000090" href="#"
+							class="easyui-linkbutton"
+							data-options="iconCls:'icon-remove',plain:true,"
+							onclick="removeVan()">删除</a> <a id="RESOURCE_932000120" href="#"
+							class="easyui-linkbutton"
+							data-options="iconCls:'icon-edit',plain:true,"
+							onclick="editVan();">修改</a> <a id="RESOURCE_932000150" href="#"
+							class="easyui-linkbutton"
+							data-options="iconCls:'icon-save',plain:true,"
+							onclick="saveVan()">保存</a> <a id="RESOURCE_932000180" href="#"
+							class="easyui-linkbutton"
+							data-options="iconCls:'icon-ok',plain:true,"
+							onclick="checkBill()">审核</a>-->
+						<!--<a id="RESOURCE_932000210" href="#"
+							class="easyui-linkbutton"
+							data-options="iconCls:'icon-redo',plain:true,"
+							onclick="rejectEdit()">取消编辑</a> <a id="RESOURCE_932000240"
+							href="#" class="easyui-menubutton"
+							data-options="menu:'#mm1' ,iconCls:'icon-excel'">导出Excel</a> <a
+							id="RESOURCE_932000270" href="#" class="easyui-menubutton"
+							data-options="menu:'#mm2' ,iconCls:'icon-mail'">发送邮件</a> <a
+							id="RESOURCE_932000300" href="#" class="easyui-menubutton"
+							data-options="menu:'#mm3' ,iconCls:'icon-weixin'">收发短信</a>
+						<a id="RESOURCE_932000330" href="#" class="easyui-linkbutton"
+							data-options="plain:true" onclick="popcalender('van');">审核检查</a>
+						<a id="RESOURCE_932000360" href="#" class="easyui-linkbutton"
+							data-options="plain:true" onclick="vanLog('van')">单证追踪</a>--> <a
+							href="#" class="easyui-linkbutton"
+							data-options="iconCls:'icon-hamburg-category',plain:true"
+							onclick="expand_collapse_toggle()">展开/折叠</a>
+					</div>
+					<!--
+					<div id="mm2" style="width:100px;">
+						<div id="costEmail">费用邮件</div>
+						<div id="docEmail">出车信息邮件</div>
+						<div id="otherEmail">其他邮件</div>
+					</div>
+					<div id="mm3" style="width:100px;">
+						<div id="sendWeixin" data-options="iconCls:'icon-weixin'">发送微信</div>
+						<div id="docSms" data-options="iconCls:'icon-sms'">发送短息</div>
+						<div id="viewSms">查看回复短信</div>
+						<div id="historySms">查询历史短信</div>
+					</div>-->
+				</div>
+			</form>
+		</div>
+
+		<div id="invItem_div" class="easyui-window" title="任务"
+			data-options="iconCls:'icon-wrench',draggable:true,minimizable:true,collapsible:false, closable:true,closed:true,modal:true,shadow:true,border:false"
+			style="width:830px;height:280px;"></div>
+		<div id="popWindow"></div>
+		<div data-options="region:'center',border:false" title="">
+			<table id="task_dg"></table>
+		</div>
+	</div>
+
+	<div id="smsDialog" style="width:500;display: none;overflow: hidden;">
+		<form id="smsForm" name="smsForm" method="post"
+			action="http://www.tosms.cn/Api/SendSms.ashx">
+			<table>
+				<input name="employeeName" type="hidden" />
+				<tr class="tr">
+					<th>用户名:</th>
+					<td><input name="username" type="text" value="zy87302728" />
+					</td>
+				</tr>
+				<tr class="tr">
+					<th>密码:</th>
+					<td><input name="Password" type="text"
+						value="1C1D28F7C44F322A142D1126A003A588" /></td>
+				</tr>
+				<!-- <tr>
+					<th>手机号:</th>
+					<td><input name="Phones" type="text" /> </td>
+				</tr> -->
+				<tr>
+					<th>短信内容:</th>
+					<td><textarea name="Content" class="easyui-validatebox"
+							data-options="required:true" style="width:700px;height:190px;"
+							onkeydown="checkEnter(event)"></textarea> <br />
+						<div>
+							<span class="badge">提示</span>：当前共选择<input id="smstips"
+								name="smstips" class="inputForm" readonly="true"
+								style="width:20px;" />条记录
+						</div></td>
+				</tr>
+			</table>
+		</form>
+	</div>
+	<div id="popWindow"></div>
+	<div id="calender" class="easyui-window" title="审核检查" border="false"
+		data-options="iconCls:'icon-tip',minimizable:false,maximizable:false,draggable:true,collapsible:false,closed:true,shadow:true"
+		style="width:450px;height:310px;">
+		<div style="margin-left: 5px;margin-right: 5px;margin-top: 10px">
+			<span class="badge">提示</span>
+			<p>
+				日期显示为<font color="#FF7373">红色</font>表示当日还有未审核的托单，您可以点击该日期进入<span
+					class="label-info"><strong>审核</strong> </span>！
+			</p>
+		</div>
+		<div id="cc" class="easyui-calendar"
+			style="width:422px;height:180px;margin-left:auto; margin-right:auto;"></div>
+	</div>
+	<div id="emailDialog" style="width:500;display: none;overflow: hidden;">
+		<form id="emailForm" method="post">
+			<table>
+				<input name="employeeName" type="hidden" />
+				<tr>
+					<th>发件邮箱:</th>
+					<td><input id="baseEmailAddr" name="from" type="text" /> <strong>密码：</strong><input
+						id="baseEmailPassword" name="password" type="password" />
+					<td>
+				</tr>
+				<tr>
+					<th>主题:</th>
+					<td><input name="subject" type="text" /></td>
+				</tr>
+				<tr>
+					<th>邮件内容:</th>
+					<td><textarea name="content" class="easyui-validatebox"
+							data-options="required:true" style="width:700px;height:150px;"
+							onkeydown="checkEnter(event)"></textarea> <br />
+						<div>
+							<span class="badge">提示</span>：当前共选择<input id="emailtips"
+								name="emailtips" class="inputForm" readonly="true"
+								style="width:20px;" />条记录
+						</div></td>
+				</tr>
+			</table>
+		</form>
+	</div>
+	<div id="otherEmailDialog"
+		style="width:500;display: none;overflow: hidden;">
+		<form id="otherEmailForm" method="post">
+			<table>
+				<input name="employeeName" type="hidden" />
+				<tr>
+					<th>发件邮箱:</th>
+					<td><input id="otherEmailAddr" name="from" type="text"
+						class="fuck" /> <strong>密码：</strong><input
+						id="otherEmailPassword" name="password" type="password" /></td>
+				</tr>
+				<tr>
+					<th>主题:</th>
+					<td><input name="subject" type="text" /></td>
+				</tr>
+				<tr>
+					<th>选择内容：</th>
+					<td><input class='checkFields' type="checkbox"
+						value="fleetName" id="ckfleetName"><label
+						for="ckfleetName">车队 </label> <input class='checkFields'
+						type="checkbox" value="vehicleNo" id="ckvehicleNo"><label
+						for="ckvehicleNo">车号 </label> <input class='checkFields'
+						type="checkbox" value="driverTel" id="ckdriverTel"><label
+						for="ckdriverTel">驾驶员电话 </label> <input class='checkFields'
+						type="checkbox" value="billNo" id="ckbillNo"><label
+						for="ckbillNo">提单号 </label> <input class='checkFields'
+						type="checkbox" value="boxNo" id="ckboxNo"><label
+						for="ckboxNo">箱号 </label> <input class='checkFields'
+						type="checkbox" value="sealNo" id="cksealNo"><label
+						for="cksealNo">封号 </label> <input class='checkFields'
+						type="checkbox" value="startAddr" id="ckloadAddr"><label
+						for="ckloadAddr">装柜地点 </label> <input class='checkFields'
+						type="checkbox" value="startTime" id="ckstartTime"><label
+						for="ckstartTime">装柜时间 </label> <input class='checkFields'
+						type="checkbox" value="reachTime" id="ckreachTime"><label
+						for="ckreachTime">到厂时间 </label> <input class='checkFields'
+						type="checkbox" value="factoryTel" id="ckfactoryTel"><label
+						for="ckfactoryTel">工厂联系电话 </label> <input class='checkFields'
+						type="checkbox" value="whiteCon" id="ckdhFlag"><label
+						for="ckdhFlag">白卡 </label></td>
+				</tr>
+				<tr>
+					<th>邮件内容:</th>
+					<td><textarea name="content" class="easyui-validatebox"
+							required="true" style="width:700px;height:130px;"
+							onkeydown="checkEnter(event)"
+							onblur="this.value=ignoreSpaces(this.value);"></textarea> <br />
+						<div>
+							<span class="badge">提示</span>：当前共选择<input id="emailtips"
+								name="emailtips" readonly="true" class="inputForm"
+								style="width:20px" />条记录
+						</div></td>
+				</tr>
+			</table>
+		</form>
+	</div>
+	<div id="uploadFile" class="easyui-window" title="导入"
+		data-options="iconCls:'icon-table',draggable:true,minimizable:true,collapsible:false, closable:true,closed:true,shadow:true,modal:true"
+		style="width:300px;height:150px;">
+		<form id="form1" method="post"
+			action="/fleet-admin/commonImport/importExcel.do?type=VAN"
+			enctype="multipart/form-data"
+			style="margin-left: 5px;margin-right: 5px;margin-top: 10px">
+			<fieldset>
+				<input type="file" name="clientFile" style="width:160px" />
+			</fieldset>
+			<div style="padding:5px 10px;text-align:center">
+				<input type="submit" value="导入" /> <input type="button"
+					onclick="rejectChooseExcel();" value="取消" />
+			</div>
+		</form>
+	</div>
+
+</body>
+</html>

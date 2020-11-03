@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.fleet.dataaccess.dao.CdroleCdresourcesMapper">
+	<resultMap id="BaseResultMap"
+		type="com.mz3co.fleet.dataaccess.model.CdroleCdresources">
+		<id column="ID" property="id" jdbcType="DECIMAL" />
+		<result column="ROLE_ID" property="roleId" jdbcType="DECIMAL" />
+		<result column="RESOURCES_ID" property="resourcesId" jdbcType="DECIMAL" />
+		<result column="DEL_STATUS" property="delStatus" jdbcType="DECIMAL" />
+	</resultMap>
+	<sql id="Example_Where_Clause">
+		<where>
+			<foreach collection="oredCriteria" item="criteria" separator="or">
+				<if test="criteria.valid">
+					<trim prefix="(" suffix=")" prefixOverrides="and">
+						<foreach collection="criteria.criteria" item="criterion">
+							<choose>
+								<when test="criterion.noValue">
+									and ${criterion.condition}
+								</when>
+								<when test="criterion.singleValue">
+									and ${criterion.condition} #{criterion.value}
+								</when>
+								<when test="criterion.betweenValue">
+									and ${criterion.condition} #{criterion.value} and
+									#{criterion.secondValue}
+								</when>
+								<when test="criterion.listValue">
+									and ${criterion.condition}
+									<foreach collection="criterion.value" item="listItem"
+										open="(" close=")" separator=",">
+										#{listItem}
+									</foreach>
+								</when>
+							</choose>
+						</foreach>
+					</trim>
+				</if>
+			</foreach>
+		</where>
+	</sql>
+	<sql id="Update_By_Example_Where_Clause">
+		<where>
+			<foreach collection="example.oredCriteria" item="criteria"
+				separator="or">
+				<if test="criteria.valid">
+					<trim prefix="(" suffix=")" prefixOverrides="and">
+						<foreach collection="criteria.criteria" item="criterion">
+							<choose>
+								<when test="criterion.noValue">
+									and ${criterion.condition}
+								</when>
+								<when test="criterion.singleValue">
+									and ${criterion.condition} #{criterion.value}
+								</when>
+								<when test="criterion.betweenValue">
+									and ${criterion.condition} #{criterion.value} and
+									#{criterion.secondValue}
+								</when>
+								<when test="criterion.listValue">
+									and ${criterion.condition}
+									<foreach collection="criterion.value" item="listItem"
+										open="(" close=")" separator=",">
+										#{listItem}
+									</foreach>
+								</when>
+							</choose>
+						</foreach>
+					</trim>
+				</if>
+			</foreach>
+		</where>
+	</sql>
+	<sql id="Base_Column_List">
+		ID, ROLE_ID, RESOURCES_ID, DEL_STATUS
+	</sql>
+	<select id="selectByExample" resultMap="BaseResultMap"
+		parameterType="com.mz3co.fleet.dataaccess.model.CdroleCdresourcesExample">
+		<include refid="OracleDialectPrefix" />
+		select
+		<if test="distinct">
+			distinct
+		</if>
+		<include refid="Base_Column_List" />
+		from CDROLE_CDRESOURCES
+		<if test="_parameter != null">
+			<include refid="Example_Where_Clause" />
+		</if>
+		<if test="orderByClause != null">
+			order by ${orderByClause}
+		</if>
+		<include refid="OracleDialectSuffix" />
+	</select>
+	<select id="selectByPrimaryKey" resultMap="BaseResultMap"
+		parameterType="java.math.BigDecimal">
+		select
+		<include refid="Base_Column_List" />
+		from CDROLE_CDRESOURCES
+		where ID = #{id,jdbcType=DECIMAL}
+	</select>
+	<delete id="deleteByPrimaryKey" parameterType="java.math.BigDecimal">
+		delete from CDROLE_CDRESOURCES
+		where ID = #{id,jdbcType=DECIMAL}
+	</delete>
+	<delete id="deleteByExample"
+		parameterType="com.mz3co.fleet.dataaccess.model.CdroleCdresourcesExample">
+		delete from CDROLE_CDRESOURCES
+		<if test="_parameter != null">
+			<include refid="Example_Where_Clause" />
+		</if>
+	</delete>
+	<insert id="insert" parameterType="com.mz3co.fleet.dataaccess.model.CdroleCdresources">
+		insert into CDROLE_CDRESOURCES (ID, ROLE_ID, RESOURCES_ID,
+		DEL_STATUS)
+		values (#{id,jdbcType=DECIMAL}, #{roleId,jdbcType=DECIMAL},
+		#{resourcesId,jdbcType=DECIMAL},
+		#{delStatus,jdbcType=DECIMAL})
+	</insert>
+	<insert id="insertSelective" parameterType="com.mz3co.fleet.dataaccess.model.CdroleCdresources">
+		insert into CDROLE_CDRESOURCES
+		<trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">
+				ID,
+			</if>
+			<if test="roleId != null">
+				ROLE_ID,
+			</if>
+			<if test="resourcesId != null">
+				RESOURCES_ID,
+			</if>
+			<if test="delStatus != null">
+				DEL_STATUS,
+			</if>
+		</trim>
+		<trim prefix="values (" suffix=")" suffixOverrides=",">
+			<if test="id != null">
+				#{id,jdbcType=DECIMAL},
+			</if>
+			<if test="roleId != null">
+				#{roleId,jdbcType=DECIMAL},
+			</if>
+			<if test="resourcesId != null">
+				#{resourcesId,jdbcType=DECIMAL},
+			</if>
+			<if test="delStatus != null">
+				#{delStatus,jdbcType=DECIMAL},
+			</if>
+		</trim>
+	</insert>
+	<select id="countByExample"
+		parameterType="com.mz3co.fleet.dataaccess.model.CdroleCdresourcesExample"
+		resultType="java.lang.Integer">
+		select count(*) from CDROLE_CDRESOURCES
+		<if test="_parameter != null">
+			<include refid="Example_Where_Clause" />
+		</if>
+	</select>
+	<update id="updateByExampleSelective" parameterType="map">
+		update CDROLE_CDRESOURCES
+		<set>
+			<if test="record.id != null">
+				ID = #{record.id,jdbcType=DECIMAL},
+			</if>
+			<if test="record.roleId != null">
+				ROLE_ID = #{record.roleId,jdbcType=DECIMAL},
+			</if>
+			<if test="record.resourcesId != null">
+				RESOURCES_ID = #{record.resourcesId,jdbcType=DECIMAL},
+			</if>
+			<if test="record.delStatus != null">
+				DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL},
+			</if>
+		</set>
+		<if test="_parameter != null">
+			<include refid="Update_By_Example_Where_Clause" />
+		</if>
+	</update>
+	<update id="updateByExample" parameterType="map">
+		update CDROLE_CDRESOURCES
+		set ID = #{record.id,jdbcType=DECIMAL},
+		ROLE_ID = #{record.roleId,jdbcType=DECIMAL},
+		RESOURCES_ID = #{record.resourcesId,jdbcType=DECIMAL},
+		DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL}
+		<if test="_parameter != null">
+			<include refid="Update_By_Example_Where_Clause" />
+		</if>
+	</update>
+	<update id="updateByPrimaryKeySelective" parameterType="com.mz3co.fleet.dataaccess.model.CdroleCdresources">
+		update CDROLE_CDRESOURCES
+		<set>
+			<if test="roleId != null">
+				ROLE_ID = #{roleId,jdbcType=DECIMAL},
+			</if>
+			<if test="resourcesId != null">
+				RESOURCES_ID = #{resourcesId,jdbcType=DECIMAL},
+			</if>
+			<if test="delStatus != null">
+				DEL_STATUS = #{delStatus,jdbcType=DECIMAL},
+			</if>
+		</set>
+		where ID = #{id,jdbcType=DECIMAL}
+	</update>
+	<update id="updateByPrimaryKey" parameterType="com.mz3co.fleet.dataaccess.model.CdroleCdresources">
+		update CDROLE_CDRESOURCES
+		set ROLE_ID = #{roleId,jdbcType=DECIMAL},
+		RESOURCES_ID = #{resourcesId,jdbcType=DECIMAL},
+		DEL_STATUS = #{delStatus,jdbcType=DECIMAL}
+		where ID = #{id,jdbcType=DECIMAL}
+	</update>
+	<sql id="OracleDialectPrefix">
+		<if test="page != null">
+			select * from ( select row_.*, rownum rownum_ from (
+		</if>
+	</sql>
+	<sql id="OracleDialectSuffix">
+		<if test="page != null">
+      <![CDATA[ ) row_  where rownum <= #{page.end} ) where rownum_ > #{page.begin}  ]]>
+		</if>
+	</sql>
+
+	<resultMap type="com.mz3co.fleet.dataaccess.model.CdroleCdresources"
+		id="role_res_ResultMap" extends="BaseResultMap">
+
+		<association property="resources"
+			javaType="com.mz3co.fleet.dataaccess.model.Cdresources">
+			<id column="ID" property="id" jdbcType="DECIMAL" />
+			<result column="SEQ" property="seq" jdbcType="DECIMAL" />
+			<result column="TEXT" property="text" jdbcType="VARCHAR" />
+			<result column="URL" property="url" jdbcType="VARCHAR" />
+			<result column="PID" property="pid" jdbcType="VARCHAR" />
+			<result column="DESCRIPT" property="descript" jdbcType="VARCHAR" />
+			<result column="ONOFF" property="onoff" jdbcType="VARCHAR" />
+			<result column="PTEXT" property="ptext" jdbcType="VARCHAR" />
+		</association>
+	</resultMap>
+
+	<select id="getResourceByRole"
+		parameterType="com.mz3co.fleet.dataaccess.model.CdroleCdresourcesExample"
+		resultMap="role_res_ResultMap">
+		select * from cd.cdrole_cdresources t1 left join cd.cdresources t2 on
+		t1.resources_id=t2.id
+		<if test="_parameter != null">
+			<include refid="Example_Where_Clause" />
+		</if>
+
+	</select>
+
+
+</mapper>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+	<title>托单审核列表</title>
+	<link rel="stylesheet" type="text/css" href="../../themes/default/easyui.css">
+	<link rel="stylesheet" type="text/css" href="../../themes/icon.css">
+	<link rel="stylesheet" type="text/css" href="../demo.css">
+	<script type="text/javascript" src="../../jquery.min.js" charset="utf-8"></script>
+	<script type="text/javascript" src="../../jquery.easyui.min.js" charset="utf-8"></script>
+	<script type="text/javascript" src="../../locale/easyui-lang-zh_CN.js"
+	charset="utf-8"></script>
+	<script type="text/javascript" src="../../Exteasyui/onCollapse.js" charset="utf-8"></script>
+</head>
+<body>
+	<div class="easyui-layout" fit="true" border="false" style="width:1145px;height:525px;overflow:hidden;">
+		<div data-options="region:'east',split:true,title:'托单详情',collapsible:true,href:'check_right.html'"  border="false" style="width:325px;overflow:hidden;">
+			<table id="tt" class="easyui-propertygrid" data-options="
+						url: 'check_right.json',
+						method: 'get',
+						showGroup: true,
+						fit: true,
+						border: false
+					">
+			</table>
+		</div>
+		<div data-options="region:'center',title:'托单审核列表',iconCls:'icon-ok',href:'check_left.html'" fit="true" border="false" style="width:800px;overflow:hidden">
+		</div>
+	</div>
+
+</body>
+</html>

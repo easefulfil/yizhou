@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>基础信息</title>
+<script type="text/javascript" src="../../bootstrap.js"></script>
+</head>
+<body class="easyui-layout" fit="true">
+	<div data-options="region:'center',border:false,fit:true"
+		style="overflow: hidden;">
+		<table id="treegrid"></table>
+	</div>
+
+	<div id="menu" class="easyui-menu" style="width:120px;display: none;">
+		<div onclick="expand();" iconCls="icon-redo">展开</div>
+		<div onclick="collapse();" iconCls="icon-undo">折叠</div>
+		<div onclick="append();" iconCls="icon-add">增加</div>
+		<div onclick="removes();" iconCls="icon-remove">删除</div>
+		<div onclick="edit();" iconCls="icon-edit">编辑</div>
+	</div>
+<script type="text/javascript" src="../../js/webpage/information-treegrid.js"></script>
+<script type="text/javascript" src="../../Exteasyui/jquery.treegrid.extend.js"></script>
+</body>
+</html>

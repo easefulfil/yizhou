@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>车辆维修</title>
+<script type="text/javascript" src="../../bootstrap.js"></script>
+<link type="text/css" rel="stylesheet"
+	href="../../Exteasyui/jeasyui.extensions.css" />
+</head>
+<body class="easyui-layout">
+	<div
+		data-options="region:'west',title:'选择车辆',iconCls:'icon-lorry',split:false,border:false"
+		style="width: 195px;">
+		<div id="leftpanel" class="easyui-panel"
+			data-options="fit:true,border:false,">
+			<div style="margin:2px 8px;">
+				<form id="vehicleSearchForm">
+					<input class="easyui-searchbox"
+						data-options="menu:'#search_menu',searcher:doSearch"
+						style="width:170px" />
+					<div id="search_menu" style="width:30px">
+						<div data-options="name:'vehicleNo'">车牌号</div>
+						<!-- <div data-options="name:'productId'">轮胎编号</div> -->
+					</div>
+				</form>
+			</div>
+			<div style="margin:2px 8px;">
+				<div id="loading_progressbar" class="easyui-progressbar"
+					data-options="value:50,text:'加载中（已完成{value}%）' "
+					style="width:170px;"></div>
+			</div>
+			<table id="vehicleTree">
+			</table>
+		</div>
+	</div>
+	<div
+		data-options="region:'center',title:'维修明细',iconCls:'icon-wrench',border:true">
+		<div id="repairPanel" class="easyui-panel"
+			data-options="fit:true,border:false">
+			<table id="repairinfo_dg"></table>
+			<div id="searchType" style="width:120px">
+				<!-- 查询产品编号和其他 -->
+				<div data-options="name:'productCode'">轮胎编号</div>
+			</div>
+		</div>
+	</div>
+	<div id="rep_acc_win" class="easyui-window" title="维修配件明细"
+		data-options="iconCls:'icon-wrench',draggable:true,minimizable:true,collapsible:false, closable:true,closed:true,modal:true,shadow:true,border:false,
+	onClose:function(){$('#repairinfo_dg').datagrid('reload');$('#repairinfo_dg').datagrid('unselectAll');}"
+		style="width:1050px;height:380px;"></div>
+	
+<script type="text/javascript" src="../../js/jquery.jdirk.js"></script>
+<script type="text/javascript"
+	src="../../Exteasyui/jeasyui.extensions.js"></script>
+<script type="text/javascript"
+	src="../../Exteasyui/jeasyui.extensions.menu.js"></script>
+<script type="text/javascript"
+	src="../../Exteasyui/jeasyui.extensions.datagrid.js"></script>
+<script type="text/javascript" src="../../js/webpage/repair-all.js"></script>
+</body>
+</html>

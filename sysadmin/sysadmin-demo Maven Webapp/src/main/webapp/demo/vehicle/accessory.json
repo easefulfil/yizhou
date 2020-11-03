@@ -1,0 +1,12 @@
+{"total":10,"rows":[
+	{"ac_code":"XT","ac_name":"新胎","price":1500.00,"purchase_num":"10","now_num":10,"get_ac_num":"0","get_ac_date":"","get_ac_person":"","get_ac_remark":""},
+	{"ac_code":"FXT","ac_name":"翻新胎","price":440.00,"purchase_num":"2","now_num":2,"get_ac_num":"0","get_ac_date":"","get_ac_person":"","get_ac_remark":""},
+	{"ac_code":"DTJY","ac_name":"大桶机油 ","price":190.00,"purchase_num":"5","now_num":4,"get_ac_num":"1","get_ac_date":"2014-04-20","get_ac_person":"张达明","get_ac_remark":""},
+	{"ac_code":"XTJY","ac_name":"小桶机油","price":46.00,"purchase_num":"12","now_num":10,"get_ac_num":"0","get_ac_date":"","get_ac_person":"","get_ac_remark":""},
+	{"ac_code":"145","ac_name":"145","price":16.00,"purchase_num":"100","now_num":100,"get_ac_num":"0","get_ac_date":"","get_ac_person":"","get_ac_remark":""},
+	{"ac_code":"KMS","ac_name":"康明斯","price":24.00,"purchase_num":"8","now_num":6,"get_ac_num":"2","get_ac_date":"2014-04-25","get_ac_person":"陈奕迅","get_ac_remark":"领用2个"},
+	{"ac_code":"JFW","ac_name":"解放王","price":18.00,"purchase_num":"13","now_num":13,"get_ac_num":"0","get_ac_date":"","get_ac_person":"","get_ac_remark":""},
+	{"ac_code":"CX0809","ac_name":"CX0809","price":16.00,"purchase_num":"10","now_num":10,"get_ac_num":"0","get_ac_date":"","get_ac_person":"","get_ac_remark":""},
+	{"ac_code":"CX0701","ac_name":"CX0701C","price":7.50,"purchase_num":"7","now_num":7,"get_ac_num":"0","get_ac_date":"","get_ac_person":"","get_ac_remark":""},
+	{"ac_code":"900XT","ac_name":"900新胎","price":1380.00,"purchase_num":"2","now_num":2,"get_ac_num":"0","get_ac_date":"","get_ac_person":"","get_ac_remark":""}
+]}

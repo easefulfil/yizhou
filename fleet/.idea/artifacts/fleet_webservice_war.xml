@@ -1,0 +1,14 @@
+<component name="ArtifactManager">
+  <artifact type="war" name="fleet-webservice:war">
+    <output-path>$PROJECT_DIR$/fleet-webservice/target</output-path>
+    <properties id="maven-jee-properties">
+      <options>
+        <module>fleet-webservice</module>
+        <packaging>war</packaging>
+      </options>
+    </properties>
+    <root id="archive" name="fleet-webservice.war">
+      <element id="artifact" artifact-name="fleet-webservice:war exploded" />
+    </root>
+  </artifact>
+</component>

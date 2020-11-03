@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <script type="text/javascript" src="../../bootstrap.js"></script>
+    <script type="text/javascript"
+            src="../../Exteasyui/datagrid-detailview.js"></script>
+    <script type="text/javascript"
+            src="../../Exteasyui/My97DatePicker/WdatePicker.js"></script>
+    <script type="text/javascript">
+        function qq(value, name) {
+            alert(value + ":" + name)
+        }
+    </script>
+
+    <title>在途跟踪</title>
+</head>
+<body>
+<div class="easyui-layout" fit="true" border="false">
+    <div region="north" iconCls="icon-search" border="false" title="查询"
+         style="height:90px;overflow:hidden;">
+        <form id="gpsSearchForm">
+            <table class="tableForm datagrid-toolbar"
+                   style="width:100%;height:100%;">
+                <input type="hidden" id="businessType" name="businessType" />
+                <tr>
+                    <th style="width: 190px">运输订单号:</th>
+                    <td><input id="vehicleNo" class="easyui-validatebox"
+                               name="vehicleNo" style="width:150px;" />
+                        <span style="margin-left: 150px">
+                        <a style="margin-left: 100px"
+                           href="javascript:void(0);" class="easyui-linkbutton"
+                           iconCls="icon-search" onclick="searchVehicleGpsBYtaskinvid();">查询</a>
+                        </span>
+
+                    </td>
+                </tr>
+                <tr>
+                    <th style="width: 190px">车牌号:</th>
+                    <td><input id="carNumber" class="easyui-validatebox"
+                               name="carNumber" style="width:150px;" />
+                        <span style="margin-left: 150px">
+                        <a style="margin-left: 100px"
+                           href="javascript:void(0);" class="easyui-linkbutton"
+                           iconCls="icon-search" onclick="searchVehicleGpsByCarNumber();">查询</a>
+                        </span>
+
+                    </td>
+                </tr>
+
+            </table>
+        </form>
+    </div>
+    <div data-options="region:'center',title:'车辆状态'" fit="true"
+         border="false" style="overflow:hidden;">
+        <!--<div id="dituContent" name="dituContent"></div>-->
+        <iframe id="dituContent" name="dituContent"></iframe>
+    </div>
+</div>
+
+
+
+<style type="text/css">
+    body, html {
+        width: 100%;
+        height: 100%;
+        overflow: hidden; hidden;
+        margin: 0;
+    }
+
+    .BMap_cpyCtrl {
+        display: none;
+    }
+
+    #dituContent {
+        width: 100%;
+        height: 100%;
+        overflow: hidden; hidden;
+        float: left;
+        margin: 0;
+    }
+
+    .vehicleResult b {
+        height: 40px;
+        float: left;
+        margin-top: 30px;
+        width: 22%;
+    }
+
+    .vehicleResult #sum {
+        bottom: 0px;
+    }
+
+    .vehicleResult span {
+        height: 40px;
+        float: left;
+        margin-top: 30px;
+        width: 12%;
+    }
+
+    .vehicleTile {
+        height: 30px;
+        /* background-color: #B1C8EC; */
+        text-align: center;
+        line-height: 2;
+    }
+
+    .vehicleResult {
+        text-align: center;
+        height: 100%;
+        overflow: auto;
+        /* background-color: #F4F4F4; */
+        height: 90%;
+    }
+
+    .vehicleTile b {
+        height: 30px;
+        float: left;
+        /* 	font-size: large; */
+        width: 22%;
+    }
+
+    .vehicleTile span {
+        height: 30px;
+        float: left;
+        /* font-size: large; */
+        font-weight: bold;
+    }
+
+    #vehicleCount {
+        /* overflow: auto; */
+        height: 100%;
+        float: left;
+        width: 30%;
+        /*height: 100%;
+        overflow: auto;
+        margin: 0;
+        background: grey; */
+    }
+    <!--
+    隐藏左下角版权信息--
+    >
+</style>
+<script type="text/javascript"
+        src="http://api.map.baidu.com/api?v=2.0&ak=LcOCyvsQFOFH1rre1mRnxf8R"></script>
+<script type="text/javascript">
+    function searchVehicleGpsBYtaskinvid() {
+        var taskinvid = $('#vehicleNo').val();
+        var carNumber;
+        $.ajax({
+            type:"post",
+            url:"/fleet-admin/gwms/inv/vechicleMarkByTmsInvId.do",
+            data:{ //【这里填写是传给服务端的数据 可传可不传 数据必须是json格式】
+               "taskinv":taskinvid
+            },
+            dataType:'json',  //【这里要小心啊，不要用jsonp，一定是json】
+            crossDomain: true,  //【这个很重要，一定要加】
+            success:function(result){
+                console.log(result);
+                if (result == false){
+                    alert("请填写订单号")
+                }
+                else if (result == "并无该单号对应车辆"){
+                    alert(result);
+                }
+                else {
+                    carNumber = result;
+                    window.open("http://nbtt1.gps-share.com:9000/yizhou/location?carNumber="+carNumber,"dituContent");
+                }
+            },
+            error:function(result){
+                console.log(result);
+            }
+        });
+
+
+    }
+
+    function searchVehicleGpsByCarNumber() {
+        var carNumber = $('#carNumber').val();
+        if  (carNumber == ""){
+            alert("车牌号不能为空");
+        }else{
+            window.open("http://nbtt1.gps-share.com:9000/yizhou/location?carNumber="+carNumber,"dituContent");
+        }
+    }
+</script>
+</body>
+</html>

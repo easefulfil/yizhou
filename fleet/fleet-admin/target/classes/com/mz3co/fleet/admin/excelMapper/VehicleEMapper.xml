@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.mz3co.fleet.admin.excelMapper.VehicleEMapper">
+<!--     <resultMap id="BaseResultMap" type="com.mz3co.fleet.admin.excelModel.VehicleEDTO">
+        <result column="VEHICLE_NO" property="vehicleNo" jdbcType="VARCHAR" />
+        <result column="COST_NAME" property="costName" jdbcType="VARCHAR" />
+        <result column="COST_MONEY" property="money" jdbcType="VARCHAR" />
+        <result column="IN_EXP"  property="inOrOut" jdbcType="VARCHAR" />
+    </resultMap> -->
+    
+     <resultMap id="BaseResultMap" type="com.mz3co.fleet.admin.excelModel.VehicleE">
+        <result column="VEHICLE_NO" property="vehicleNo" jdbcType="VARCHAR" />
+        <result column="tuokafee" property="tuokafee" jdbcType="VARCHAR" />
+        <result column="daohuofee" property="daohuofee" jdbcType="VARCHAR" />
+        <result column="huihuoFee"  property="huihuoFee" jdbcType="VARCHAR" />
+        <result column="qitaInFee"  property="qitaInFee" jdbcType="VARCHAR" />
+        <result column="gongzifee"  property="gongzifee" jdbcType="VARCHAR" />
+        <result column="guoluofee"  property="guoluofee" jdbcType="VARCHAR" />
+        <result column="youfee"  property="youfee" jdbcType="VARCHAR" />
+        <result column="peijianfee"  property="peijianfee" jdbcType="VARCHAR" />
+        <result column="weixiufee"  property="weixiufee" jdbcType="VARCHAR" />
+        <result column="luntaifee"  property="luntaifee" jdbcType="VARCHAR" />
+        <result column="baoxianfee"  property="baoxianfee" jdbcType="VARCHAR" />
+        <result column="qitafee"  property="qitafee" jdbcType="VARCHAR" />
+        <result column="allin"  property="allin" jdbcType="VARCHAR" />
+        <result column="allout"  property="allout" jdbcType="VARCHAR" />
+        <result column="profit"  property="profit" jdbcType="VARCHAR" />   
+    </resultMap>
+    
+    
+    
+    <select id="getVehicleE" resultMap="BaseResultMap">
+       select VEHICLE_NO,tuokafee,daohuofee,huihuoFee, 
+			nvl(qitaInFee,0) qitaInFee,gongzifee,guoluofee,youfee,peijianfee,weixiufee,luntaifee,baoxianfee,
+			nvl(qitafee,0) qitafee,     
+			tuokafee+daohuofee+huihuoFee+nvl(qitaInFee,0)  allin,     
+			gongzifee+guoluofee+youfee+peijianfee+weixiufee+luntaifee+baoxianfee+nvl(qitafee,0)  allout,     
+			(tuokafee+daohuofee+huihuoFee+nvl(qitaInFee,0)  -(gongzifee+guoluofee+youfee+peijianfee+weixiufee+luntaifee+baoxianfee+nvl(qitafee,0))) profit      
+ 	 	
+ 	
+ 	from (
+		select VEHICLE_NO,sum(case when in_exp='收'  and  COST_NAME='拖卡费' then COST_MONEY else '0'  end) tuokafee,
+      	sum(case when in_exp='收' and COST_NAME='带货费' then COST_MONEY else '0'   end ) daohuofee,
+       	sum(case when in_exp='收' and  COST_NAME='回货费' then COST_MONEY else '0'   end)  huihuoFee,
+       	sum(case when in_exp='收' then case when COST_NAME = '拖卡费' or COST_NAME = '带货费' or COST_NAME = '回货费' then '0' else COST_MONEY end end) qitaInFee,
+       	sum(case when in_exp='付' and COST_NAME='工资' then COST_MONEY else '0' end   ) gongzifee,
+       	sum(case when in_exp='付' and COST_NAME='过路费' then COST_MONEY else '0'  end)  guoluofee,
+		sum(case when in_exp='付' and COST_NAME='油费' then COST_MONEY else '0'  end)  youfee,
+		sum(case when in_exp='付'and  COST_NAME='配件' then COST_MONEY else '0'  end)  peijianfee,
+		sum(case when in_exp='付' and  COST_NAME='维修费' then COST_MONEY else '0'   end)  weixiufee,
+		sum(case when in_exp='付' and  COST_NAME='轮胎' then COST_MONEY else '0'   end)  luntaifee,
+		sum(case when in_exp='付' and  COST_NAME='保险费' then COST_MONEY else '0'  end)  baoxianfee,
+		sum(case when in_exp='付' then case when COST_NAME = '工资' or COST_NAME = '过路费' or COST_NAME = '油费' or COST_NAME = '配件' or COST_NAME='维修费' or COST_NAME = '轮胎' or COST_NAME = '保险费' then '0' else COST_MONEY end end) qitafee
+			 
+	
+		from costs ,VEHICLE vh
+		where COSTS.VEHICLE_ID = VH."ID"  AND  COSTS.HAPPEN_DATE BETWEEN to_date(#{startDate,jdbcType=VARCHAR},'yyyy-MM-dd') AND to_date(#{endDate,jdbcType=VARCHAR},'yyyy-MM-dd')
+		 AND vh.VEHICLE_BELONG in (#{vehicleBelong,jdbcType=VARCHAR} ) 
+                AND COSTS.DEL_STATUS = 0 
+                
+        <if test="check!=null and check =='未审核'">
+			and CHECK_FLAG in ( 0 )
+		</if>
+		<if test="check!=null and check =='已审核'">
+			and CHECK_FLAG in (1,9 ) 
+		</if>
+		<if test="check!=null and check =='全部'">
+			and  CHECK_FLAG in (0,1,9 )
+		</if>
+		<if test="jk!= null and jk != ''">
+			and ISJK = #{jk,jdbcType=VARCHAR}  
+		</if>
+		<if test="xc!=null and xc !=''">
+			and ISXC  =  #{xc,jdbcType=VARCHAR}  
+		</if>
+		<if test="sh!=null and sh !=''">
+			and ISSH  = #{sh,jdbcType=VARCHAR}  
+		</if>
+		<if test="lc !=null and lc !=''">
+			and ISLC  = #{lc,jdbcType=VARCHAR}  
+		</if>
+		<if test="whp !=null and whp !=''">
+			and ISWHP  = #{whp,jdbcType=VARCHAR}  
+		</if>
+              
+		group by  vh.VEHICLE_NO
+	) cost_
+	
+	order by VEHICLE_NO ASC
+    </select>
+
+    
+</mapper>

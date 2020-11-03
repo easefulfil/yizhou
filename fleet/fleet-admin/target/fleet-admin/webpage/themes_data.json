@@ -1,0 +1,53 @@
+[{
+	"value":"default",
+	"text":"天空蓝",
+	"group":"基本"
+},{
+    "value":"gray",
+    "text":"灰霾",
+    "group":"基本"
+},{
+	"value":"black",
+	"text":"金属黑",
+	"group":"基本"
+},{
+    "value":"bootstrap",
+    "text":"银翼",
+    "group":"基本"
+},{
+    "value":"metro-blue",
+    "text":"扁平-蓝",
+    "group":"扁平"
+},{
+    "value":"metro-gray",
+    "text":"扁平-灰",
+    "group":"扁平"
+},{
+    "value":"metro-green",
+    "text":"扁平-绿",
+    "group":"扁平"
+},{
+    "value":"metro-orange",
+    "text":"扁平-橙",
+    "group":"扁平"
+},{
+    "value":"metro-red",
+    "text":"扁平-红",
+    "group":"扁平"
+},{
+    "value":"ui-sunny",
+    "text":"阳光",
+    "group":"其他"
+},{
+    "value":"ui-cupertino",
+    "text":"清泉",
+    "group":"其他"
+},{
+    "value":"ui-dark-hive",
+    "text":"极黑",
+    "group":"其他"
+},{
+    "value":"ui-pepper-grinder",
+    "text":"杏黄",
+    "group":"其他"
+}]

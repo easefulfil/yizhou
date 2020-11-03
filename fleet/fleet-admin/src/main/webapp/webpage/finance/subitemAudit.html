@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>分项审核</title>
+<script type="text/javascript" src="../../bootstrap.js"></script>
+<link rel="stylesheet" href="../../Exteasyui/jeasyui.extensions.css"
+	type="text/css"></link>
+<script type="text/javascript" src="../../js/jquery.jdirk.js"></script>
+<script type="text/javascript"
+	src="../../Exteasyui/jeasyui.extensions.js"></script>
+<script type="text/javascript"
+	src="../../Exteasyui/jeasyui.extensions.menu.js"></script>
+<script type="text/javascript"
+	src="../../Exteasyui/jeasyui.extensions.datagrid.fleet.js"></script>
+</head>
+<body id="layoutDiv" class="easyui-layout" fit="true">
+	<div id="westRegion"
+		data-options="region:'west',title:'选择车辆/客户',iconCls:'icon-lorry',split:false,border:false,collapsible:true,"
+		style="width: 195px;">
+		<div id="leftpanel" class="easyui-panel"
+			data-options="fit:true,border:false,">
+			<div style="margin:2px 8px;">
+				<input class="easyui-searchbox"
+					data-options="prompt:'输入车牌、自编号或往来户',searcher:doSearch"
+					style="width:170px" />
+			</div>
+			<div style="margin:2px 8px;">
+				<div id="loading_progressbar" class="easyui-progressbar"
+					data-options="value:50,text:'加载中（已完成{value}%）' "
+					style="width:170px;"></div>
+			</div>
+			<table id="vehicleTree">
+			</table>
+		</div>
+	</div>
+	<div id="centerRegion" data-options="region:'center',border:true">
+		<div id="centerPanel" class="easyui-panel" data-options="fit:true,border:false">
+			<div class="easyui-layout" data-options="fit:true">
+				<div id="centerNorth" data-options="region:'north',split:true" >
+					<table id="auditing_dg">
+					</table>
+					<div id="auditing_dg_tb" style="padding:5px;height:auto">
+						<form id="auditingSearchForm" style="dispaly:block">
+							<a href="#" class="easyui-linkbutton" iconCls="icon-ok"
+								plain="false"
+								onclick="checkCosts(nodeId,nodeText,rootType,operateType.checkText[0],operateType.checkDg[0],operateType.checkFlag[0]);">审核</a>
+							时间选择： <input name="timeStart" class="easyui-datebox" />-- <input
+								name="timeEnd" class="easyui-datebox"> <input id="ck1"
+								name="inExp" type="radio"
+								onclick="searchCosts(operateType.checkFlag[0]);"
+								style="position: relative; top: 2px;" value="收"><label
+								for="ck1">收</label> <input id="ck2" name="inExp" type="radio"
+								onclick="searchCosts(operateType.checkFlag[0]);"
+								style="position: relative; top: 2px;" value="付"><label
+								for="ck2">付</label> 费用名称：<input id="costName" name="costName"
+								class="easyui-combobox" style="width:80px"
+								data-options="panelHeight:'150',
+                            	onChange:function(node){searchCosts(operateType.checkFlag[0]);},
+                                valueField:'text',
+                                textField:'text',
+                                url:'/fleet-admin/codeLibrary/getCodeLibraryCombox.do?pId=101',
+                                editable:true, filter:filterPinYin,multiple:true" />
+							业务类型：<select name="businessType" class="easyui-combobox"
+								style="width:80px"
+								data-options="panelHeight:'150',
+                            	onSelect:function(node){searchCosts(operateType.checkFlag[0]);},
+                            	filter:filterPinYin">
+								<option value=""></option>
+								<option value="container">集卡费</option>
+								<option value="van">厢车费</option>
+								<option value="bulkVehicle">散货费</option>
+								<option value="frozenVehicle">冷藏车费</option>
+								<option value="danVehicle">危化品费</option>
+								<option value="extra">特殊费用</option>
+							</select> <a href="#" class="easyui-linkbutton" iconCls="icon-search"
+								plain="true" onclick="searchCosts(operateType.checkFlag[0]);">查询</a>
+							<a href="#" class="easyui-linkbutton" iconCls="icon-undo"
+								plain="true" onclick="clearSearch(operateType.checkFlag[0]);">清空</a>
+						</form>
+					</div>
+				</div>
+				<div id="centerCenter" data-options="region:'center',split:true">
+					<table id="audited_dg">
+					</table>
+					<div id="audited_dg_tb" style="padding:5px;height:auto">
+						<form id="auditedSearchForm" style="dispaly:block">
+							<a href="#" class="easyui-linkbutton" iconCls="icon-no"
+								plain="false"
+								onclick="checkCosts(nodeId,nodeText,rootType,operateType.checkText[1],operateType.checkDg[1],operateType.checkFlag[1]);">驳回</a>
+							时间选择：
+							<input name="timeStart" class="easyui-datebox" />-- <input
+								name="timeEnd" class="easyui-datebox"> <input id="rb1"
+								name="inExp" type="radio"
+								onclick="searchCosts(operateType.checkFlag[1]);"
+								style="position: relative; top: 2px;" value="收"><label
+								for="rb1">收</label> <input id="rb2" name="inExp" type="radio"
+								onclick="searchCosts(operateType.checkFlag[1]);"
+								style="position: relative; top: 2px;" value="付"><label
+								for="rb2">付</label> 费用名称：<input id="costName" name="costName"
+								class="easyui-combobox" style="width:80px"
+								data-options="panelHeight:'150',
+                            	onChange:function(node){searchCosts(operateType.checkFlag[1]);},
+                                valueField:'text',
+                                textField:'text',
+                                url:'/fleet-admin/codeLibrary/getCodeLibraryCombox.do?pId=101',
+                                editable:true, filter:filterPinYin,multiple:true" />
+							业务类型：<select name="businessType" class="easyui-combobox"
+								style="width:80px"
+								data-options="panelHeight:'150',
+                            	onSelect:function(node){searchCosts(operateType.checkFlag[1]);},
+                            	filter:filterPinYin">
+								<option value=""></option>
+								<option value="container">集卡费</option>
+								<option value="van">厢车费</option>
+								<option value="bulkVehicle">散货费</option>
+								<option value="frozenVehicle">冷藏车费</option>
+								<option value="danVehicle">危化品费</option>
+								<option value="extra">特殊费用</option>
+							</select> <a href="#" class="easyui-linkbutton" iconCls="icon-search"
+								plain="true" onclick="searchCosts(operateType.checkFlag[1]);">查询</a>
+							<a href="#" class="easyui-linkbutton" iconCls="icon-undo"
+								plain="true" onclick="clearSearch(operateType.checkFlag[1]);">清空</a>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<script type="text/javascript" src="../../js/webpage/subitemAudit.js"></script>
+</body>
+</html>

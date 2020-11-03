@@ -1,0 +1,31 @@
+package com.mz3co.fleet.dataaccess.dao;
+
+import com.mz3co.fleet.dataaccess.model.Repair;
+import com.mz3co.fleet.dataaccess.model.RepairExample;
+import java.math.BigDecimal;
+import java.util.List;
+import org.apache.ibatis.annotations.Param;
+
+public interface RepairMapper {
+    int countByExample(RepairExample example);
+
+    int deleteByExample(RepairExample example);
+
+    int deleteByPrimaryKey(BigDecimal id);
+
+    int insert(Repair record);
+
+    int insertSelective(Repair record);
+
+    List<Repair> selectByExample(RepairExample example);
+
+    Repair selectByPrimaryKey(BigDecimal id);
+
+    int updateByExampleSelective(@Param("record") Repair record, @Param("example") RepairExample example);
+
+    int updateByExample(@Param("record") Repair record, @Param("example") RepairExample example);
+
+    int updateByPrimaryKeySelective(Repair record);
+
+    int updateByPrimaryKey(Repair record);
+}

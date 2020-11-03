@@ -1,0 +1,336 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+<head>
+<meta charset="UTF-8" />
+<title>集卡总单</title>
+<script type="text/javascript" src="../../bootstrap.js"></script>
+<script type="text/javascript" src="../../js/jquery.jdirk.js"></script>
+<script type="text/javascript" src="../../js/jquery.cookie.js"></script>
+<script type="text/javascript" src="../../js/tagshowUtils.js"></script>
+</head>
+<body>
+    <div id="container_tabs" class="easyui-tabs"
+        data-options="fit:true,border:false,"
+        style="overflow:hidden;scroll:'no'">        
+        <div title="拖卡总单" id="container" href="container.html"
+            style="padding:0px" data-options="iconCls:'icon-lorry',tabWidth:150">
+        </div>
+        <div title="带货总单" id="containerCarry" href="container-carry.html"
+            style="padding:0px" data-options="iconCls:'icon-lorrylink',tabWidth:150"></div>
+    </div>
+    
+    <div id="fleetDialog" title="车队信息" style="width:1000px;height:125px">
+        <form id="fleetForm" method="post">
+            <table class="TableForm" style="width:100%;align:center">
+                <!-- or style="margin:0px auto;" -->
+                <input name="id" type="hidden" />
+                <input name="type" type="hidden" />
+                <input id="fleetHidden" name="cname" type="hidden" />
+                <tr>
+                    <th>车队名称</th>
+                    <td><input id="fleetFront" class="easyui-combobox"
+                            data-options="missingMessage : '请填写车队名称',required : true, valueField:'cname',textField:'cname',url:'/fleet-admin/contact/getContactCombox.do?type=车队'"
+                            style="width:100px;" />
+                        </td>
+                    <th>所属地区</th>
+                    <td><input name="areaName" style="width:100px;" class="easyui-textbox" /></td>
+                    <th>联系电话</th>
+                    <td><input name="tel" style="width:100px;" data-options="required : {type : 'numberbox',options : {precision : 0}}"  class="easyui-numberbox" /></td>
+                    <th>联系地址</th>
+                    <td><input name="addr" class="easyui-validatebox" style="width:100px;" data-options="missingMessage : '请填写联系地址',required : true"  /></td>
+                </tr>
+            </table>
+        </form>
+    </div>
+    
+    <div id="vehicleDialog" title="车辆信息" style="width:1000px;height:125px">
+        <form id="vehicleForm" method="post">
+            <table class="TableForm" style="width:100%;align:center">
+                <!-- or style="margin:0px auto;" -->
+                <input name="id" type="hidden" />
+                <input type="hidden" name="isjk" />
+                <input name="isDhy" type="hidden" />
+                <input id="vehicleHidden"  name="vehicleNo" type="hidden" />
+                <tr>
+                    <th>车牌号</th>
+                    <td><input id="vehicleFront" class="easyui-combobox"
+                            data-options="missingMessage : '请填写车牌号',required : true,valueField:'vehicleNo',textField:'vehicleNo',url:'/fleet-admin/vehicle/getVehicleNoCombox.do?vehicleType=全部'"
+                            style="width:100px;" />
+                    </td>
+                    <th>中烟自编号</th>
+                    <td><input name="selfCode" class="easyui-textbox" style="width:100px;" />
+                    </td>
+                    <th>主驾司机</th>
+                    <td><input name="driver" style="width:100px;" class="easyui-textbox" /></td>
+                    <th>司机电话</th>
+                    <td><input name="driverTel" style="width:100px;" class="easyui-numberbox" /></td>
+                    <th>所属车队</th>
+                    <td><input id="ownCompanyComboBox" name="ownCompany" class="easyui-combobox" style="width:100px;" data-options="missingMessage : '请选择所属车队',required : true,valueField:'cname',editable: false,textField:'cname',url:'/fleet-admin/contact/getContactCombox.do?type=车队'" /></td>
+                </tr>
+            </table>
+        </form>
+    </div>
+    
+    <div id="clientDialog" title="客户信息" style="width:1000px;height:125px">
+        <form id="clientForm" method="post">
+            <table class="TableForm" style="width:100%;align:center">
+                <input name="id" type="hidden" />
+                <input id="clientHidden" name="cname" type="hidden" />
+                <input name="type" type="hidden" />
+                <tr>
+                    <th>客户名称</th>
+                    <td><input id="clientFront" class="easyui-combobox"
+                            data-options="missingMessage : '请填写客户名称',required : true, valueField:'cname',textField:'cname',url:'/fleet-admin/contact/getContactCombox.do?type=客户'"
+                            style="width:100px;" />
+                        </td>
+                    <th>所属地区</th>
+                    <td><input name="areaName" style="width:100px;" class="easyui-textbox" /></td>
+                    <th>联系电话</th>
+                    <td><input name="tel" style="width:100px;" data-options="required : {type : 'numberbox',options : {precision : 0}}"  class="easyui-numberbox" /></td>
+                    <th>电子邮箱</th>
+                    <td><input name="email" style="width:100px;"  class="easyui-validatebox" /></td>
+                    <th>联系地址</th>
+                    <td><input name="addr" class="easyui-validatebox" style="width:100px;" data-options="missingMessage : '请填写联系地址',required : true"  /></td>
+                </tr>
+            </table>
+        </form>
+    </div>
+    
+    <div id="uploadFile" class="easyui-window" title="导入"
+		data-options="iconCls:'icon-table',draggable:true,minimizable:true,collapsible:false, closable:true,closed:true,shadow:true,modal:true"
+		style="width:300px;height:150px;">
+		<form id="form1" name="importForm" method="post"
+			enctype="multipart/form-data"
+			style="margin-left: 5px;margin-right: 5px;margin-top: 10px">
+			<fieldset>
+				<input type="file" name="clientFile" style="width:160px" />
+			</fieldset>
+			<div style="padding:5px 10px;text-align:center">
+				<input type="submit" value="导入" /> <input type="button"
+					onclick="rejectChooseExcel();" value="取消" />
+			</div>
+		</form>
+	</div>
+    <div id="container_dialog" title="托单明细"
+        style="width:1000px;height:500px">
+        <form id="container_form" method="post">
+            <table class="TableForm" style="width:100%;align:center">
+                <!-- or style="margin:0px auto;" -->
+                <input name="id" type="hidden" />
+                <input id="checkSign" name="checkSign" type="hidden" />
+                <tr>
+                    <th style="border:0px;"><font color="red">业务号</font></th>
+                    <td style="background-color:#ffffff;border:0px;"><input
+                        name="businessId" class="label-info" readonly="true" /></td>
+                </tr>
+                <tr>
+                    <th>车队</th>
+                    <td><input name="fleetName" class="easyui-combobox"
+                        style="width:156px"
+                        data-options="valueField:'id',textField:'cname',url:'/fleet-admin/contact/getContactCombox.do?type=车队'" />
+                    </td>
+                    <th>车号</th>
+                    <td><input id="changeVehicleNo" name="vehicleNo"
+                        class="easyui-combobox" style="width:156px"
+                        data-options="valueField:'vehicleNo',
+                                 textField:'vehicleNo',
+                                 url:'/fleet-admin/vehicle/getVehicleNoCombox.do?vehicleType=重型半挂车',
+                                 onSelect: function(rec){
+                                 $.ajax({ //获取关联的司机
+                                    url : '/fleet-admin/vehicle/getDriverCombox.do?Id='+rec.id,
+                                    dataType : 'json',
+                                    success : function(data) {
+                                        if(data[0] == undefined){
+                                         $('#changeDriver').val('');
+                                        }else{
+                                          $('#changeDriver').val(data[0].driver);
+                                        }
+                                    }
+                                });
+                                $.ajax({  //获取关联的司机电话
+                                    url : '/fleet-admin/vehicle/getDriverTelCombox.do?Id='+rec.id,
+                                    dataType : 'json',
+                                    success : function(data) {
+                                        if(data[0] == undefined){
+                                         $('#changeDriverTel').val('');
+                                        }else{
+                                          $('#changeDriverTel').val(data[0].driverTel);
+                                        }
+                                    }
+                                });
+                    }" />
+                    </td>
+                    <th>司机</th>
+                    <td><input id="changeDriver" name="driverName" /></td>
+                    <th>驾驶员电话</th>
+                    <td><input id="changeDriverTel" name="driverTel" /></td>
+                </tr>
+                <tr>
+                    <th>提单号</th>
+                    <td><input name="billNo"
+                        onkeyup="this.value=this.value.toUpperCase()" /></td>
+                    <th>箱号</th>
+                    <td><input name="boxNo"
+                        onkeyup="this.value=this.value.toUpperCase()" /></td>
+                    <th>封号</th>
+                    <td><input name="sealNo"
+                        onkeyup="this.value=this.value.toUpperCase()" /></td>
+                    <th>箱型</th>
+                    <td><input name="boxType" class="easyui-combobox"
+                        style="width:156px"
+                        data-options="valueField:'text',textField:'text',url:'/fleet-admin/codeLibrary/getCodeLibraryCombox.do?pId=222'," />
+                    </td>
+                </tr>
+                <tr>
+                    <th>装柜地点</th>
+                    <td><input name="loadAddr" /></td>
+                    <th>装柜时间</th>
+                    <td><input name="loadTime" class="easyui-datetimebox"
+                        style="width:156px" /></td>
+                    <th>客户 / 邮箱</th>
+                    <td><input id="changeClient" name="clerkName"
+                        class="easyui-combobox" style="width:50px" panelWidth="100px"
+                        data-options="valueField:'id',textField:'cname',url:'/fleet-admin/contact/getContactCombox.do?type=客户',
+                        onSelect: function(rec){
+                              $.ajax({
+                                url:'/fleet-admin/client/getClientEmailCombox.do?clientId='+rec.clientId,
+                                dataType:'json',
+                                success:function(data){
+                                    if(data[0]==undefined){
+                                        $('#changeClientEmail').val('');
+                                    }else{
+                                        $('#changeClientEmail').val(data[0].clientEmail);
+                                    }
+                                }
+                              })
+                      }" />
+                        / <input id="changeClientEmail" name="clientEmail"
+                        style="width:90px" /></td>
+                    <th>备注</th>
+                    <td><input name="remark" /></td>
+                </tr>
+                <tr>
+                    <th>截关日</th>
+                    <td><input name="closingDate" class="easyui-datebox"
+                        style="width:156px" /></td>
+                    <th>到厂时间</th>
+                    <td><input name="reachTime" class="easyui-datetimebox"
+                        style="width:156px" /></td>
+                    <th>出厂时间</th>
+                    <td><input name="leaveTime" class="easyui-datetimebox"
+                        style="width:156px" /></td>
+                    <th>进港时间</th>
+                    <td><input name="entryTime" class="easyui-datetimebox"
+                        style="width:156px" /></td>
+                </tr>
+                <tr>
+                    <th>工厂联系电话</th>
+                    <td><input name="factoryTel" /></td>
+                    <th>托卡费</th>
+                    <td><input name="waybillCost" /></td>
+                    <th>白卡</th>
+                    <td><input name="dhFlag" /></td>
+                    <th>是否带货</th>
+                    <td><input name="tkFee" class="easyui-combobox"
+                        style="width:156px"
+                        data-options="valueField:'text',textField:'text',url:'/fleet-admin/codeLibrary/getCodeLibraryCombox.do?pId=272'," />
+                    </td>
+                </tr>
+                <tr>
+                    <th colspan="8" style="background-color:#e9f1fe"><br /></th>
+
+
+                </tr>
+                <tr>
+                    <th>业务类型</th>
+                    <td><input name="businessType" class="easyui-combobox"
+                        style="width:156px"
+                        data-options="valueField:'text',textField:'text',url:'/fleet-admin/codeLibrary/getCodeLibraryCombox.do?pId=424'," />
+                    </td>
+                    <th>产值</th>
+                    <td><input name="businessValue" /></td>
+                    <th>是否取消</th>
+                    <td><input name="cancelFlag" class="easyui-combobox"
+                        style="width:156px"
+                        data-options="valueField:'text',textField:'text',url:'/fleet-admin/codeLibrary/getCodeLibraryCombox.do?pId=272'," />
+                    </td>
+                    <th>外部车辆备注</th>
+                    <td><input name="externalVehicle" /></td>
+
+                </tr>
+                <tr>
+                    <th>吨位</th>
+                    <td><input name="ton" /></td>
+                    <th>体积</th>
+                    <td><input name="cube" /></td>
+                    <th>件数</th>
+                    <td><input name="itemsNumber" /></td>
+                    <th colspan="2"></th>
+                </tr>
+                <tr>
+                    <th>拖卡地址</th>
+                    <td><input name="haulAddr" /></td>
+                    <th>拖卡日期</th>
+                    <td><input name="haulDate" class="easyui-datebox"
+                        style="width:156px" /></td>
+                    <th>拖卡联系人</th>
+                    <td><input name="haulTel" /></td>
+                    <th colspan="2"></th>
+                </tr>
+                <tr>
+                    <th>收货地址</th>
+                    <td><input name="receiveAddr" /></td>
+                    <th>收货时间</th>
+                    <td><input name="receiveDate" class="easyui-datebox"
+                        style="width:156px" /></td>
+                    <th>收货联系人</th>
+                    <td><input name="receiveContact" /></td>
+                    <th colspan="2"></th>
+                </tr>
+                <tr>
+                    <th>装货地址</th>
+                    <td><input name="loadingAddr" /></td>
+                    <th>装货时间</th>
+                    <td><input name="loadingDate" class="easyui-datebox"
+                        style="width:156px" /></td>
+                    <th>装货联系人</th>
+                    <td><input name="loadingContact" /></td>
+                    <th colspan="2"></th>
+                </tr>
+                <tr>
+                    <th>箱单领取地址</th>
+                    <td><input name="receiveBoxAddr" /></td>
+                    <th>箱单领取时间</th>
+                    <td><input name="receiveBoxDate" class="easyui-datebox"
+                        style="width:156px" /></td>
+                    <th>箱单联系人</th>
+                    <td><input name="receiveBoxTel" /></td>
+                    <th colspan="2"></th>
+                </tr>
+                <tr>
+                    <th>结算期限</th>
+                    <td><input name="deadline" class="easyui-combobox"
+                        style="width:156px"
+                        data-options="valueField:'text',textField:'text',url:'/fleet-admin/codeLibrary/getCodeLibraryCombox.do?pId=412'," />
+                    </td>
+                    <th>进港地址</th>
+                    <td><input name="entryAddr" /></td>
+                    <th>船名</th>
+                    <td><input name="vessel" /></td>
+                    <th>航次</th>
+                    <td><input name="voy" /></td>
+                </tr>
+                <tr>
+
+                    <th>销售人</th>
+                    <td><input name="sale" /></td>
+                    <th>销售备注</th>
+                    <td><input name="saleRemark" /></td>
+                    <th colspan="5"></th>
+                </tr>
+            </table>
+        </form>
+    </div>
+</body>
+</html>

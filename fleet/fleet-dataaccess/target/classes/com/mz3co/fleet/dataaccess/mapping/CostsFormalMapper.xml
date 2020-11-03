@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mz3co.fleet.dataaccess.dao.CostsFormalMapper">
+	<resultMap id="BaseResultMap" type="com.mz3co.fleet.dataaccess.model.CostsFormal">
+		<id column="ID" jdbcType="DECIMAL" property="id" />
+		<result column="FLEET_NAME" jdbcType="VARCHAR" property="fleetName" />
+		<result column="CHARGE_NAME" jdbcType="VARCHAR" property="chargeName" />
+		<result column="IN_EXP" jdbcType="VARCHAR" property="inExp" />
+		<result column="COST_NAME" jdbcType="VARCHAR" property="costName" />
+		<result column="MONEY" jdbcType="VARCHAR" property="money" />
+		<result column="HAPPEN_DATE" jdbcType="DATE" property="happenDate" />
+		<result column="REMARK" jdbcType="VARCHAR" property="remark" />
+		<result column="CHECK_FLAG" jdbcType="VARCHAR" property="checkFlag" />
+		<result column="VERIFICAT" jdbcType="VARCHAR" property="verificat" />
+		<result column="DEL_STATUS" jdbcType="DECIMAL" property="delStatus" />
+		<result column="BUSINESS_ID" jdbcType="DECIMAL" property="businessId" />
+	</resultMap>
+	<sql id="Example_Where_Clause">
+		<where>
+			<foreach collection="oredCriteria" item="criteria" separator="or">
+				<if test="criteria.valid">
+					<trim prefix="(" prefixOverrides="and" suffix=")">
+						<foreach collection="criteria.criteria" item="criterion">
+							<choose>
+								<when test="criterion.noValue">
+									and ${criterion.condition}
+								</when>
+								<when test="criterion.singleValue">
+									and ${criterion.condition} #{criterion.value}
+								</when>
+								<when test="criterion.betweenValue">
+									and ${criterion.condition} #{criterion.value} and
+									#{criterion.secondValue}
+								</when>
+								<when test="criterion.listValue">
+									and ${criterion.condition}
+									<foreach close=")" collection="criterion.value" item="listItem"
+										open="(" separator=",">
+										#{listItem}
+									</foreach>
+								</when>
+							</choose>
+						</foreach>
+					</trim>
+				</if>
+			</foreach>
+		</where>
+	</sql>
+	<sql id="Update_By_Example_Where_Clause">
+		<where>
+			<foreach collection="example.oredCriteria" item="criteria"
+				separator="or">
+				<if test="criteria.valid">
+					<trim prefix="(" prefixOverrides="and" suffix=")">
+						<foreach collection="criteria.criteria" item="criterion">
+							<choose>
+								<when test="criterion.noValue">
+									and ${criterion.condition}
+								</when>
+								<when test="criterion.singleValue">
+									and ${criterion.condition} #{criterion.value}
+								</when>
+								<when test="criterion.betweenValue">
+									and ${criterion.condition} #{criterion.value} and
+									#{criterion.secondValue}
+								</when>
+								<when test="criterion.listValue">
+									and ${criterion.condition}
+									<foreach close=")" collection="criterion.value" item="listItem"
+										open="(" separator=",">
+										#{listItem}
+									</foreach>
+								</when>
+							</choose>
+						</foreach>
+					</trim>
+				</if>
+			</foreach>
+		</where>
+	</sql>
+	<sql id="Base_Column_List">
+		ID, FLEET_NAME, CHARGE_NAME, IN_EXP, COST_NAME, MONEY, HAPPEN_DATE,
+		REMARK, CHECK_FLAG,
+		VERIFICAT, DEL_STATUS, BUSINESS_ID
+	</sql>
+	<select id="selectByExample" parameterType="com.mz3co.fleet.dataaccess.model.CostsFormalExample"
+		resultMap="BaseResultMap">
+		<include refid="OracleDialectPrefix" />
+		select
+		<if test="distinct">
+			distinct
+		</if>
+		<include refid="Base_Column_List" />
+		from COSTS_FORMAL
+		<if test="_parameter != null">
+			<include refid="Example_Where_Clause" />
+		</if>
+		<if test="orderByClause != null">
+			order by ${orderByClause}
+		</if>
+		<include refid="OracleDialectSuffix" />
+	</select>
+	<select id="selectByPrimaryKey" parameterType="java.math.BigDecimal"
+		resultMap="BaseResultMap">
+		select
+		<include refid="Base_Column_List" />
+		from COSTS_FORMAL
+		where ID = #{id,jdbcType=DECIMAL}
+	</select>
+	<delete id="deleteByPrimaryKey" parameterType="java.math.BigDecimal">
+		delete from COSTS_FORMAL
+		where ID = #{id,jdbcType=DECIMAL}
+	</delete>
+	<delete id="deleteByExample" parameterType="com.mz3co.fleet.dataaccess.model.CostsFormalExample">
+		delete from COSTS_FORMAL
+		<if test="_parameter != null">
+			<include refid="Example_Where_Clause" />
+		</if>
+	</delete>
+	<insert id="insert" parameterType="com.mz3co.fleet.dataaccess.model.CostsFormal">
+		insert into COSTS_FORMAL (ID, FLEET_NAME, CHARGE_NAME,
+		IN_EXP, COST_NAME, MONEY,
+		HAPPEN_DATE, REMARK, CHECK_FLAG,
+		VERIFICAT, DEL_STATUS, BUSINESS_ID
+		)
+		values (#{id,jdbcType=DECIMAL}, #{fleetName,jdbcType=VARCHAR},
+		#{chargeName,jdbcType=VARCHAR},
+		#{inExp,jdbcType=VARCHAR}, #{costName,jdbcType=VARCHAR}, #{money,jdbcType=VARCHAR},
+		#{happenDate,jdbcType=DATE}, #{remark,jdbcType=VARCHAR},
+		#{checkFlag,jdbcType=VARCHAR},
+		#{verificat,jdbcType=VARCHAR}, #{delStatus,jdbcType=DECIMAL}, #{businessId,jdbcType=DECIMAL}
+		)
+	</insert>
+	<insert id="insertSelective" parameterType="com.mz3co.fleet.dataaccess.model.CostsFormal">
+		insert into COSTS_FORMAL
+		<trim prefix="(" suffix=")" suffixOverrides=",">
+			<if test="id != null">
+				ID,
+			</if>
+			<if test="fleetName != null">
+				FLEET_NAME,
+			</if>
+			<if test="chargeName != null">
+				CHARGE_NAME,
+			</if>
+			<if test="inExp != null">
+				IN_EXP,
+			</if>
+			<if test="costName != null">
+				COST_NAME,
+			</if>
+			<if test="money != null">
+				MONEY,
+			</if>
+			<if test="happenDate != null">
+				HAPPEN_DATE,
+			</if>
+			<if test="remark != null">
+				REMARK,
+			</if>
+			<if test="checkFlag != null">
+				CHECK_FLAG,
+			</if>
+			<if test="verificat != null">
+				VERIFICAT,
+			</if>
+			<if test="delStatus != null">
+				DEL_STATUS,
+			</if>
+			<if test="businessId != null">
+				BUSINESS_ID,
+			</if>
+		</trim>
+		<trim prefix="values (" suffix=")" suffixOverrides=",">
+			<if test="id != null">
+				#{id,jdbcType=DECIMAL},
+			</if>
+			<if test="fleetName != null">
+				#{fleetName,jdbcType=VARCHAR},
+			</if>
+			<if test="chargeName != null">
+				#{chargeName,jdbcType=VARCHAR},
+			</if>
+			<if test="inExp != null">
+				#{inExp,jdbcType=VARCHAR},
+			</if>
+			<if test="costName != null">
+				#{costName,jdbcType=VARCHAR},
+			</if>
+			<if test="money != null">
+				#{money,jdbcType=VARCHAR},
+			</if>
+			<if test="happenDate != null">
+				#{happenDate,jdbcType=DATE},
+			</if>
+			<if test="remark != null">
+				#{remark,jdbcType=VARCHAR},
+			</if>
+			<if test="checkFlag != null">
+				#{checkFlag,jdbcType=VARCHAR},
+			</if>
+			<if test="verificat != null">
+				#{verificat,jdbcType=VARCHAR},
+			</if>
+			<if test="delStatus != null">
+				#{delStatus,jdbcType=DECIMAL},
+			</if>
+			<if test="businessId != null">
+				#{businessId,jdbcType=DECIMAL},
+			</if>
+		</trim>
+	</insert>
+	<select id="countByExample" parameterType="com.mz3co.fleet.dataaccess.model.CostsFormalExample"
+		resultType="java.lang.Integer">
+		select count(*) from COSTS_FORMAL
+		<if test="_parameter != null">
+			<include refid="Example_Where_Clause" />
+		</if>
+	</select>
+	<update id="updateByExampleSelective" parameterType="map">
+		update COSTS_FORMAL
+		<set>
+			<if test="record.id != null">
+				ID = #{record.id,jdbcType=DECIMAL},
+			</if>
+			<if test="record.fleetName != null">
+				FLEET_NAME = #{record.fleetName,jdbcType=VARCHAR},
+			</if>
+			<if test="record.chargeName != null">
+				CHARGE_NAME = #{record.chargeName,jdbcType=VARCHAR},
+			</if>
+			<if test="record.inExp != null">
+				IN_EXP = #{record.inExp,jdbcType=VARCHAR},
+			</if>
+			<if test="record.costName != null">
+				COST_NAME = #{record.costName,jdbcType=VARCHAR},
+			</if>
+			<if test="record.money != null">
+				MONEY = #{record.money,jdbcType=VARCHAR},
+			</if>
+			<if test="record.happenDate != null">
+				HAPPEN_DATE = #{record.happenDate,jdbcType=DATE},
+			</if>
+			<if test="record.remark != null">
+				REMARK = #{record.remark,jdbcType=VARCHAR},
+			</if>
+			<if test="record.checkFlag != null">
+				CHECK_FLAG = #{record.checkFlag,jdbcType=VARCHAR},
+			</if>
+			<if test="record.verificat != null">
+				VERIFICAT = #{record.verificat,jdbcType=VARCHAR},
+			</if>
+			<if test="record.delStatus != null">
+				DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL},
+			</if>
+			<if test="record.businessId != null">
+				BUSINESS_ID = #{record.businessId,jdbcType=DECIMAL},
+			</if>
+		</set>
+		<if test="_parameter != null">
+			<include refid="Update_By_Example_Where_Clause" />
+		</if>
+	</update>
+	<update id="updateByExample" parameterType="map">
+		update COSTS_FORMAL
+		set ID = #{record.id,jdbcType=DECIMAL},
+		FLEET_NAME = #{record.fleetName,jdbcType=VARCHAR},
+		CHARGE_NAME = #{record.chargeName,jdbcType=VARCHAR},
+		IN_EXP = #{record.inExp,jdbcType=VARCHAR},
+		COST_NAME = #{record.costName,jdbcType=VARCHAR},
+		MONEY = #{record.money,jdbcType=VARCHAR},
+		HAPPEN_DATE = #{record.happenDate,jdbcType=DATE},
+		REMARK = #{record.remark,jdbcType=VARCHAR},
+		CHECK_FLAG = #{record.checkFlag,jdbcType=VARCHAR},
+		VERIFICAT = #{record.verificat,jdbcType=VARCHAR},
+		DEL_STATUS = #{record.delStatus,jdbcType=DECIMAL},
+		BUSINESS_ID = #{record.businessId,jdbcType=DECIMAL}
+		<if test="_parameter != null">
+			<include refid="Update_By_Example_Where_Clause" />
+		</if>
+	</update>
+	<update id="updateByPrimaryKeySelective" parameterType="com.mz3co.fleet.dataaccess.model.CostsFormal">
+		update COSTS_FORMAL
+		<set>
+			<if test="fleetName != null">
+				FLEET_NAME = #{fleetName,jdbcType=VARCHAR},
+			</if>
+			<if test="chargeName != null">
+				CHARGE_NAME = #{chargeName,jdbcType=VARCHAR},
+			</if>
+			<if test="inExp != null">
+				IN_EXP = #{inExp,jdbcType=VARCHAR},
+			</if>
+			<if test="costName != null">
+				COST_NAME = #{costName,jdbcType=VARCHAR},
+			</if>
+			<if test="money != null">
+				MONEY = #{money,jdbcType=VARCHAR},
+			</if>
+			<if test="happenDate != null">
+				HAPPEN_DATE = #{happenDate,jdbcType=DATE},
+			</if>
+			<if test="remark != null">
+				REMARK = #{remark,jdbcType=VARCHAR},
+			</if>
+			<if test="checkFlag != null">
+				CHECK_FLAG = #{checkFlag,jdbcType=VARCHAR},
+			</if>
+			<if test="verificat != null">
+				VERIFICAT = #{verificat,jdbcType=VARCHAR},
+			</if>
+			<if test="delStatus != null">
+				DEL_STATUS = #{delStatus,jdbcType=DECIMAL},
+			</if>
+			<if test="businessId != null">
+				BUSINESS_ID = #{businessId,jdbcType=DECIMAL},
+			</if>
+		</set>
+		where ID = #{id,jdbcType=DECIMAL}
+	</update>
+	<update id="updateByPrimaryKey" parameterType="com.mz3co.fleet.dataaccess.model.CostsFormal">
+		update COSTS_FORMAL
+		set FLEET_NAME = #{fleetName,jdbcType=VARCHAR},
+		CHARGE_NAME = #{chargeName,jdbcType=VARCHAR},
+		IN_EXP = #{inExp,jdbcType=VARCHAR},
+		COST_NAME = #{costName,jdbcType=VARCHAR},
+		MONEY = #{money,jdbcType=VARCHAR},
+		HAPPEN_DATE = #{happenDate,jdbcType=DATE},
+		REMARK = #{remark,jdbcType=VARCHAR},
+		CHECK_FLAG = #{checkFlag,jdbcType=VARCHAR},
+		VERIFICAT = #{verificat,jdbcType=VARCHAR},
+		DEL_STATUS = #{delStatus,jdbcType=DECIMAL},
+		BUSINESS_ID = #{businessId,jdbcType=DECIMAL}
+		where ID = #{id,jdbcType=DECIMAL}
+	</update>
+	<sql id="OracleDialectPrefix">
+		<if test="page != null">
+			select * from ( select row_.*, rownum rownum_ from (
+		</if>
+	</sql>
+	<sql id="OracleDialectSuffix">
+		<if test="page != null">
+      <![CDATA[ ) row_  where rownum <= #{page.end} ) where rownum_ > #{page.begin}  ]]>
+		</if>
+	</sql>
+	<select id="selectMaxBusinessId" resultType="java.math.BigDecimal">
+		select
+		max(business_id)
+		from CONTAINER t where t.del_status!=1
+	</select>
+	<select id="selectMaxId" resultType="java.math.BigDecimal">
+		select
+		max(id)
+		from CONTAINER
+	</select>
+</mapper>
